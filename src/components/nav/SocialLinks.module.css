@@ -1,0 +1,13 @@
+.list {
+  display: grid;
+  gap: 0;
+}
+
+.link {
+  color: var(--color-text-muted);
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: var(--color-link);
+}

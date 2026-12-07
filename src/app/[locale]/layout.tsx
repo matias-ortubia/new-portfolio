@@ -1,39 +1,60 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/m-plus-1-code/400.css";
+import "@fontsource/m-plus-1-code/500.css";
 import { routing } from "@/i18n/routing";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
-import Nav from "@/components/Nav";
+import ActiveSectionProvider from "@/components/nav/ActiveSectionProvider";
+import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
+import Shell from "@/components/shell/Shell";
+import Sidebar from "@/components/shell/Sidebar";
+import { MobileBottomBar, MobileTopBar } from "@/components/shell/MobileBars";
 import "../globals.css";
 
-export const metadata: Metadata = {
-  title: "Matías Ortubia — Full Stack Developer",
-  description: "Portfolio de Matías Ortubia, full stack developer.",
+type Props = {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function LocaleLayout({
-  children,
+export async function generateMetadata({
   params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+}: Pick<Props, "params">): Promise<Metadata> {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return { title: t("title"), description: t("description") };
+}
+
+// Aplica el tema guardado antes del primer pintado, para evitar el parpadeo.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
 
   return (
-    <html lang={locale} data-theme="dark">
+    <html lang={locale} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <NextIntlClientProvider>
           <SmoothScrollProvider>
-            <Nav />
-            <main>{children}</main>
+            <ActiveSectionProvider>
+              <Shell
+                sidebar={<Sidebar />}
+                mobileTop={<MobileTopBar />}
+                mobileBottom={<MobileBottomBar />}
+              >
+                {children}
+              </Shell>
+            </ActiveSectionProvider>
           </SmoothScrollProvider>
         </NextIntlClientProvider>
       </body>

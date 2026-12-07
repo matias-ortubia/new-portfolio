@@ -1,0 +1,211 @@
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 60svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 40px;
+}
+
+.greeting {
+  color: var(--color-link);
+}
+
+.name {
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1.15;
+  margin: 8px 0 4px;
+}
+
+.role {
+  color: var(--color-info);
+}
+
+/* Cursor de bloque parpadeante (se apaga con prefers-reduced-motion). */
+.role::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 0.4em;
+  vertical-align: text-bottom;
+  background: var(--color-accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.tagline {
+  color: var(--color-text-muted);
+  max-width: 46ch;
+  margin: 16px 0 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-block;
+  padding: 4px 14px;
+  border: 1px solid var(--color-border);
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.button:hover {
+  border-color: var(--color-border-active);
+  color: var(--color-accent);
+}
+
+.buttonPrimary {
+  border-color: var(--color-border-active);
+  color: var(--color-accent);
+}
+
+/* ---------- Texto corrido ---------- */
+.prose {
+  display: grid;
+  gap: 16px;
+  max-width: 68ch;
+}
+
+/* ---------- Skills ---------- */
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.groupTitle {
+  color: var(--color-info);
+  margin-bottom: 4px;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Experiencia ---------- */
+.entryHead {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 0;
+  align-items: baseline;
+}
+
+.entryRole {
+  font-weight: 500;
+}
+
+.entryCompany {
+  color: var(--color-info);
+}
+
+.entryPeriod {
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.bullets {
+  display: grid;
+  gap: 4px;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 2ch;
+}
+
+.bullets li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+
+/* ---------- Proyectos ---------- */
+.projects {
+  container-type: inline-size;
+  display: grid;
+  gap: 32px;
+}
+
+.restGrid {
+  display: grid;
+  gap: 32px;
+}
+
+.card {
+  display: grid;
+  gap: 16px;
+}
+
+.shot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+  overflow: hidden;
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stack {
+  color: var(--color-info);
+  margin-top: 8px;
+}
+
+.cardLinks {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  color: var(--color-link);
+}
+
+.cardLinks a:hover {
+  text-decoration: underline;
+}
+
+@container (min-width: 560px) {
+  .featured {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .restGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Contacto ---------- */
+.contactList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+
+.contactList a {
+  color: var(--color-link);
+}
+
+.contactList a:hover {
+  text-decoration: underline;
+}

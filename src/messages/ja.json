@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "about": "自己紹介",
+    "skills": "スキル",
+    "experience": "経歴",
+    "projects": "プロジェクト",
+    "contact": "連絡先"
+  },
+  "sidebar": {
+    "sections": "セクション",
+    "links": "リンク",
+    "lang": "言語"
+  },
+  "controls": {
+    "theme": "テーマ",
+    "dark": "ダーク",
+    "light": "ライト"
+  },
+  "hero": {
+    "greeting": "ようこそ"
+  },
+  "about": {
+    "title": "自己紹介",
+    "kana": ""
+  },
+  "skills": {
+    "title": "スキル",
+    "kana": ""
+  },
+  "experience": {
+    "title": "経歴",
+    "kana": ""
+  },
+  "projects": {
+    "title": "プロジェクト",
+    "kana": ""
+  },
+  "contact": {
+    "title": "連絡先",
+    "kana": ""
+  }
+}

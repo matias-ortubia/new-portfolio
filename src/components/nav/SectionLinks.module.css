@@ -1,0 +1,49 @@
+.link {
+  display: block;
+  color: var(--color-text-muted);
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+.link[aria-current="location"] {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+/* Sidebar */
+.list .link {
+  padding-left: 2ch;
+  position: relative;
+}
+
+.list .link[aria-current="location"]::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+}
+
+/* Barra inferior mobile */
+.tabs {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs .link {
+  white-space: nowrap;
+  padding: 12px 14px;
+  font-size: 13px;
+  border-top: 2px solid transparent;
+}
+
+.tabs .link[aria-current="location"] {
+  border-top-color: var(--color-accent);
+}

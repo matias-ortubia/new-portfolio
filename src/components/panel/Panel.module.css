@@ -1,0 +1,42 @@
+/* Borde fino con el título "cortando" la línea, como en las apps TUI.
+   El fondo del título es el del sitio, por eso tapa el borde. */
+.panel {
+  position: relative;
+  border: 1px solid var(--color-border);
+  padding: 28px 20px 20px;
+  transition: border-color 0.2s ease;
+}
+
+.panel[data-active="true"],
+.panel[data-interactive="true"]:hover,
+.panel[data-interactive="true"]:focus-within {
+  border-color: var(--color-border-active);
+}
+
+.title,
+.kana {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  background: var(--color-bg);
+  padding: 0 8px;
+  font-size: 0.875em;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+}
+
+.title {
+  left: 12px;
+  font-weight: 400;
+}
+
+.kana {
+  right: 12px;
+}
+
+.panel[data-active="true"] > .title,
+.panel[data-interactive="true"]:hover > .title,
+.panel[data-interactive="true"]:focus-within > .title {
+  color: var(--color-accent);
+}

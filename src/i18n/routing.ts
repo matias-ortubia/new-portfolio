@@ -1,11 +1,9 @@
 import { defineRouting } from "next-intl/routing";
 
-// Locales are listed in the order they should be offered in the language
-// switcher. Adding Japanese later is just one more entry here + one more
-// file in /messages + (optionally) a JP-specific font — nothing else in
-// the app needs to change.
+// Para sumar otro idioma: una entrada acá, un archivo en /messages y,
+// si hace falta, una etiqueta en LocaleSwitcher.
 export const routing = defineRouting({
-  locales: ["es", "en"],
+  locales: ["es", "en", "ja"],
   defaultLocale: "es",
   localePrefix: "always",
 });

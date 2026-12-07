@@ -1,18 +1,20 @@
 import { getTranslations } from "next-intl/server";
-import Reveal from "@/components/Reveal";
-import styles from "./PlaceholderSection.module.css";
+import Panel from "@/components/panel/Panel";
+import Reveal from "@/components/motion/Reveal";
+import styles from "./sections.module.css";
 
 export default async function About() {
   const t = await getTranslations("about");
 
   return (
-    <section id="about" className={styles.section}>
-      <div className="container">
-        <Reveal>
-          <h2 className={styles.title}>{t("title")}</h2>
-          <p className={styles.body}>{t("body")}</p>
-        </Reveal>
-      </div>
-    </section>
+    <Panel id="about" title={t("title")} kana={t("kana")} spy>
+      <Reveal>
+        <div className={styles.prose}>
+          <p>{t("p1")}</p>
+          <p>{t("p2")}</p>
+          <p>{t("p3")}</p>
+        </div>
+      </Reveal>
+    </Panel>
   );
 }

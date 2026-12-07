@@ -1,18 +1,34 @@
 import { getTranslations } from "next-intl/server";
-import Reveal from "@/components/Reveal";
-import styles from "./PlaceholderSection.module.css";
+import Panel from "@/components/panel/Panel";
+import Reveal from "@/components/motion/Reveal";
+import { site } from "@/data/site";
+import styles from "./sections.module.css";
 
 export default async function Contact() {
   const t = await getTranslations("contact");
 
   return (
-    <section id="contact" className={styles.section}>
-      <div className="container">
-        <Reveal>
-          <h2 className={styles.title}>{t("title")}</h2>
-          <p className={styles.body}>{t("body")}</p>
-        </Reveal>
-      </div>
-    </section>
+    <Panel id="contact" title={t("title")} kana={t("kana")} spy>
+      <Reveal>
+        <div className={styles.prose}>
+          <p>{t("body")}</p>
+        </div>
+        <ul className={styles.contactList}>
+          <li>
+            <a href={site.links.email}>Mail ↗</a>
+          </li>
+          <li>
+            <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </li>
+          <li>
+            <a href={site.links.github} target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </li>
+        </ul>
+      </Reveal>
+    </Panel>
   );
 }

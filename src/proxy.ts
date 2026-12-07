@@ -1,9 +1,9 @@
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
+// En Next 16 este archivo se llama proxy.ts (antes middleware.ts).
 export default createMiddleware(routing);
 
 export const config = {
-  // Match everything except Next internals, API routes and static files
   matcher: ["/((?!api|_next|.*\\..*).*)"],
 };

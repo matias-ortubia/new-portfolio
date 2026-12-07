@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "Matías Ortubia — Full Stack Developer",
+    "description": "Portfolio de Matías Ortubia, full stack developer de Buenos Aires, Argentina."
+  },
   "nav": {
     "home": "Inicio",
     "about": "Sobre mí",
@@ -7,28 +11,69 @@
     "projects": "Proyectos",
     "contact": "Contacto"
   },
+  "sidebar": {
+    "sections": "Secciones",
+    "links": "Links",
+    "lang": "Idioma"
+  },
+  "controls": {
+    "theme": "tema",
+    "dark": "oscuro",
+    "light": "claro",
+    "switchTheme": "Cambiar tema de color",
+    "switchLanguage": "Cambiar idioma"
+  },
   "hero": {
-    "role": "Full stack developer",
+    "greeting": "ようこそ · bienvenido",
+    "role": "full stack developer",
     "name": "Matías Ortubia",
-    "tagline": "Construyo APIs y aplicaciones web con Java, Angular y React. Buenos Aires, Argentina.",
+    "tagline": "Construyo APIs REST y aplicaciones web con Java, Angular y React. Buenos Aires, Argentina.",
     "ctaProjects": "Ver proyectos",
     "ctaCv": "Descargar CV"
   },
   "about": {
     "title": "Sobre mí",
-    "body": "Texto de presentación pendiente de completar."
+    "kana": "自己紹介",
+    "p1": "¡Un gusto! Soy Matías Ortubia, desarrollador web Full Stack de Buenos Aires, Argentina.",
+    "p2": "Tengo 3 años de experiencia profesional desarrollando APIs REST y aplicaciones web en una empresa líder con fuerte presencia en Latinoamérica. Trabajé tanto con tecnologías de backend como de frontend, construyendo y manteniendo aplicaciones usadas por múltiples marcas y equipos.",
+    "p3": "Me apasiona la tecnología y disfruto de aprender nuevas habilidades, explorar nuevas tecnologías y desafiarme para construir soluciones efectivas e innovadoras."
   },
   "skills": {
-    "title": "Skills"
+    "title": "Skills",
+    "kana": "スキル",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "cloud": "Cloud y herramientas"
   },
   "experience": {
-    "title": "Experiencia"
+    "title": "Experiencia",
+    "kana": "経歴",
+    "entry": {
+      "role": "Full Stack Developer",
+      "company": "Nombre de la empresa (a completar)",
+      "period": "Inicio — presente",
+      "bullets": [
+        "Ejemplo: qué construiste y qué impacto tuvo.",
+        "Ejemplo: tecnologías y responsabilidades.",
+        "Ejemplo: equipos o marcas con las que trabajaste."
+      ]
+    }
   },
   "projects": {
-    "title": "Proyectos"
+    "title": "Proyectos",
+    "kana": "プロジェクト",
+    "repo": "repo",
+    "demo": "demo",
+    "screenshot": "captura",
+    "items": {
+      "pokemon-gacha": "App de gacha de Pokémon que consume PokeAPI, migrada de JavaScript vanilla a React con TypeScript.",
+      "wordle-app": "Juego tipo Wordle con una base de datos de palabras en PostgreSQL.",
+      "kanji-srs": "App web tipo Anki para estudiar kanjis, hecha con Angular."
+    }
   },
   "contact": {
     "title": "Contacto",
-    "body": "Formulario / links de contacto pendientes."
+    "kana": "連絡先",
+    "body": "Estoy abierto a nuevas oportunidades y proyectos interesantes. La mejor forma de contactarme es por mail o LinkedIn."
   }
 }
