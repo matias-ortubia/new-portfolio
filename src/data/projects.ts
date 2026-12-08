@@ -15,7 +15,7 @@ export const projects: Project[] = [
   {
     slug: "kanji-srs",
     name: "kanji-srs",
-    stack: ["Angular"],
+    stack: ["Angular", "TypeScript", "SCSS"],
     shape: "tall",
     repo: "https://github.com/matias-ortubia/kanji-practice",
     demo: "https://nichia-kanji.netlify.app/#/kanji",
@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     slug: "wordle-app",
     name: "wordle-app",
-    stack: ["PostgreSQL"],
+    stack: ["React", "Node.js", "Express.js", "PostgreSQL", "AWS"],
     shape: "tall",
     repo: "https://github.com/matias-ortubia/react-wordle",
     demo: "https://d18o80j1d5xjb3.cloudfront.net/",
