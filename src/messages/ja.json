@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "Matías Ortubia — フルスタックデベロッパー",
+    "description": "アルゼンチン・ブエノスアイレス出身のフルスタックデベロッパー、Matías Ortubia のポートフォリオ。"
+  },
   "nav": {
     "home": "ホーム",
     "about": "自己紹介",
@@ -15,18 +19,31 @@
   "controls": {
     "theme": "テーマ",
     "dark": "ダーク",
-    "light": "ライト"
+    "light": "ライト",
+    "switchTheme": "テーマカラーを切り替える",
+    "switchLanguage": "言語を切り替える"
   },
   "hero": {
-    "greeting": "ようこそ"
+    "greeting": "ようこそ",
+    "role": "フルスタックデベロッパー",
+    "name": "Matías Ortubia",
+    "tagline": "Java、Angular、React で REST API と Web アプリケーションを開発しています。アルゼンチン・ブエノスアイレス在住。",
+    "ctaProjects": "プロジェクトを見る",
+    "ctaCv": "CV をダウンロード"
   },
   "about": {
     "title": "自己紹介",
-    "kana": ""
+    "kana": "",
+    "p1": "はじめまして。アルゼンチン・ブエノスアイレス出身のフルスタック Web 開発者、Matías Ortubia です。",
+    "p2": "ラテンアメリカで強い存在感を持つ大手企業で、3年間、REST API と Web アプリケーションの開発に携わってきました。バックエンドとフロントエンドの両方の技術を扱い、複数のブランドやチームが利用するアプリケーションの構築と保守を行ってきました。",
+    "p3": "テクノロジーが大好きで、新しいスキルの習得や新しい技術の探求、そして効果的で革新的なソリューションを作るための挑戦を楽しんでいます。"
   },
   "skills": {
     "title": "スキル",
-    "kana": ""
+    "kana": "",
+    "backend": "バックエンド",
+    "frontend": "フロントエンド",
+    "cloud": "クラウドとツール"
   },
   "experience": {
     "title": "経歴",
@@ -34,27 +51,38 @@
     "present": "現在",
     "entries": {
       "despegar": {
-        "role": "Full Stack Developer",
+        "role": "フルスタックデベロッパー",
         "bullets": [
-          "Tu primer logro acá.",
-          "Tu segundo logro acá."
+          "グループ内の複数ブランドや外部企業が利用する、ランディングページの生成・管理システムの開発と保守",
+          "UX/UI チームおよびプロダクトチームとの協働",
+          "チームが開発したアプリケーションのユーザーへの直接サポートと、不具合の解決",
+          "新入社員向けの研修"
         ]
       },
       "huenei": {
-        "role": "Full Stack Developer",
+        "role": "フルスタックデベロッパー",
         "bullets": [
-          "Developer for proyect with ICBC",
-          "Migrations to new tecnologies"
+          "ICBC 向けプロジェクトの開発",
+          "アプリケーションの新しい技術への移行"
         ]
       }
     }
   },
   "projects": {
     "title": "プロジェクト",
-    "kana": ""
+    "kana": "",
+    "repo": "リポジトリ",
+    "demo": "デモ",
+    "screenshot": "スクリーンショット",
+    "items": {
+      "pokemon-gacha": "PokeAPI を利用したポケモンのガチャアプリ。",
+      "wordle-app": "PostgreSQL の単語データベースを使った Wordle 風ゲーム。",
+      "kanji-srs": "Angular で作った、漢字を学習するための Anki 風 Web アプリ。"
+    }
   },
   "contact": {
     "title": "連絡先",
-    "kana": ""
+    "kana": "",
+    "body": "新しい機会や面白いプロジェクトに、いつでもオープンです。"
   }
 }

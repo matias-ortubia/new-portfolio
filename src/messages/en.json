@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Matías Ortubia — Full Stack Developer",
-    "description": "Portfolio of Matías Ortubia, full stack developer based in Buenos Aires, Argentina."
+    "description": "Portfolio of Matías Ortubia, a full stack developer from Buenos Aires, Argentina."
   },
   "nav": {
     "home": "Home",
@@ -14,14 +14,14 @@
   "sidebar": {
     "sections": "Sections",
     "links": "Links",
-    "lang": "Lang"
+    "lang": "Language"
   },
   "controls": {
     "theme": "theme",
     "dark": "dark",
     "light": "light",
     "switchTheme": "Switch color theme",
-    "switchLanguage": "Change language"
+    "switchLanguage": "Switch language"
   },
   "hero": {
     "greeting": "ようこそ · welcome",
@@ -34,9 +34,9 @@
   "about": {
     "title": "About",
     "kana": "自己紹介",
-    "p1": "Nice to meet you! My name is Matías Ortubia, and I'm a Full Stack Web Developer from Buenos Aires, Argentina.",
-    "p2": "I have 3 years of professional experience developing REST APIs and web applications at a leading company with a strong presence across Latin America. I've worked across both backend and frontend technologies, building and maintaining applications used by multiple brands and teams.",
-    "p3": "I'm passionate about technology and enjoy continuously learning new skills, exploring new technologies, and challenging myself to build effective and innovative solutions."
+    "p1": "Nice to meet you! I'm Matías Ortubia, a Full Stack web developer from Buenos Aires, Argentina.",
+    "p2": "I have 3 years of professional experience building REST APIs and web applications at a leading company with a strong presence across Latin America. I worked with both backend and frontend technologies, building and maintaining applications used by multiple brands and teams.",
+    "p3": "I'm passionate about technology and enjoy learning new skills, exploring new technologies and challenging myself to build effective, innovative solutions."
   },
   "skills": {
     "title": "Skills",
@@ -53,15 +53,17 @@
       "despegar": {
         "role": "Full Stack Developer",
         "bullets": [
-          "Tu primer logro acá.",
-          "Tu segundo logro acá."
+          "Development and maintenance of the landing page generation and management system, used by multiple group brands and external companies",
+          "Worked closely with the UX/UI and Product teams",
+          "Direct support for users of the applications built by the team, and bug resolution",
+          "Training sessions for new hires"
         ]
       },
       "huenei": {
         "role": "Full Stack Developer",
         "bullets": [
-          "Developer for proyect with ICBC",
-          "Migrations to new tecnologies"
+          "Developer on a project for ICBC",
+          "Migration of applications to new technologies"
         ]
       }
     }
@@ -73,7 +75,7 @@
     "demo": "demo",
     "screenshot": "screenshot",
     "items": {
-      "pokemon-gacha": "Pokémon gacha app that consumes PokeAPI.",
+      "pokemon-gacha": "Pokémon gacha app that consumes the PokeAPI.",
       "wordle-app": "Wordle-style game backed by a PostgreSQL word database.",
       "kanji-srs": "Anki-style web app to study Japanese kanji, built with Angular."
     }
@@ -81,6 +83,6 @@
   "contact": {
     "title": "Contact",
     "kana": "連絡先",
-    "body": "Open to new opportunities and interesting projects. The best way to reach me is by email or LinkedIn."
+    "body": "I'm open to new opportunities and interesting projects."
   }
 }
