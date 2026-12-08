@@ -10,6 +10,6 @@ export type ExperienceEntry = {
 
 // Orden: del más reciente al más antiguo.
 export const experience: ExperienceEntry[] = [
-  { id: "despegar", company: "Despegar", start: "2023-09", end: "2026-04" },
-  { id: "huenei", company: "Huenei", start: "2026-10", end: null }
+  { id: "despegar", company: "Despegar", start: "2023-08", end: "2026-04" },
+  { id: "huenei", company: "Huenei", start: "2026-9", end: null }
 ];
