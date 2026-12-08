@@ -77,7 +77,7 @@
     "items": {
       "pokemon-gacha": "Pokémon gacha app that consumes the PokeAPI.",
       "wordle-app": "Wordle-style game backed by a PostgreSQL word database.",
-      "kanji-srs": "Anki-style web app to study Japanese kanji, built with Angular."
+      "kanji-srs": "Anki/Duolingo-style web app to practice Japanese language, built with Angular."
     }
   },
   "contact": {
