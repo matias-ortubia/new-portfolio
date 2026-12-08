@@ -30,7 +30,24 @@
   },
   "experience": {
     "title": "経歴",
-    "kana": ""
+    "kana": "",
+    "present": "現在",
+    "entries": {
+      "despegar": {
+        "role": "Full Stack Developer",
+        "bullets": [
+          "Tu primer logro acá.",
+          "Tu segundo logro acá."
+        ]
+      },
+      "huenei": {
+        "role": "Full Stack Developer",
+        "bullets": [
+          "Developer for proyect with ICBC",
+          "Migrations to new tecnologies"
+        ]
+      }
+    }
   },
   "projects": {
     "title": "プロジェクト",

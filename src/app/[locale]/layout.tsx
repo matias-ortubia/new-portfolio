@@ -6,6 +6,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "@fontsource/m-plus-1-code/400.css";
 import "@fontsource/m-plus-1-code/500.css";
 import { routing } from "@/i18n/routing";
+import ThemeScript from "@/components/controls/ThemeScript";
 import ActiveSectionProvider from "@/components/nav/ActiveSectionProvider";
 import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
 import Shell from "@/components/shell/Shell";
@@ -39,11 +40,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} data-theme="dark" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    // Sin data-theme fijo: lo manejan el script inicial y el toggle. Si
+    // estuviera acá, cada remontaje del layout (cambio de idioma) lo pisaría.
+    // El modo oscuro es el valor por defecto del CSS (:root).
+    <html lang={locale} suppressHydrationWarning>
       <body>
+        <ThemeScript code={themeScript} />
         <NextIntlClientProvider>
           <SmoothScrollProvider>
             <ActiveSectionProvider>

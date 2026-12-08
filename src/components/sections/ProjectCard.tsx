@@ -17,6 +17,8 @@ export default function ProjectCard({
   featured = false,
   labels,
 }: ProjectCardProps) {
+  const tall = project.shape === "tall";
+
   return (
     <Panel
       title={project.name}
@@ -24,14 +26,14 @@ export default function ProjectCard({
       interactive
       className={`${styles.card} ${featured ? styles.featured : ""}`}
     >
-      <div className={styles.shot}>
+      <div className={`${styles.shot} ${tall ? styles.shotTall : ""}`}>
         {project.image ? (
           <Image
             src={project.image}
             alt=""
-            width={960}
-            height={540}
-            sizes="(min-width: 1024px) 420px, 100vw"
+            width={tall ? 540 : 960}
+            height={tall ? 960 : 540}
+            sizes={tall ? "240px" : "(min-width: 1024px) 420px, 100vw"}
           />
         ) : (
           <span>{labels.screenshot}</span>

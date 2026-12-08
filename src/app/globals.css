@@ -4,14 +4,14 @@
    ------------------------------------------------------------------ */
 :root,
 [data-theme="dark"] {
-  --color-bg: #0f1117;
-  --color-border: #2f3442;
-  --color-border-active: #d85a30;
-  --color-text: #e6e4dc;
-  --color-text-muted: #8a8a82;
-  --color-accent: #d85a30; /* foco, selección, énfasis */
-  --color-info: #7fb4a8; /* stacks, roles, subtítulos */
-  --color-link: #f0c674; /* links y detalles */
+  --color-bg: #1e1e2e;
+  --color-border: #45475a;
+  --color-border-active: #fab387;
+  --color-text: #cdd6f4;
+  --color-text-muted: #9399b2;
+  --color-accent: #fab387;
+  --color-info: #94e2d5;
+  --color-link: #cba6f7;
   color-scheme: dark;
 }
 

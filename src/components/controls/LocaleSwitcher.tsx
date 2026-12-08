@@ -5,7 +5,6 @@ import { routing } from "@/i18n/routing";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import styles from "./controls.module.css";
 
-// Etiquetas fijas (no traducidas): cada persona reconoce su idioma.
 const labels: Record<string, { text: string; lang: string }> = {
   es: { text: "es", lang: "es" },
   en: { text: "en", lang: "en" },

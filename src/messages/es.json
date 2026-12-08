@@ -48,15 +48,22 @@
   "experience": {
     "title": "Experiencia",
     "kana": "経歴",
-    "entry": {
-      "role": "Full Stack Developer",
-      "company": "Nombre de la empresa (a completar)",
-      "period": "Inicio — presente",
-      "bullets": [
-        "Ejemplo: qué construiste y qué impacto tuvo.",
-        "Ejemplo: tecnologías y responsabilidades.",
-        "Ejemplo: equipos o marcas con las que trabajaste."
-      ]
+    "present": "presente",
+    "entries": {
+      "despegar": {
+        "role": "Full Stack Developer",
+        "bullets": [
+          "Tu primer logro acá.",
+          "Tu segundo logro acá."
+        ]
+      },
+      "huenei": {
+        "role": "Full Stack Developer",
+        "bullets": [
+          "Desarrollador para proyecto con ICBC",
+          "Migración de aplicaciones a nuevas tecnologías"
+        ]
+      }
     }
   },
   "projects": {
@@ -66,7 +73,7 @@
     "demo": "demo",
     "screenshot": "captura",
     "items": {
-      "pokemon-gacha": "App de gacha de Pokémon que consume PokeAPI, migrada de JavaScript vanilla a React con TypeScript.",
+      "pokemon-gacha": "App de gacha de Pokémon que consume PokeAPI.",
       "wordle-app": "Juego tipo Wordle con una base de datos de palabras en PostgreSQL.",
       "kanji-srs": "App web tipo Anki para estudiar kanjis, hecha con Angular."
     }
@@ -74,6 +81,6 @@
   "contact": {
     "title": "Contacto",
     "kana": "連絡先",
-    "body": "Estoy abierto a nuevas oportunidades y proyectos interesantes. La mejor forma de contactarme es por mail o LinkedIn."
+    "body": "Estoy abierto a nuevas oportunidades y proyectos interesantes."
   }
 }
