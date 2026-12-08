@@ -2,10 +2,8 @@ export type ExperienceEntry = {
   // Clave de los textos en messages: experience.entries.<id>
   id: string;
   company: string;
-  // Mes y año ("YYYY-MM"). Se formatean según el idioma de la página.
   start: string;
-  // null = trabajo actual (se muestra "presente").
-  end: string | null;
+  end: string | null; // null: presente
 };
 
 // Orden: del más reciente al más antiguo.
