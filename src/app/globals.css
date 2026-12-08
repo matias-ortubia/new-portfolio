@@ -16,14 +16,14 @@
 }
 
 [data-theme="light"] {
-  --color-bg: #f4f1ea;
-  --color-border: #cfc9bb;
-  --color-border-active: #b8431c;
-  --color-text: #1c1b18;
-  --color-text-muted: #66645c;
-  --color-accent: #b8431c;
-  --color-info: #2f6f62;
-  --color-link: #8a5a00;
+  --color-bg: #eff1f5;
+  --color-border: #acb0be;
+  --color-border-active: #b84a00;
+  --color-text: #4c4f69;
+  --color-text-muted: #5c5f77;
+  --color-accent: #b84a00;
+  --color-info: #117078;
+  --color-link: #8839ef;
   color-scheme: light;
 }
 
