@@ -1,10 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import styles from "./Reveal.module.css";
 
-// Aparición suave al entrar al viewport (scroll reveal). Se usa una sola vez
-// por bloque para que no resulte recargado.
+// Aparición suave al entrar al viewport (scroll reveal), sin librerías: un
+// IntersectionObserver y una transición CSS. El contenido es visible por
+// defecto (SSR, sin JS, reduced motion); recién al montar se oculta lo que
+// está fuera de pantalla y se muestra cuando entra.
 export default function Reveal({
   children,
   delay = 0,
@@ -12,18 +14,35 @@ export default function Reveal({
   children: ReactNode;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
 
-  if (reduce) return <>{children}</>;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Lo que ya está a la vista al cargar no se anima.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    el.dataset.reveal = "hidden";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.reveal = "shown";
+        observer.disconnect();
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay, ease: "easeOut" }}
+    <div
+      ref={ref}
+      className={styles.root}
+      style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -8,7 +8,6 @@ import "@fontsource/m-plus-1-code/500.css";
 import { routing } from "@/i18n/routing";
 import ThemeScript from "@/components/controls/ThemeScript";
 import ActiveSectionProvider from "@/components/nav/ActiveSectionProvider";
-import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
 import Shell from "@/components/shell/Shell";
 import Sidebar from "@/components/shell/Sidebar";
 import { MobileBottomBar, MobileTopBar } from "@/components/shell/MobileBars";
@@ -47,17 +46,15 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body>
         <ThemeScript code={themeScript} />
         <NextIntlClientProvider>
-          <SmoothScrollProvider>
-            <ActiveSectionProvider>
-              <Shell
-                sidebar={<Sidebar />}
-                mobileTop={<MobileTopBar />}
-                mobileBottom={<MobileBottomBar />}
-              >
-                {children}
-              </Shell>
-            </ActiveSectionProvider>
-          </SmoothScrollProvider>
+          <ActiveSectionProvider>
+            <Shell
+              sidebar={<Sidebar />}
+              mobileTop={<MobileTopBar />}
+              mobileBottom={<MobileBottomBar />}
+            >
+              {children}
+            </Shell>
+          </ActiveSectionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

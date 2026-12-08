@@ -107,18 +107,23 @@ button {
   color: var(--color-bg);
 }
 
-/* Recomendado por Lenis para que no pelee con el scroll nativo. */
-html.lenis,
-html.lenis body {
-  height: auto;
+/* Los links "#seccion" scrollean suave; scroll-padding deja libre la barra
+   superior en mobile y un margen chico en desktop. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 32px;
+  }
 }
 
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

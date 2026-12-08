@@ -1,0 +1,13 @@
+.root[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.root[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out;
+  transition-delay: var(--reveal-delay, 0s);
+}
