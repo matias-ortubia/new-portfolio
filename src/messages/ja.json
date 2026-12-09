@@ -77,12 +77,12 @@
     },
     "details": {
       "jp-practice": [{
-          "title": "Contexto",
-          "text": "..."
+          "title": "背景",
+          "text": "このアプリは、もともとコースの仲間と共有するために作りました。そのため、練習できる内容は、試験で出題された範囲だけです。"
         },
         {
-          "title": "Cómo funciona",
-          "text": "..."
+          "title": "仕組み",
+          "text": "Anki と同じ間隔反復（SRS）の考え方を使っています。苦手なカードは早めに、覚えたカードは少しずつ間隔をあけて、復習に出てきます。"
         }
       ],
       "wordle-game": [{
@@ -103,7 +103,11 @@
           "text": "..."
         }
       ]
-    }
+    },
+    "open": "詳細を見る",
+    "close": "閉じる",
+    "closeHint": "esc で閉じる",
+    "screenshotAlt": "{name} のスクリーンショット"
   },
   "contact": {
     "title": "連絡先",

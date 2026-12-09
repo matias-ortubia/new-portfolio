@@ -66,17 +66,24 @@ export default function ProjectDetails({
           if (event.target === event.currentTarget) close();
         }}
       >
-        <h3 id={titleId} className={styles.title}>
-          {name}
-        </h3>
-        <button
-          type="button"
-          className={styles.close}
-          onClick={close}
-          aria-label={labels.close}
-        >
-          [x]
-        </button>
+        <header className={styles.bar}>
+          <h3 id={titleId} className={styles.title}>
+            {name}
+          </h3>
+          <div className={styles.barActions}>
+            <span className={styles.hint} aria-hidden="true">
+              {labels.hint}
+            </span>
+            <button
+              type="button"
+              className={styles.close}
+              onClick={close}
+              aria-label={labels.close}
+            >
+              [x]
+            </button>
+          </div>
+        </header>
 
         <div className={styles.body}>
           {shot ? (
@@ -136,10 +143,6 @@ export default function ProjectDetails({
             </div>
           ) : null}
         </div>
-
-        <p className={styles.hint} aria-hidden="true">
-          {labels.hint}
-        </p>
       </dialog>
     </>
   );
