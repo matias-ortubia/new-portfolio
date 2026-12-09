@@ -10,6 +10,7 @@
   --color-text: #cdd6f4;
   --color-text-muted: #a6adc8;
   --color-accent: #fab387;
+  --color-cursor: #94e2d5;
   --color-info: #94e2d5;
   --color-link: #cba6f7;
   color-scheme: dark;
@@ -22,6 +23,7 @@
   --color-text: #4c4f69;
   --color-text-muted: #5c5f77;
   --color-accent: #b84a00;
+  --color-cursor: #117078;
   --color-info: #117078;
   --color-link: #8839ef;
   color-scheme: light;
