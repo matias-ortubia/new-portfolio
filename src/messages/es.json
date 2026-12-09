@@ -71,9 +71,9 @@
     "demo": "demo",
     "screenshot": "captura",
     "items": {
-      "pokemon-gacha": "App de gacha de Pokémon que consume PokeAPI.",
-      "wordle-app": "Juego tipo Wordle con una base de datos de palabras en PostgreSQL.",
-      "kanji-srs": "App web tipo Anki/Duolingo para practicar japonés, hecha con Angular."
+      "jp-practice": "App web tipo Anki/Duolingo para practicar japonés, hecha con Angular.",
+      "wordle-game": "Juego tipo Wordle con una base de datos de palabras en PostgreSQL.",
+      "pokemon-gacha": "App de gacha de Pokémon que consume PokeAPI."
     }
   },
   "contact": {

@@ -10,11 +10,10 @@ export type Project = {
   shape?: "wide" | "tall";
 };
 
-// El primero se muestra destacado. TODO: completar repos, demos y capturas.
 export const projects: Project[] = [
   {
-    slug: "kanji-srs",
-    name: "kanji-srs",
+    slug: "jp-practice",
+    name: "japanese-practice",
     stack: ["Angular", "TypeScript", "SCSS"],
     shape: "tall",
     repo: "https://github.com/matias-ortubia/kanji-practice",
@@ -22,8 +21,8 @@ export const projects: Project[] = [
     image: "/projects/japanese-practice.png",
   },
   {
-    slug: "wordle-app",
-    name: "wordle-app",
+    slug: "wordle-game",
+    name: "wordle-game",
     stack: ["React", "Node.js", "Express.js", "PostgreSQL", "AWS"],
     shape: "tall",
     repo: "https://github.com/matias-ortubia/react-wordle",
