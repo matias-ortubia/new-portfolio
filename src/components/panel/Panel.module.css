@@ -23,7 +23,11 @@
   font-size: 0.875em;
   line-height: 1.4;
   color: var(--color-text-muted);
-  transition: color 0.2s ease;
+  /* background-color acompaña al del body: si no, al cambiar de tema el
+     fondo del título cambia antes y se ve el recuadro. */
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .title {
