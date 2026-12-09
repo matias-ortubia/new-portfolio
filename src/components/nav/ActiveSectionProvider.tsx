@@ -30,12 +30,15 @@ export default function ActiveSectionProvider({
       .filter((el): el is HTMLElement => el !== null);
     if (elements.length === 0) return;
 
-    // La sección activa es la última cuyo borde superior ya pasó una línea de
-    // referencia (35% del alto del viewport). Se recalcula en cada scroll en
-    // lugar de depender de eventos de IntersectionObserver: estos solo avisan
-    // cuando una sección entra o sale, y al subir desde el final de la página
+    // La sección activa es la última cuyo borde superior ya llegó a la zona de
+    // arriba de la pantalla: la misma donde cae una sección al hacer clic en el
+    // nav (scroll-padding-top del CSS, más un margen). Con una línea más abajo,
+    // una sección corta (Skills en desktop) quedaba "pasada" por la siguiente
+    // apenas se anclaba arriba, y el nav marcaba la equivocada.
+    // Se recalcula en cada scroll en lugar de depender de IntersectionObserver:
+    // este solo avisa cuando una sección entra o sale, y al subir desde el final
     // proyectos ya "estaba dentro" y nunca volvía a avisar.
-    const REFERENCE = 0.35;
+    const MARGIN = 16;
     let frame = 0;
     let current: string = elements[0].id;
     const last = elements[elements.length - 1];
@@ -51,7 +54,11 @@ export default function ActiveSectionProvider({
         // Al llegar al final, la última sección puede no alcanzar la línea.
         next = last.id;
       } else {
-        const line = window.innerHeight * REFERENCE;
+        const padding =
+          parseFloat(
+            getComputedStyle(document.documentElement).scrollPaddingTop,
+          ) || 0;
+        const line = padding + MARGIN;
         for (const el of elements) {
           if (el.getBoundingClientRect().top <= line) next = el.id;
         }
