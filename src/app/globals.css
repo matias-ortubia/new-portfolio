@@ -5,10 +5,10 @@
 :root,
 [data-theme="dark"] {
   --color-bg: #11111b;
-  --color-border: #45475a;
+  --color-border: #585b70;
   --color-border-active: #fab387;
   --color-text: #cdd6f4;
-  --color-text-muted: #9399b2;
+  --color-text-muted: #a6adc8;
   --color-accent: #fab387;
   --color-info: #94e2d5;
   --color-link: #cba6f7;
