@@ -74,7 +74,40 @@
       "jp-practice": "App web tipo Anki/Duolingo para practicar japonés, hecha con Angular.",
       "wordle-game": "Juego tipo Wordle con una base de datos de palabras en PostgreSQL.",
       "pokemon-gacha": "App de gacha de Pokémon que consume PokeAPI."
-    }
+    },
+    "details": {
+      "jp-practice": [{
+          "title": "Contexto",
+          "text": "..."
+        },
+        {
+          "title": "Cómo funciona",
+          "text": "..."
+        }
+      ],
+      "wordle-game": [{
+          "title": "Contexto",
+          "text": "..."
+        },
+        {
+          "title": "Cómo funciona",
+          "text": "..."
+        }
+      ],
+      "pokemon-gacha": [{
+          "title": "Contexto",
+          "text": "..."
+        },
+        {
+          "title": "Cómo funciona",
+          "text": "..."
+        }
+      ]
+    },
+    "open": "ver detalles",
+    "close": "Cerrar",
+    "closeHint": "esc para cerrar",
+    "screenshotAlt": "Captura de {name}"
   },
   "contact": {
     "title": "Contacto",

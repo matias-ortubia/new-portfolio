@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Panel from "@/components/panel/Panel";
 import type { Project } from "@/data/projects";
+import ProjectDetails, {
+  type DetailLabels,
+  type DetailSection,
+} from "./projectDetails/ProjectDetails";
 import styles from "./sections.module.css";
 
 type ProjectCardProps = {
@@ -8,6 +12,8 @@ type ProjectCardProps = {
   description: string;
   featured?: boolean;
   labels: { repo: string; demo: string; screenshot: string };
+  // Si no hay detalles para el proyecto, no se muestra el botón.
+  details?: { sections: DetailSection[]; labels: DetailLabels };
 };
 
 // Siempre visible: no hace falta hover ni click para ver de qué trata.
@@ -16,6 +22,7 @@ export default function ProjectCard({
   description,
   featured = false,
   labels,
+  details,
 }: ProjectCardProps) {
   const tall = project.shape === "tall";
 
@@ -42,8 +49,8 @@ export default function ProjectCard({
       <div>
         <p>{description}</p>
         <p className={styles.stack}>{project.stack.join(" · ")}</p>
-        {project.repo || project.demo ? (
-          <p className={styles.cardLinks}>
+        {project.repo || project.demo || details ? (
+          <div className={styles.cardLinks}>
             {project.repo ? (
               <a href={project.repo} target="_blank" rel="noopener noreferrer">
                 {labels.repo} <span aria-hidden="true">↗</span>
@@ -54,7 +61,23 @@ export default function ProjectCard({
                 {labels.demo} <span aria-hidden="true">↗</span>
               </a>
             ) : null}
-          </p>
+            {details ? (
+              <ProjectDetails
+                name={project.name}
+                stack={project.stack}
+                sections={details.sections}
+                images={
+                  project.image
+                    ? [project.image, ...(project.gallery ?? [])]
+                    : (project.gallery ?? [])
+                }
+                tall={tall}
+                repo={project.repo}
+                demo={project.demo}
+                labels={details.labels}
+              />
+            ) : null}
+          </div>
         ) : null}
       </div>
     </Panel>

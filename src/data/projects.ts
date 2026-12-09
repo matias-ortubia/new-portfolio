@@ -5,6 +5,7 @@ export type Project = {
   repo?: string;
   demo?: string;
   image?: string;
+  gallery?: string[];
   // "wide" (16:9, por defecto) para apps de escritorio; "tall" (9:16) para
   // apps pensadas para mobile.
   shape?: "wide" | "tall";

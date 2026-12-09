@@ -1,0 +1,194 @@
+/* Botón de la card: se ve como los links de repo y demo. */
+.trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Ventana ---------- */
+/* Misma gramática que los paneles: título y [x] sobre el borde. */
+.window {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  margin: auto; /* el reset global de margin lo dejaba pegado arriba a la izquierda */
+  padding: 0;
+  border: 1px solid var(--color-border-active);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: visible; /* el título y la [x] sobresalen del borde */
+}
+
+.window[open] {
+  display: flex;
+  flex-direction: column;
+  animation: windowIn 0.15s ease-out;
+}
+
+.window::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+@keyframes windowIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.title,
+.close,
+.hint {
+  position: absolute;
+  background: var(--color-bg);
+  padding: 0 8px;
+  font-size: 0.875em;
+  line-height: 1.4;
+}
+
+.title {
+  top: 0;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.close {
+  top: 0;
+  right: 12px;
+  transform: translateY(-50%);
+  border: 0;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--color-accent);
+}
+
+.hint {
+  bottom: 0;
+  right: 12px;
+  transform: translateY(50%);
+  color: var(--color-text-muted);
+}
+
+/* Sin teclado físico no tiene sentido "esc para cerrar". */
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+.body {
+  display: grid;
+  gap: 20px;
+  padding: 28px 20px 24px;
+  overflow-y: auto;
+  max-height: calc(100dvh - 50px);
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 768px) {
+  .body {
+    padding: 32px 28px 28px;
+  }
+}
+
+/* ---------- Capturas ---------- */
+.gallery {
+  display: grid;
+  gap: 12px;
+}
+
+.shot {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 1px dashed var(--color-border);
+  overflow: hidden;
+}
+
+.shotTall {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 260px);
+  margin-inline: auto;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.thumb {
+  display: block;
+  width: 72px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.thumbTall {
+  width: 40px;
+  aspect-ratio: 9 / 16;
+}
+
+.thumb[aria-current="true"],
+.thumb:hover {
+  border-color: var(--color-border-active);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ---------- Texto ---------- */
+.section {
+  display: grid;
+  gap: 4px;
+  max-width: 68ch;
+}
+
+.sectionTitle {
+  color: var(--color-info);
+  font-weight: 500;
+}
+
+.stack {
+  color: var(--color-info);
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+  color: var(--color-link);
+}
+
+.links a:hover {
+  text-decoration: underline;
+}

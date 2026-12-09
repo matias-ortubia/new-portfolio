@@ -74,6 +74,35 @@
       "jp-practice": "Angular で作った、漢字と文法を練習するための Anki/Duolingo 風 Web アプリ。",
       "wordle-game": "PostgreSQL の単語データベースを使った Wordle 風ゲーム。",
       "pokemon-gacha": "PokeAPI を利用したポケモンのガチャアプリ。"
+    },
+    "details": {
+      "jp-practice": [{
+          "title": "Contexto",
+          "text": "..."
+        },
+        {
+          "title": "Cómo funciona",
+          "text": "..."
+        }
+      ],
+      "wordle-game": [{
+          "title": "Contexto",
+          "text": "..."
+        },
+        {
+          "title": "Cómo funciona",
+          "text": "..."
+        }
+      ],
+      "pokemon-gacha": [{
+          "title": "Contexto",
+          "text": "..."
+        },
+        {
+          "title": "Cómo funciona",
+          "text": "..."
+        }
+      ]
     }
   },
   "contact": {

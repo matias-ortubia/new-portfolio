@@ -114,6 +114,10 @@ button {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 64px;
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 @media (min-width: 1024px) {
