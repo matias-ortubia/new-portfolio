@@ -24,7 +24,7 @@
     "switchLanguage": "Cambiar idioma"
   },
   "hero": {
-    "greeting": "ようこそ · bienvenido",
+    "greeting": "¡Hola! Soy...",
     "role": "full stack developer",
     "name": "Matías Ortubia",
     "tagline": "Construyo APIs REST y aplicaciones web con Java, Angular y React. Buenos Aires, Argentina.",
@@ -33,21 +33,18 @@
   },
   "about": {
     "title": "Sobre mí",
-    "kana": "自己紹介",
     "p1": "¡Un gusto! Soy Matías Ortubia, desarrollador web Full Stack de Buenos Aires, Argentina.",
     "p2": "Tengo 3 años de experiencia profesional desarrollando APIs REST y aplicaciones web en una empresa líder con fuerte presencia en Latinoamérica. Trabajé tanto con tecnologías de backend como de frontend, construyendo y manteniendo aplicaciones usadas por múltiples marcas y equipos.",
     "p3": "Me apasiona la tecnología y disfruto de aprender nuevas habilidades, explorar nuevas tecnologías y desafiarme para construir soluciones efectivas e innovadoras."
   },
   "skills": {
     "title": "Skills",
-    "kana": "スキル",
     "backend": "Backend",
     "frontend": "Frontend",
     "cloud": "Cloud y herramientas"
   },
   "experience": {
     "title": "Experiencia",
-    "kana": "経歴",
     "present": "presente",
     "entries": {
       "despegar": {
@@ -70,7 +67,6 @@
   },
   "projects": {
     "title": "Proyectos",
-    "kana": "プロジェクト",
     "repo": "repo",
     "demo": "demo",
     "screenshot": "captura",
@@ -82,7 +78,6 @@
   },
   "contact": {
     "title": "Contacto",
-    "kana": "連絡先",
     "body": "Estoy abierto a nuevas oportunidades y proyectos interesantes."
   }
 }

@@ -8,7 +8,7 @@ export default async function Contact() {
   const t = await getTranslations("contact");
 
   return (
-    <Panel id="contact" title={t("title")} kana={t("kana")} spy>
+    <Panel id="contact" title={t("title")} spy>
       <Reveal>
         <div className={styles.prose}>
           <p>{t("body")}</p>

@@ -7,7 +7,7 @@ export default async function About() {
   const t = await getTranslations("about");
 
   return (
-    <Panel id="about" title={t("title")} kana={t("kana")} spy>
+    <Panel id="about" title={t("title")} spy>
       <Reveal>
         <div className={styles.prose}>
           <p>{t("p1")}</p>

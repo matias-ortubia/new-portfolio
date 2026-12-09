@@ -3,8 +3,6 @@ import styles from "./Panel.module.css";
 
 type PanelProps = {
   title: string;
-  // Texto decorativo en japonés sobre el borde derecho. Vacío = no se muestra.
-  kana?: string;
   id?: string;
   // Etiqueta del título. "p" para paneles que no son parte del esquema de
   // encabezados del documento (por ejemplo, los del sidebar).
@@ -20,7 +18,6 @@ type PanelProps = {
 
 export default function Panel({
   title,
-  kana,
   id,
   titleTag: Title = "h2",
   spy = false,
@@ -43,11 +40,6 @@ export default function Panel({
       <Title id={titleId} className={styles.title}>
         {title}
       </Title>
-      {kana ? (
-        <span className={styles.kana} lang="ja" aria-hidden="true">
-          {kana}
-        </span>
-      ) : null}
       {children}
     </section>
   );

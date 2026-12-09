@@ -24,7 +24,7 @@
     "switchLanguage": "Switch language"
   },
   "hero": {
-    "greeting": "ようこそ · welcome",
+    "greeting": "Hello! I'm...",
     "role": "full stack developer",
     "name": "Matías Ortubia",
     "tagline": "I build REST APIs and web applications with Java, Angular and React. Buenos Aires, Argentina.",
@@ -33,21 +33,18 @@
   },
   "about": {
     "title": "About",
-    "kana": "自己紹介",
     "p1": "Nice to meet you! I'm Matías Ortubia, a Full Stack web developer from Buenos Aires, Argentina.",
     "p2": "I have 3 years of professional experience building REST APIs and web applications at a leading company with a strong presence across Latin America. I worked with both backend and frontend technologies, building and maintaining applications used by multiple brands and teams.",
     "p3": "I'm passionate about technology and enjoy learning new skills, exploring new technologies and challenging myself to build effective, innovative solutions."
   },
   "skills": {
     "title": "Skills",
-    "kana": "スキル",
     "backend": "Backend",
     "frontend": "Frontend",
     "cloud": "Cloud and tools"
   },
   "experience": {
     "title": "Experience",
-    "kana": "経歴",
     "present": "present",
     "entries": {
       "despegar": {
@@ -70,7 +67,6 @@
   },
   "projects": {
     "title": "Projects",
-    "kana": "プロジェクト",
     "repo": "repo",
     "demo": "demo",
     "screenshot": "screenshot",
@@ -82,7 +78,6 @@
   },
   "contact": {
     "title": "Contact",
-    "kana": "連絡先",
     "body": "I'm open to new opportunities and interesting projects."
   }
 }

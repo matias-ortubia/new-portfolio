@@ -8,7 +8,7 @@ export default async function Skills() {
   const t = await getTranslations("skills");
 
   return (
-    <Panel id="skills" title={t("title")} kana={t("kana")} spy>
+    <Panel id="skills" title={t("title")} spy>
       <Reveal>
         <div className={styles.skillGrid}>
           {skillGroups.map((group) => (

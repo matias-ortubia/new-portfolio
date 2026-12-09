@@ -20,7 +20,7 @@ export default async function Experience() {
   };
 
   return (
-    <Panel id="experience" title={t("title")} kana={t("kana")} spy>
+    <Panel id="experience" title={t("title")} spy>
       <Reveal>
         <div className={styles.entries}>
           {experience.map((entry) => {

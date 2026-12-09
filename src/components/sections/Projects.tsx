@@ -15,7 +15,7 @@ export default async function Projects() {
   const [featured, ...rest] = projects;
 
   return (
-    <Panel id="projects" title={t("title")} kana={t("kana")} spy>
+    <Panel id="projects" title={t("title")} spy>
       <Reveal>
         <div className={styles.projects}>
           <ProjectCard
