@@ -9,7 +9,7 @@ export const site = {
   links: {
     github: "https://github.com/matias-ortubia/",
     linkedin: "https://www.linkedin.com/in/matiasortubia/",
-    email: "matiortubia@gmail.com",
+    email: "mailto:matiortubia@gmail.com",
   },
 } as const;
 
