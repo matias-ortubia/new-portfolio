@@ -30,29 +30,57 @@ export default function ActiveSectionProvider({
       .filter((el): el is HTMLElement => el !== null);
     if (elements.length === 0) return;
 
-    // Banda angosta en el medio del viewport: la sección que la cruza es la activa.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id as SectionId);
-        }
-      },
-      { rootMargin: "-35% 0px -55% 0px" },
-    );
-    elements.forEach((el) => observer.observe(el));
+    // La sección activa es la última cuyo borde superior ya pasó una línea de
+    // referencia (35% del alto del viewport). Se recalcula en cada scroll en
+    // lugar de depender de eventos de IntersectionObserver: estos solo avisan
+    // cuando una sección entra o sale, y al subir desde el final de la página
+    // proyectos ya "estaba dentro" y nunca volvía a avisar.
+    const REFERENCE = 0.35;
+    let frame = 0;
+    let current: string = elements[0].id;
+    const last = elements[elements.length - 1];
 
-    // Al llegar al final de la página, la última sección puede no cruzar la banda.
-    const onScroll = () => {
+    const update = () => {
+      frame = 0;
       const atBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 4;
-      if (atBottom) setActive(sectionIds[sectionIds.length - 1]);
+
+      let next = elements[0].id;
+      if (atBottom) {
+        // Al llegar al final, la última sección puede no alcanzar la línea.
+        next = last.id;
+      } else {
+        const line = window.innerHeight * REFERENCE;
+        for (const el of elements) {
+          if (el.getBoundingClientRect().top <= line) next = el.id;
+        }
+        // Al subir desde el final, la última sección sigue activa mientras
+        // quede alguna parte visible en pantalla.
+        if (
+          current === last.id &&
+          next !== last.id &&
+          last.getBoundingClientRect().top < window.innerHeight
+        ) {
+          next = last.id;
+        }
+      }
+      current = next;
+      setActive(current as SectionId);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const schedule = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, []);
 
