@@ -22,12 +22,30 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+// Imagen que se muestra al compartir el link (WhatsApp, LinkedIn, etc.).
+const OG_IMAGE = "/og.png";
+const OG_ALT = "Matías Ortubia — full stack developer";
+
 export async function generateMetadata({
   params,
 }: Pick<Props, "params">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description") };
+  return {
+    title: t("title"),
+    description: t("description"),
+    openGraph: {
+      type: "website",
+      title: t("title"),
+      description: t("description"),
+      locale,
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_ALT }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [{ url: OG_IMAGE, alt: OG_ALT }],
+    },
+  };
 }
 
 // Aplica el tema guardado antes del primer pintado, para evitar el parpadeo.
