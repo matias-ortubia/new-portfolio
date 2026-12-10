@@ -76,31 +76,34 @@
       "pokemon-gacha": "App de gacha de Pokémon que consume PokeAPI."
     },
     "details": {
-      "jp-practice": [{
+      "jp-practice": [
+        {
           "title": "Contexto",
-          "text": "..."
+          "text": "Desarrollé esta app para practicar para dos exámenes de japonés y compartirla con mis compañeros de curso. Comenzó como un clon de Anki para practicar kanji, y luego agregué secciones con distintos tipos de ejercicios para practicar gramática. Como está pensada para el curso que hacía en ese momento, los ejercicios son de nivel intermedio y los temas son, por ahora, los que nos tomaron en esos exámenes. El plan a futuro es seguir escalándola hasta que sea una aplicación completa de aprendizaje de idiomas."
         },
         {
           "title": "Cómo funciona",
-          "text": "..."
+          "text": "La barra de navegación permite cambiar entre los distintos temas, cada uno con tipos de ejercicios distintos. En el caso de kanji, por ejemplo, se utiliza un método de SRS (Spaced Repetition System) para recordar las lecturas y escrituras. Se puede ver una lista completa de las palabras a estudiar y dejarlas fuera del mazo si se considera que no son necesarias. En la sección de gramática, por otro lado, se incluyen ejercicios de vocabulario, partículas, keigo (lenguaje formal japonés) y estructuras gramaticales."
         }
       ],
-      "wordle-game": [{
+      "wordle-game": [
+        {
           "title": "Contexto",
-          "text": "..."
+          "text": "Hace un tiempo decidí, para practicar, deducir el algoritmo de validación de letras del juego Wordle, y lo programé en C. Luego de un tiempo, decidí desarrollar un juego real de Wordle y aplicar distintas tecnologías a modo de práctica. Por este motivo, este juego tiene un frontend; un backend con una API de la cual se obtienen las palabras a adivinar, así como la lógica de negocio; una base de datos con todas las palabras posibles; está desplegado en AWS, haciendo uso de los servicios EC2, RDS, S3 y CloudFront; usa Docker para desplegar el backend en EC2; y por último, GitHub Actions para aplicar CI/CD."
         },
         {
           "title": "Cómo funciona",
-          "text": "..."
+          "text": "El juego consiste en adivinar una palabra de 5 letras. Para eso, se debe comenzar escribiendo una palabra cualquiera. El juego se encargará de comparar la palabra enviada con la palabra a adivinar, y pintará las letras de la palabra escrita según si están en la palabra y si su posición es correcta. También se pintan las teclas del teclado en pantalla, para que el usuario pueda ver fácilmente qué letras ya probó. La palabra deberá adivinarse en 6 intentos o menos. En cada partida se elige una nueva palabra aleatoria."
         }
       ],
-      "pokemon-gacha": [{
+      "pokemon-gacha": [
+        {
           "title": "Contexto",
-          "text": "..."
+          "text": "Un gacha, o gachapón, es un juego donde se pueden obtener una serie de personajes o ítems aleatorios y coleccionarlos, normalmente a cambio de algún tipo de moneda o puntos. Esta app consume la PokeAPI, una API con información de pokémon, de la cual se obtienen los pokémon que el usuario gana. Estos se guardan en el localStorage del navegador, y la app permite ver una lista de todos los pokémon obtenidos."
         },
         {
           "title": "Cómo funciona",
-          "text": "..."
+          "text": "La vista \"Catch\" consta de dos botones, \"x1 pull\" y \"x10 pull\". Según qué botón se presione, se van a obtener 1 o 10 pokémon aleatorios. Esto se puede repetir todas las veces que se quiera. Luego, se pueden ver todos los pokémon obtenidos en la vista \"Obtained\"."
         }
       ]
     },

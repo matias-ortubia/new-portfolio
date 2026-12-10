@@ -71,36 +71,39 @@
     "demo": "demo",
     "screenshot": "screenshot",
     "items": {
-      "jp-practice": "Anki/Duolingo-style web app to practice Japanese language, built with Angular.",
+      "jp-practice": "Anki/Duolingo-style web app to practice Japanese, built with Angular.",
       "wordle-game": "Wordle-style game backed by a PostgreSQL word database.",
       "pokemon-gacha": "Pokémon gacha app that consumes the PokeAPI."
     },
     "details": {
-      "jp-practice": [{
-          "title": "Contexto",
-          "text": "..."
+      "jp-practice": [
+        {
+          "title": "Context",
+          "text": "I built this app to practice for two Japanese exams and to share it with my classmates. It started as an Anki clone for practicing kanji, and I later added sections with different types of exercises to practice grammar. Since it was designed for the course I was taking at the time, the exercises are intermediate level, and the topics are, for now, the ones we were tested on in those exams. The plan is to keep scaling it until it becomes a complete language-learning app."
         },
         {
-          "title": "Cómo funciona",
-          "text": "..."
+          "title": "How it works",
+          "text": "The navigation bar lets you switch between topics, each with its own types of exercises. For kanji, for example, it uses SRS (Spaced Repetition System) to help you remember readings and writings. You can see the full list of words to study and take out of the deck the ones you consider unnecessary. The grammar section, meanwhile, includes exercises on vocabulary, particles, keigo (formal Japanese) and grammatical structures."
         }
       ],
-      "wordle-game": [{
-          "title": "Contexto",
-          "text": "..."
+      "wordle-game": [
+        {
+          "title": "Context",
+          "text": "Some time ago, as practice, I decided to work out the letter-validation algorithm of the game Wordle, and I programmed it in C. After a while, I decided to build a real Wordle game and apply different technologies as practice. For that reason, the game has a frontend; a backend with an API that provides the words to guess, as well as the business logic; a database with all the possible words; it is deployed on AWS using EC2, RDS, S3 and CloudFront; it uses Docker to deploy the backend on EC2; and finally, GitHub Actions for CI/CD."
         },
         {
-          "title": "Cómo funciona",
-          "text": "..."
+          "title": "How it works",
+          "text": "The goal of the game is to guess a 5-letter word. To do that, you start by typing any word. The game compares the submitted word with the target word and colors each letter depending on whether it is in the word and whether its position is correct. The keys of the on-screen keyboard are colored too, so players can easily see which letters they have already tried. The word must be guessed in 6 attempts or fewer. A new random word is chosen for each game."
         }
       ],
-      "pokemon-gacha": [{
-          "title": "Contexto",
-          "text": "..."
+      "pokemon-gacha": [
+        {
+          "title": "Context",
+          "text": "A gacha, or gachapon, is a game where you obtain random characters or items and collect them, usually in exchange for some kind of currency or points. This app consumes the PokeAPI, an API with information about Pokémon, from which the Pokémon the user wins are obtained. They are saved in the browser's localStorage, and the app lets you see a list of all the Pokémon you have obtained."
         },
         {
-          "title": "Cómo funciona",
-          "text": "..."
+          "title": "How it works",
+          "text": "The \"Catch\" view has two buttons, \"x1 pull\" and \"x10 pull\". Depending on which one you press, you get 1 or 10 random Pokémon. You can repeat this as many times as you like. Then, you can see all the Pokémon you have obtained in the \"Obtained\" view."
         }
       ]
     },
