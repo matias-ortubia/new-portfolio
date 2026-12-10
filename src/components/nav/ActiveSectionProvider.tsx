@@ -30,56 +30,65 @@ export default function ActiveSectionProvider({
       .filter((el): el is HTMLElement => el !== null);
     if (elements.length === 0) return;
 
-    const MARGIN = 16;
-    let frame = 0;
-    let current: string = elements[0].id;
     const last = elements[elements.length - 1];
+    // Sección que cruzó la franja angosta (35%-45% desde arriba) por última vez.
+    let band = elements[0].id;
+    // Sección elegida con un clic en el nav: queda marcada hasta que la
+    // persona vuelve a scrollear por su cuenta (rueda, touch, teclado o barra).
+    let locked: string | null = null;
 
-    const update = () => {
-      frame = 0;
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4;
+    const atBottom = () =>
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4;
 
-      let next = elements[0].id;
-      if (atBottom) {
-        // Al llegar al final, la última sección puede no alcanzar la línea.
-        next = last.id;
-      } else {
-        const padding =
-          parseFloat(
-            getComputedStyle(document.documentElement).scrollPaddingTop,
-          ) || 0;
-        const line = padding + MARGIN;
-        for (const el of elements) {
-          if (el.getBoundingClientRect().top <= line) next = el.id;
-        }
-        // Al subir desde el final, la última sección sigue activa mientras
-        // quede alguna parte visible en pantalla.
-        if (
-          current === last.id &&
-          next !== last.id &&
-          last.getBoundingClientRect().top < window.innerHeight
-        ) {
-          next = last.id;
-        }
-      }
-      current = next;
-      setActive(current as SectionId);
+    const refresh = () => {
+      if (locked) return;
+      // Solo en el final de la página se fuerza la última sección (Contacto
+      // puede ser demasiado corta para llegar a la franja). Apenas se despega
+      // del final, vuelve a mandar la franja.
+      setActive((atBottom() ? last.id : band) as SectionId);
     };
 
-    const schedule = () => {
-      if (frame === 0) frame = window.requestAnimationFrame(update);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) band = entry.target.id;
+        }
+        refresh();
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    elements.forEach((el) => observer.observe(el));
+
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element).closest?.("a[href*='#']");
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const id = link.hash.slice(1);
+      if (!elements.some((el) => el.id === id)) return;
+      locked = id;
+      setActive(id as SectionId);
     };
 
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const release = () => {
+      if (locked === null) return;
+      locked = null;
+      refresh();
+    };
+
+    const userInputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+
+    refresh();
+    window.addEventListener("scroll", refresh, { passive: true });
+    document.addEventListener("click", onClick);
+    userInputs.forEach((type) =>
+      window.addEventListener(type, release, { passive: true }),
+    );
 
     return () => {
-      if (frame !== 0) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      window.removeEventListener("scroll", refresh);
+      document.removeEventListener("click", onClick);
+      userInputs.forEach((type) => window.removeEventListener(type, release));
     };
   }, []);
 
