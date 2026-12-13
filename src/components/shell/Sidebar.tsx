@@ -4,6 +4,7 @@ import SectionLinks from "@/components/nav/SectionLinks";
 import SocialLinks from "@/components/nav/SocialLinks";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import ThemeToggle from "@/components/controls/ThemeToggle";
+import ShortcutsHint from "@/components/controls/ShortcutsHint";
 import styles from "./Shell.module.css";
 
 // Solo se ve en desktop (el CSS lo oculta en pantallas chicas).
@@ -24,6 +25,7 @@ export default async function Sidebar() {
         <div className={styles.controlsStack}>
           <LocaleSwitcher />
           <ThemeToggle />
+          <ShortcutsHint />
         </div>
       </Panel>
     </div>

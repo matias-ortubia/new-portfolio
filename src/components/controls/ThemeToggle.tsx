@@ -2,9 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
+import { getTheme, toggleTheme, type Theme } from "@/lib/theme";
 import styles from "./controls.module.css";
-
-type Theme = "dark" | "light";
 
 // El tema vive en document.documentElement.dataset.theme (lo setea un script
 // inline antes de pintar, para que no haya parpadeo). Acá solo lo leemos.
@@ -17,8 +16,7 @@ function subscribe(callback: () => void) {
   return () => observer.disconnect();
 }
 
-const getSnapshot = (): Theme =>
-  document.documentElement.dataset.theme === "light" ? "light" : "dark";
+const getSnapshot = getTheme;
 
 const getServerSnapshot = (): Theme => "dark";
 
@@ -26,20 +24,10 @@ export default function ThemeToggle() {
   const t = useTranslations("controls");
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  function toggle() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      window.localStorage.setItem("theme", next);
-    } catch {
-      // modo privado o storage bloqueado: el tema igual cambia en esta visita
-    }
-  }
-
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={toggleTheme}
       className={styles.button}
       aria-label={t("switchTheme")}
     >
