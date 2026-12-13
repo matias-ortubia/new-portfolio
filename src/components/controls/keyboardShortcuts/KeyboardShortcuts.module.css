@@ -1,0 +1,130 @@
+.window {
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  margin: auto; /* el reset global de margin lo dejaba pegado arriba a la izquierda */
+  padding: 0;
+  border: 1px solid var(--color-border-active);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.window[open] {
+  display: flex;
+  flex-direction: column;
+  animation: windowIn 0.15s ease-out;
+}
+
+.window::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+@keyframes windowIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875em;
+  line-height: 1.4;
+}
+
+.title {
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.barActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+.close {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--color-accent);
+}
+
+/* ---------- Lista de atajos ---------- */
+.body {
+  display: grid;
+  gap: 20px;
+  min-height: 0;
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+}
+
+.list + .list {
+  padding-top: 20px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 5ch 1fr;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.key {
+  display: inline-block;
+  min-width: 3ch;
+  padding: 0 6px;
+  border: 1px solid var(--color-border);
+  color: var(--color-info);
+  font: inherit;
+  text-align: center;
+}
+
+/* ---------- Aviso de "mail copiado" ---------- */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-active);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.875em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.toast[data-visible="true"] {
+  opacity: 1;
+}

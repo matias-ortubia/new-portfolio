@@ -117,5 +117,16 @@
     "body": "I'm open to new opportunities and interesting projects.",
     "copy": "copy",
     "copied": "copied ✓"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "hint": "shortcuts",
+    "close": "Close",
+    "closeHint": "esc to close",
+    "theme": "Switch theme",
+    "language": "Switch language",
+    "email": "Copy email",
+    "help": "Show this help",
+    "emailCopied": "email copied ✓"
   }
 }

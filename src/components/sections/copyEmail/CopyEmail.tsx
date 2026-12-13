@@ -1,36 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { copyText } from "@/lib/copyText";
 import styles from "./CopyEmail.module.css";
 
 type Props = {
   address: string;
   labels: { copy: string; copied: string };
 };
-
-// Copia con la API moderna y, si el navegador no la ofrece (por ejemplo en
-// http), cae a un textarea temporal.
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      return ok;
-    } catch {
-      return false;
-    }
-  }
-}
 
 export default function CopyEmail({ address, labels }: Props) {
   const [copied, setCopied] = useState(false);

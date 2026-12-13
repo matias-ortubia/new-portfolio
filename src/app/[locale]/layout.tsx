@@ -9,6 +9,7 @@ import "@fontsource/m-plus-1-code/500.css";
 import { routing } from "@/i18n/routing";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/siteUrl";
+import KeyboardShortcuts from "@/components/controls/keyboardShortcuts/KeyboardShortcuts";
 import ThemeScript from "@/components/controls/ThemeScript";
 import ActiveSectionProvider from "@/components/nav/ActiveSectionProvider";
 import Shell from "@/components/shell/Shell";
@@ -98,6 +99,7 @@ export default async function LocaleLayout({ children, params }: Props) {
               {children}
             </Shell>
           </ActiveSectionProvider>
+          <KeyboardShortcuts />
         </NextIntlClientProvider>
         <Analytics />
       </body>
