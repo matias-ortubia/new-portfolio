@@ -1,0 +1,10 @@
+/* Resaltados para textos traducidos. Los colores salen de los tokens del
+   sitio, así que acompañan al tema claro/oscuro. */
+.hl {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.tech {
+  color: var(--color-info);
+}

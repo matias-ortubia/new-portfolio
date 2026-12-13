@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import Panel from "@/components/panel/Panel";
 import Reveal from "@/components/motion/Reveal";
+import { richTags } from "@/components/text/richTags";
 import { experience } from "@/data/experience";
 import styles from "./sections.module.css";
 
@@ -24,7 +25,8 @@ export default async function Experience() {
       <Reveal>
         <div className={styles.entries}>
           {experience.map((entry) => {
-            const bullets = t.raw(`entries.${entry.id}.bullets`) as string[];
+            const count = (t.raw(`entries.${entry.id}.bullets`) as string[])
+              .length;
             return (
               <article key={entry.id}>
                 <div className={styles.entryHead}>
@@ -43,8 +45,10 @@ export default async function Experience() {
                   )}
                 </p>
                 <ul className={styles.bullets}>
-                  {bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                  {Array.from({ length: count }, (_, i) => (
+                    <li key={i}>
+                      {t.rich(`entries.${entry.id}.bullets.${i}`, richTags)}
+                    </li>
                   ))}
                 </ul>
               </article>

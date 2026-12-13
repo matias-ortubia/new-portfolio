@@ -33,9 +33,9 @@
   },
   "about": {
     "title": "Sobre mí",
-    "p1": "¡Un gusto! Soy Matías Ortubia, desarrollador web Full Stack de Buenos Aires, Argentina.",
-    "p2": "Tengo 3 años de experiencia profesional desarrollando APIs REST y aplicaciones web en una empresa líder con fuerte presencia en Latinoamérica. Trabajé tanto con tecnologías de backend como de frontend, construyendo y manteniendo aplicaciones usadas por múltiples marcas y equipos.",
-    "p3": "Me apasiona la tecnología y disfruto de aprender nuevas habilidades, explorar nuevas tecnologías y desafiarme para construir soluciones efectivas e innovadoras."
+    "p1": "¡Un gusto! Soy <hl>Matías Ortubia</hl>, desarrollador web <tech>Full Stack</tech> de Buenos Aires, Argentina.",
+    "p2": "Tengo <hl>3 años</hl> de experiencia profesional desarrollando <tech>APIs REST</tech> y <tech>aplicaciones web</tech> en una empresa líder con fuerte presencia en Latinoamérica. Trabajé tanto con tecnologías de <tech>backend</tech> como de <tech>frontend</tech>, construyendo y manteniendo aplicaciones usadas por múltiples marcas y equipos.",
+    "p3": "Me apasiona la tecnología y disfruto de <hl>aprender nuevas habilidades</hl>, explorar nuevas tecnologías y desafiarme para construir soluciones efectivas e innovadoras."
   },
   "skills": {
     "title": "Skills",
@@ -50,17 +50,17 @@
       "despegar": {
         "role": "Full Stack Developer",
         "bullets": [
-          "Desarrollo y mantenimiento del sistema de generación y gestión de landing pages, utilizado por múltiples marcas del grupo y empresas externas",
-          "Trabajo en conjunto con equipos de UX UI y de Producto",
-          "Soporte directo a usuarios de las aplicaciones desarrolladas por el equipo y resolución de errores",
-          "Capacitaciones a nuevos ingresos"
+          "Desarrollo y mantenimiento del sistema de generación y gestión de <tech>landing pages</tech>, utilizado por <tech>múltiples marcas</tech> del grupo y empresas externas",
+          "Trabajo en conjunto con equipos de <tech>UX UI</tech> y de <tech>Producto</tech>",
+          "<tech>Soporte directo</tech> a usuarios de las aplicaciones desarrolladas por el equipo y resolución de errores",
+          "<tech>Capacitaciones</tech> a nuevos ingresos"
         ]
       },
       "huenei": {
         "role": "Full Stack Developer",
         "bullets": [
-          "Desarrollador para proyecto con ICBC",
-          "Migración de aplicaciones a nuevas tecnologías"
+          "Desarrollador para proyecto con <tech>ICBC</tech>",
+          "<tech>Migración</tech> de aplicaciones a nuevas tecnologías"
         ]
       }
     }
