@@ -1,4 +1,3 @@
-/* ---------- Ventana de ayuda (mismo estilo que el detalle de proyectos) ---------- */
 .window {
   width: min(380px, calc(100vw - 24px));
   max-height: calc(100dvh - 48px);
