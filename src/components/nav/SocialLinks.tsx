@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+import CopyEmail from "@/components/sections/copyEmail/CopyEmail";
 import { site } from "@/data/site";
 import styles from "./SocialLinks.module.css";
 
@@ -7,7 +9,9 @@ const items = [
   { label: "Mail", href: site.links.email },
 ] as const;
 
-export default function SocialLinks() {
+export default async function SocialLinks() {
+  const t = await getTranslations("contact");
+
   return (
     <ul className={styles.list}>
       {items.map((item) => (
@@ -21,6 +25,15 @@ export default function SocialLinks() {
           >
             {item.label} <span aria-hidden="true">↗</span>
           </a>
+          {item.href.startsWith("mailto:") && (
+            <>
+              {" "}
+              <CopyEmail
+                address={item.href.replace("mailto:", "")}
+                labels={{ copy: t("copy"), copied: t("copied") }}
+              />
+            </>
+          )}
         </li>
       ))}
     </ul>
