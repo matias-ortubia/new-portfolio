@@ -1,0 +1,15 @@
+/* Reset del <button>: el marco (borde, proporción, tamaño) lo pone la clase
+   .shot que llega por className. */
+.trigger {
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.trigger:hover {
+  border-style: solid;
+  border-color: var(--color-border-active);
+}

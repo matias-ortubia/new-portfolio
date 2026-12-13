@@ -5,6 +5,7 @@ import ProjectDetails, {
   type DetailLabels,
   type DetailSection,
 } from "./projectDetails/ProjectDetails";
+import ProjectImageTrigger from "./projectImageTrigger/ProjectImageTrigger";
 import styles from "./sections.module.css";
 
 type ProjectCardProps = {
@@ -25,6 +26,20 @@ export default function ProjectCard({
   details,
 }: ProjectCardProps) {
   const tall = project.shape === "tall";
+  const dialogId = `details-${project.slug}`;
+  const shotClass = `${styles.shot} ${tall ? styles.shotTall : ""}`;
+
+  const shot = project.image ? (
+    <Image
+      src={project.image}
+      alt=""
+      width={tall ? 540 : 960}
+      height={tall ? 960 : 540}
+      sizes={tall ? "240px" : "(min-width: 1024px) 420px, 100vw"}
+    />
+  ) : (
+    <span>{labels.screenshot}</span>
+  );
 
   return (
     <Panel
@@ -33,19 +48,17 @@ export default function ProjectCard({
       interactive
       className={`${styles.card} ${featured ? styles.featured : ""}`}
     >
-      <div className={`${styles.shot} ${tall ? styles.shotTall : ""}`}>
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt=""
-            width={tall ? 540 : 960}
-            height={tall ? 960 : 540}
-            sizes={tall ? "240px" : "(min-width: 1024px) 420px, 100vw"}
-          />
-        ) : (
-          <span>{labels.screenshot}</span>
-        )}
-      </div>
+      {details ? (
+        <ProjectImageTrigger
+          dialogId={dialogId}
+          label={details.labels.open}
+          className={shotClass}
+        >
+          {shot}
+        </ProjectImageTrigger>
+      ) : (
+        <div className={shotClass}>{shot}</div>
+      )}
       <div>
         <p>{description}</p>
         <p className={styles.stack}>{project.stack.join(" · ")}</p>
@@ -63,6 +76,7 @@ export default function ProjectCard({
             ) : null}
             {details ? (
               <ProjectDetails
+                dialogId={dialogId}
                 name={project.name}
                 stack={project.stack}
                 sections={details.sections}

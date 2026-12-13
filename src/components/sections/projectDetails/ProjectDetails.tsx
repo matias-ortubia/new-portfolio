@@ -16,6 +16,8 @@ export type DetailLabels = {
 };
 
 type ProjectDetailsProps = {
+  // id del <dialog>: permite abrirlo desde afuera (la imagen de la card).
+  dialogId: string;
   name: string;
   stack: string[];
   sections: DetailSection[];
@@ -29,6 +31,7 @@ type ProjectDetailsProps = {
 // Botón "ver detalles" + ventana modal. Usa <dialog>: el navegador se encarga
 // del foco, de Esc para cerrar y de bloquear lo que hay detrás.
 export default function ProjectDetails({
+  dialogId,
   name,
   stack,
   sections,
@@ -58,6 +61,7 @@ export default function ProjectDetails({
       </button>
 
       <dialog
+        id={dialogId}
         ref={dialogRef}
         className={styles.window}
         aria-labelledby={titleId}
