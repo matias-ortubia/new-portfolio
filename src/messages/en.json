@@ -114,6 +114,8 @@
   },
   "contact": {
     "title": "Contact",
-    "body": "I'm open to new opportunities and interesting projects."
+    "body": "I'm open to new opportunities and interesting projects.",
+    "copy": "copy",
+    "copied": "copied ✓"
   }
 }
