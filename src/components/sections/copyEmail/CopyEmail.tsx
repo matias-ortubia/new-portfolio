@@ -7,9 +7,14 @@ import styles from "./CopyEmail.module.css";
 type Props = {
   address: string;
   labels: { copy: string; copied: string };
+  floating?: boolean;
 };
 
-export default function CopyEmail({ address, labels }: Props) {
+export default function CopyEmail({
+  address,
+  labels,
+  floating = false,
+}: Props) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -25,15 +30,17 @@ export default function CopyEmail({ address, labels }: Props) {
   return (
     <button
       type="button"
-      className={styles.button}
+      className={`${styles.button} ${floating ? "" : styles.reserve}`}
       onClick={onClick}
       aria-label={`${labels.copy}: ${address}`}
     >
-      {/* Los dos textos ocupan la misma celda: el botón no cambia de ancho. */}
       <span aria-hidden="true" className={copied ? styles.hidden : undefined}>
         [{labels.copy}]
       </span>
-      <span aria-hidden="true" className={copied ? undefined : styles.hidden}>
+      <span
+        aria-hidden="true"
+        className={`${floating ? styles.floating : ""} ${copied ? "" : styles.hidden}`}
+      >
         [{labels.copied}]
       </span>
       <span role="status" className={styles.sr}>

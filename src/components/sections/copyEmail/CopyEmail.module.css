@@ -1,5 +1,6 @@
 .button {
-  display: inline-grid;
+  position: relative;
+  display: inline-block;
   padding: 0;
   border: 0;
   background: none;
@@ -8,12 +9,26 @@
   cursor: pointer;
 }
 
-.button > span:not(.sr) {
+.button:hover {
+  color: var(--color-text);
+}
+
+/* Por defecto: los dos textos comparten celda, así que el botón mide lo que
+   el más largo y no cambia de ancho al copiar. */
+.reserve {
+  display: inline-grid;
+}
+
+.reserve > span:not(.sr) {
   grid-area: 1 / 1;
 }
 
-.button:hover {
-  color: var(--color-text);
+/* Flotante: el texto "copiado" se superpone fuera del flujo. */
+.floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
 }
 
 .hidden {

@@ -21,7 +21,7 @@ export default async function Sidebar() {
       <Panel title={t("links")} titleTag="p">
         <SocialLinks />
       </Panel>
-      <Panel title={t("lang")} titleTag="p">
+      <Panel title={t("options")} titleTag="p">
         <div className={styles.controlsStack}>
           <LocaleSwitcher />
           <ThemeToggle />

@@ -29,6 +29,7 @@ export default async function SocialLinks() {
             <>
               {" "}
               <CopyEmail
+                floating
                 address={item.href.replace("mailto:", "")}
                 labels={{ copy: t("copy"), copied: t("copied") }}
               />
