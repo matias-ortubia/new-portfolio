@@ -244,7 +244,7 @@ export default function ProjectGallery({ slides, alt, labels }: Props) {
                 <button
                   type="button"
                   className={styles.thumb}
-                  style={{ aspectRatio: slide.ratio }}
+                  style={{ "--ratio": slide.ratio } as React.CSSProperties}
                   aria-current={index === current}
                   aria-label={`${index + 1} / ${slides.length}`}
                   onClick={() => goTo(index)}

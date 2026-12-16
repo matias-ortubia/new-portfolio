@@ -7,7 +7,9 @@
 /* ---------- Carrusel ---------- */
 .track {
   display: flex;
-  height: clamp(240px, 48vh, 380px);
+  /* En pantallas angostas el escenario es más bajo: una captura de escritorio
+     no queda flotando en medio de un espacio enorme. */
+  height: min(clamp(220px, 62vw, 380px), 52vh);
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -67,7 +69,7 @@
 /* ---------- Flechas y miniaturas ---------- */
 .controls {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
 }
@@ -100,9 +102,16 @@
   gap: 8px;
 }
 
+.thumbs li {
+  flex: none;
+}
+
 .thumb {
   display: block;
-  height: 44px; /* el ancho sale de la proporción de cada captura (inline) */
+  /* Ancho explícito según la proporción: no depende del tamaño de la imagen
+     (Safari lo calculaba distinto y apilaba las miniaturas). */
+  width: calc(44px * var(--ratio));
+  height: 44px;
   padding: 0;
   border: 1px solid var(--color-border);
   background: none;
