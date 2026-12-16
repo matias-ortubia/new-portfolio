@@ -110,7 +110,10 @@
     "open": "詳細を見る",
     "close": "閉じる",
     "closeHint": "esc で閉じる",
-    "screenshotAlt": "{name} のスクリーンショット"
+    "screenshotAlt": "{name} のスクリーンショット",
+    "prev": "前の画像",
+    "next": "次の画像",
+    "expand": "画像を拡大"
   },
   "contact": {
     "title": "連絡先",

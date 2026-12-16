@@ -1,3 +1,5 @@
+import type { Shape } from "@/lib/shapes";
+
 export type Project = {
   slug: string;
   name: string;
@@ -5,10 +7,10 @@ export type Project = {
   repo?: string;
   demo?: string;
   image?: string;
-  gallery?: string[];
-  // "wide" (16:9, por defecto) para apps de escritorio; "tall" (9:16) para
-  // apps pensadas para mobile.
-  shape?: "wide" | "tall";
+  gallery?: (string | { src: string; shape?: Shape })[];
+  // Proporción del marco de las capturas: "16:9" (por defecto), "16:10",
+  // "2:1", "4:3", "1:1", "9:16" o "9:19.5". También sirven "wide" y "tall".
+  shape?: Shape;
 };
 
 export const projects: Project[] = [
@@ -37,5 +39,10 @@ export const projects: Project[] = [
     repo: "https://github.com/matias-ortubia/pokegacha-react",
     demo: "https://pokegacha.vercel.app/",
     image: "/projects/pokegacha.png",
+    shape: "2:1",
+    gallery: [
+      { src: "/projects/pokegacha-mobile.png", shape: "9:19.5" },
+      "/projects/pokegacha-obtained.png",
+    ],
   }
 ];
