@@ -227,3 +227,14 @@
 .contactList a:hover {
   text-decoration: underline;
 }
+
+@media (max-width: 480px) {
+  :lang(ja) .actions {
+    gap: 8px;
+  }
+
+  :lang(ja) .button {
+    padding: 4px 8px;
+    font-size: 0.9em;
+  }
+}
