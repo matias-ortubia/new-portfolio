@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { useId, useRef } from "react";
+import ProjectGallery, { type Slide } from "../projectGallery/ProjectGallery";
 import styles from "./ProjectDetails.module.css";
 
 export type DetailSection = { title?: string; text: string };
@@ -13,6 +13,9 @@ export type DetailLabels = {
   repo: string;
   demo: string;
   screenshotAlt: string;
+  prev: string;
+  next: string;
+  expand: string;
 };
 
 type ProjectDetailsProps = {
@@ -21,8 +24,8 @@ type ProjectDetailsProps = {
   name: string;
   stack: string[];
   sections: DetailSection[];
-  images: string[];
-  tall: boolean;
+  // Capturas con la proporción de cada una (pueden ser distintas).
+  slides: Slide[];
   repo?: string;
   demo?: string;
   labels: DetailLabels;
@@ -35,19 +38,16 @@ export default function ProjectDetails({
   name,
   stack,
   sections,
-  images,
-  tall,
+  slides,
   repo,
   demo,
   labels,
 }: ProjectDetailsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const [current, setCurrent] = useState(0);
 
   const open = () => dialogRef.current?.showModal();
   const close = () => dialogRef.current?.close();
-  const shot = images[current];
 
   return (
     <>
@@ -90,36 +90,17 @@ export default function ProjectDetails({
         </header>
 
         <div className={styles.body}>
-          {shot ? (
-            <div className={styles.gallery}>
-              <div className={`${styles.shot} ${tall ? styles.shotTall : ""}`}>
-                <Image
-                  key={shot}
-                  src={shot}
-                  alt={labels.screenshotAlt}
-                  width={tall ? 540 : 960}
-                  height={tall ? 960 : 540}
-                  sizes={tall ? "260px" : "(min-width: 768px) 672px, 100vw"}
-                />
-              </div>
-              {images.length > 1 ? (
-                <ul className={styles.thumbs}>
-                  {images.map((src, index) => (
-                    <li key={src}>
-                      <button
-                        type="button"
-                        className={`${styles.thumb} ${tall ? styles.thumbTall : ""}`}
-                        aria-current={index === current}
-                        aria-label={`${index + 1} / ${images.length}`}
-                        onClick={() => setCurrent(index)}
-                      >
-                        <Image src={src} alt="" width={160} height={90} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
+          {slides.length > 0 ? (
+            <ProjectGallery
+              slides={slides}
+              alt={labels.screenshotAlt}
+              labels={{
+                prev: labels.prev,
+                next: labels.next,
+                expand: labels.expand,
+                close: labels.close,
+              }}
+            />
           ) : null}
 
           {sections.map((section, index) => (

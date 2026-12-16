@@ -7,16 +7,15 @@ type Props = {
   dialogId: string;
   label: string;
   className?: string;
+  style?: React.CSSProperties;
   children: React.ReactNode;
 };
 
-// La imagen de la card como botón que abre el detalle del proyecto. Ya hay un
-// botón "ver detalles" para teclado y lectores de pantalla, así que este queda
-// fuera del orden de Tab para no duplicar la parada.
 export default function ProjectImageTrigger({
   dialogId,
   label,
   className,
+  style,
   children,
 }: Props) {
   const open = () => {
@@ -28,6 +27,7 @@ export default function ProjectImageTrigger({
     <button
       type="button"
       className={`${styles.trigger} ${className ?? ""}`}
+      style={style}
       onClick={open}
       aria-haspopup="dialog"
       aria-label={label}

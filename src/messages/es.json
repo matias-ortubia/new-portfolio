@@ -110,7 +110,10 @@
     "open": "ver detalles",
     "close": "Cerrar",
     "closeHint": "esc para cerrar",
-    "screenshotAlt": "Captura de {name}"
+    "screenshotAlt": "Captura de {name}",
+    "prev": "Imagen anterior",
+    "next": "Imagen siguiente",
+    "expand": "Ampliar imagen"
   },
   "contact": {
     "title": "Contacto",

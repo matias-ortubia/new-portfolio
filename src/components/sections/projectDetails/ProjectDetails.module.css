@@ -13,6 +13,7 @@
 }
 
 /* ---------- Ventana ---------- */
+/* Borde recto, con la barra de título adentro. */
 .window {
   width: min(720px, calc(100vw - 24px));
   max-height: calc(100dvh - 48px);
@@ -102,69 +103,6 @@
   .body {
     padding: 24px 28px 28px;
   }
-}
-
-/* ---------- Capturas ---------- */
-.gallery {
-  display: grid;
-  gap: 12px;
-}
-
-.shot {
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  border: 1px dashed var(--color-border);
-  overflow: hidden;
-}
-
-.shotTall {
-  aspect-ratio: 9 / 16;
-  width: min(100%, 260px);
-  margin-inline: auto;
-}
-
-.shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-.thumbs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.thumb {
-  display: block;
-  width: 72px;
-  aspect-ratio: 16 / 9;
-  padding: 0;
-  border: 1px solid var(--color-border);
-  background: none;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.thumbTall {
-  width: 40px;
-  aspect-ratio: 9 / 16;
-}
-
-.thumb[aria-current="true"],
-.thumb:hover {
-  border-color: var(--color-border-active);
-}
-
-.thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
 }
 
 /* ---------- Texto ---------- */

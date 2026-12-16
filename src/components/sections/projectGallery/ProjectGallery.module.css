@@ -1,0 +1,236 @@
+.gallery {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+
+/* ---------- Carrusel ---------- */
+/* Escenario de altura fija: todas las capturas se ajustan adentro (sin
+   recortarse ni deformarse), así los controles de abajo nunca se mueven. */
+.track {
+  display: flex;
+  height: clamp(240px, 48vh, 380px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: zoom-in;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mientras se arrastra con el mouse (y hasta que termina de acomodarse): sin
+   imanes, así el scroll sigue al puntero sin saltos. */
+.track[data-dragging] {
+  scroll-snap-type: none;
+}
+
+.track[data-dragging="true"] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.track:focus-visible {
+  outline: 1px solid var(--color-border-active);
+  outline-offset: 2px;
+}
+
+.slide {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* El marco ocupa lo máximo que entra en el escenario manteniendo su proporción. */
+.shot {
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  border: 1px dashed var(--color-border);
+  overflow: hidden;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---------- Flechas y miniaturas ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.arrow {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-link);
+  cursor: pointer;
+}
+
+.arrow:hover:not(:disabled),
+.arrow:focus-visible {
+  color: var(--color-accent);
+}
+
+.arrow:disabled {
+  color: var(--color-text-muted);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.thumb {
+  display: block;
+  height: 44px; /* el ancho sale de la proporción de cada captura (inline) */
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.thumb[aria-current="true"],
+.thumb:hover {
+  border-color: var(--color-border-active);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ---------- Botón de ampliar ---------- */
+.expand {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border: 1px solid var(--color-border);
+  background: rgb(0 0 0 / 0.6);
+  font: inherit;
+  color: var(--color-link);
+  cursor: pointer;
+}
+
+.expand:hover,
+.expand:focus-visible {
+  border-color: var(--color-border-active);
+  color: var(--color-accent);
+}
+
+/* ---------- Visor a pantalla completa ---------- */
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 0.96);
+  color: var(--color-text);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.viewer::backdrop {
+  background: transparent;
+}
+
+.viewerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  color: var(--color-text-muted);
+}
+
+.viewerClose,
+.viewerArrow {
+  padding: 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-link);
+  cursor: pointer;
+}
+
+.viewerClose:hover,
+.viewerClose:focus-visible,
+.viewerArrow:hover:not(:disabled),
+.viewerArrow:focus-visible {
+  color: var(--color-accent);
+}
+
+.viewerStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+  margin: 0 8px 16px;
+  touch-action: pan-y;
+}
+
+/* Marco del tamaño exacto de la imagen: lo que queda afuera es "fondo" y cierra. */
+.viewerShot {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+}
+
+.viewerImage {
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.viewerArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  background: rgb(0 0 0 / 0.55);
+}
+
+.viewerArrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.viewerPrev {
+  left: 0;
+}
+
+.viewerNext {
+  right: 0;
+}

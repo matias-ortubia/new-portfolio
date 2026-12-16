@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Panel from "@/components/panel/Panel";
 import type { Project } from "@/data/projects";
+import { shapeRatio } from "@/lib/shapes";
 import ProjectDetails, {
   type DetailLabels,
   type DetailSection,
@@ -25,16 +26,30 @@ export default function ProjectCard({
   labels,
   details,
 }: ProjectCardProps) {
-  const tall = project.shape === "tall";
   const dialogId = `details-${project.slug}`;
+  const { width, height, ratio } = shapeRatio(project.shape);
+  const tall = ratio < 1;
   const shotClass = `${styles.shot} ${tall ? styles.shotTall : ""}`;
+  // Capturas del detalle: la principal y las de la galería, cada una con su
+  // proporción (la de `shape` si no se indica otra).
+  const slides = [
+    ...(project.image ? [{ src: project.image, ratio }] : []),
+    ...(project.gallery ?? []).map((item) =>
+      typeof item === "string"
+        ? { src: item, ratio }
+        : {
+            src: item.src,
+            ratio: shapeRatio(item.shape ?? project.shape).ratio,
+          },
+    ),
+  ];
 
   const shot = project.image ? (
     <Image
       src={project.image}
       alt=""
-      width={tall ? 540 : 960}
-      height={tall ? 960 : 540}
+      width={width * 100}
+      height={height * 100}
       sizes={tall ? "240px" : "(min-width: 1024px) 420px, 100vw"}
     />
   ) : (
@@ -53,11 +68,14 @@ export default function ProjectCard({
           dialogId={dialogId}
           label={details.labels.open}
           className={shotClass}
+          style={{ aspectRatio: ratio }}
         >
           {shot}
         </ProjectImageTrigger>
       ) : (
-        <div className={shotClass}>{shot}</div>
+        <div className={shotClass} style={{ aspectRatio: ratio }}>
+          {shot}
+        </div>
       )}
       <div>
         <p>{description}</p>
@@ -80,12 +98,7 @@ export default function ProjectCard({
                 name={project.name}
                 stack={project.stack}
                 sections={details.sections}
-                images={
-                  project.image
-                    ? [project.image, ...(project.gallery ?? [])]
-                    : (project.gallery ?? [])
-                }
-                tall={tall}
+                slides={slides}
                 repo={project.repo}
                 demo={project.demo}
                 labels={details.labels}
