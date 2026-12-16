@@ -191,9 +191,16 @@
 
 .cardLinks {
   display: flex;
-  gap: 16px;
+  gap: 0.8em;
   margin-top: 8px;
   color: var(--color-link);
+  container-type: inline-size;
+}
+
+.cardLinks > a,
+.cardLinks > button {
+  white-space: nowrap;
+  font-size: clamp(0.75em, calc((100cqw - 1.6em) / 16.4), 1em);
 }
 
 .cardLinks a:hover {
