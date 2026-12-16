@@ -24,7 +24,6 @@ type ProjectDetailsProps = {
   name: string;
   stack: string[];
   sections: DetailSection[];
-  // Capturas con la proporción de cada una (pueden ser distintas).
   slides: Slide[];
   repo?: string;
   demo?: string;

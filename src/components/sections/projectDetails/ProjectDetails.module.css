@@ -13,7 +13,6 @@
 }
 
 /* ---------- Ventana ---------- */
-/* Borde recto, con la barra de título adentro. */
 .window {
   width: min(720px, calc(100vw - 24px));
   max-height: calc(100dvh - 48px);

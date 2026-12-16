@@ -165,13 +165,10 @@ export default function ProjectGallery({ slides, alt, labels }: Props) {
     else if (dx >= SWIPE_THRESHOLD) stepViewer(-1);
   };
 
-  // Un clic en cualquier parte vacía del visor (no sobre la imagen ni los
-  // botones) lo cierra.
   const onBackdropClick = (event: React.MouseEvent) => {
     if (event.target === event.currentTarget) viewerRef.current?.close();
   };
 
-  // Un clic en el fondo (no sobre la imagen) cierra el visor.
   const onStageClick = (event: React.MouseEvent) => {
     if (event.target === event.currentTarget && !moved.current) {
       viewerRef.current?.close();

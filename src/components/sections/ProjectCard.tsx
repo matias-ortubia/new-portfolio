@@ -30,8 +30,6 @@ export default function ProjectCard({
   const { width, height, ratio } = shapeRatio(project.shape);
   const tall = ratio < 1;
   const shotClass = `${styles.shot} ${tall ? styles.shotTall : ""}`;
-  // Capturas del detalle: la principal y las de la galería, cada una con su
-  // proporción (la de `shape` si no se indica otra).
   const slides = [
     ...(project.image ? [{ src: project.image, ratio }] : []),
     ...(project.gallery ?? []).map((item) =>

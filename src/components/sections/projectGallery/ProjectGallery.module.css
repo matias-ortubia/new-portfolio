@@ -5,8 +5,6 @@
 }
 
 /* ---------- Carrusel ---------- */
-/* Escenario de altura fija: todas las capturas se ajustan adentro (sin
-   recortarse ni deformarse), así los controles de abajo nunca se mueven. */
 .track {
   display: flex;
   height: clamp(240px, 48vh, 380px);
