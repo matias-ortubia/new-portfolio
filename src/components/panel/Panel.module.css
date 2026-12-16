@@ -36,3 +36,13 @@
 .panel[data-interactive="true"]:focus-within > .title {
   color: var(--color-accent);
 }
+
+@media (hover: none) {
+  .panel[data-interactive="true"][data-in-view="true"] {
+    border-color: var(--color-border-active);
+  }
+
+  .panel[data-interactive="true"][data-in-view="true"] > .title {
+    color: var(--color-accent);
+  }
+}
