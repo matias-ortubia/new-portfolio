@@ -5,6 +5,8 @@
 }
 
 /* ---------- Carrusel ---------- */
+/* Escenario de altura fija: todas las capturas se ajustan adentro (sin
+   recortarse ni deformarse), así los controles de abajo nunca se mueven. */
 .track {
   display: flex;
   /* En pantallas angostas el escenario es más bajo: una captura de escritorio
@@ -205,7 +207,8 @@
   min-height: 0;
   container-type: size;
   margin: 0 8px 16px;
-  touch-action: pan-y;
+  touch-action: none; /* los gestos (zoom, arrastre, deslizar) los maneja el visor */
+  overflow: hidden;
 }
 
 /* Marco del tamaño exacto de la imagen: lo que queda afuera es "fondo" y cierra. */
@@ -213,6 +216,11 @@
   position: relative;
   width: min(100cqw, calc(100cqh * var(--ratio)));
   aspect-ratio: var(--ratio);
+  will-change: transform;
+}
+
+.viewerStage[data-zoomed="true"] {
+  cursor: grab;
 }
 
 .viewerImage {
