@@ -142,6 +142,7 @@
     "copied": "link copied ✓",
     "more": "More options…",
     "moreHint": "Instagram, Messenger and more from your phone's share menu",
+    "moreHintDesktop": "Other apps on your device, from its share menu",
     "email": "Email"
   }
 }

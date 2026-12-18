@@ -142,6 +142,7 @@
     "copied": "リンクをコピーしました ✓",
     "more": "その他の方法…",
     "moreHint": "Instagram や Messenger などは端末の共有メニューから",
+    "moreHintDesktop": "端末の共有メニューから、ほかのアプリへ共有できます",
     "email": "メール"
   }
 }

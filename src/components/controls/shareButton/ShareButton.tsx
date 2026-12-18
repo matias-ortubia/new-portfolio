@@ -24,6 +24,9 @@ type Props = {
 
 const encode = encodeURIComponent;
 
+// Botón que abre una ventana para compartir el portfolio: copiar el link,
+// las redes más comunes y, en celulares, el menú de compartir del sistema
+// (desde ahí se llega a Instagram, Messenger y el resto de las apps).
 export default function ShareButton({ variant = "control" }: Props) {
   const t = useTranslations("share");
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -31,14 +34,16 @@ export default function ShareButton({ variant = "control" }: Props) {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [url, setUrl] = useState("");
   const [canShare, setCanShare] = useState(false);
+  const [touch, setTouch] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const open = () => {
-    // Se comparte la URL de la página actual (con su idioma), sin el #hash.
     setUrl(`${window.location.origin}${window.location.pathname}`);
     setCanShare(typeof navigator.share === "function");
+    // Celular o tablet: el menú de compartir del sistema trae Instagram, Messenger, etc. En una computadora trae lo que tenga instalado el sistema.
+    setTouch(window.matchMedia("(pointer: coarse)").matches);
     setCopied(false);
     dialogRef.current?.showModal();
   };
@@ -200,7 +205,9 @@ export default function ShareButton({ variant = "control" }: Props) {
                 <ShareIcon className={styles.copyIcon} />
                 {t("more")}
               </button>
-              <p className={styles.note}>{t("moreHint")}</p>
+              <p className={styles.note}>
+                {touch ? t("moreHint") : t("moreHintDesktop")}
+              </p>
             </div>
           ) : null}
         </div>
