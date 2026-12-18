@@ -34,8 +34,8 @@ export default async function Contact() {
               GitHub ↗
             </a>
           </li>
-          <li>
-            <a href={site.links.email}>Mail ↗</a>{" "}
+          <li className={styles.mailRow}>
+            <a href={site.links.email}>Mail ↗</a>
             <CopyEmail
               address={site.links.email.replace("mailto:", "")}
               labels={{ copy: t("copy"), copied: t("copied") }}

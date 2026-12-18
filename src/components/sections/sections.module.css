@@ -237,6 +237,12 @@
   text-decoration: underline;
 }
 
+.mailRow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.8em;
+}
+
 @media (max-width: 480px) {
   :lang(ja) .actions {
     gap: 8px;

@@ -7,6 +7,7 @@
   font: inherit;
   color: var(--color-text-muted);
   cursor: pointer;
+  text-align: left;
 }
 
 .button:hover {
@@ -21,6 +22,7 @@
 
 .reserve > span:not(.sr) {
   grid-area: 1 / 1;
+  justify-self: start;
 }
 
 /* Flotante: el texto "copiado" se superpone fuera del flujo. */
