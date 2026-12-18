@@ -131,5 +131,17 @@
     "email": "メールをコピー",
     "help": "このヘルプを表示",
     "emailCopied": "メールをコピーしました ✓"
+  },
+  "share": {
+    "title": "ポートフォリオを共有",
+    "button": "共有",
+    "close": "閉じる",
+    "closeHint": "esc で閉じる",
+    "text": "Matías Ortubia（フルスタックエンジニア）のポートフォリオ",
+    "copyLink": "リンクをコピー",
+    "copied": "リンクをコピーしました ✓",
+    "more": "その他の方法…",
+    "moreHint": "Instagram や Messenger などは端末の共有メニューから",
+    "email": "メール"
   }
 }

@@ -1,0 +1,299 @@
+/* ---------- Botón que abre la ventana ---------- */
+.trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.trigger:hover {
+  color: var(--color-text);
+}
+
+.value {
+  color: var(--color-info);
+}
+
+.triggerIcon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+/* En Contacto: igual que los demás links de la lista. */
+.triggerLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.triggerLink:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Ventana ---------- */
+.window {
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  margin: auto; /* el reset global de margin lo dejaría pegado arriba a la izquierda */
+  padding: 0;
+  border: 1px solid var(--color-border-active);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.window[open] {
+  display: flex;
+  flex-direction: column;
+  animation: windowIn 0.15s ease-out;
+}
+
+.window::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+@keyframes windowIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875em;
+  line-height: 1.4;
+}
+
+.title {
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.barActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+/* Sin teclado físico no tiene sentido "esc para cerrar". */
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+.close {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--color-accent);
+}
+
+.body {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* ---------- Campo con el link + copiar ---------- */
+.linkBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--color-border);
+}
+
+.url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-active);
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.875em;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.copy:hover,
+.copy:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.copied,
+.copied:hover {
+  border-color: var(--color-info);
+  background: none;
+  color: var(--color-info);
+}
+
+.copyIcon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* ---------- Grilla de apps ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 8px;
+}
+
+.grid .tile {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.875em;
+  text-align: center;
+}
+
+/* Cada red tiene su color de marca: el círculo lo usa tenue como fondo y
+   borde, y el ícono lleno. Así se reconocen sin romper la paleta. */
+.whatsapp {
+  --brand: #25d366;
+}
+.x {
+  --brand: var(--color-text);
+}
+.linkedin {
+  --brand: #3b8de0;
+}
+.telegram {
+  --brand: #26a5e4;
+}
+.facebook {
+  --brand: #4c8bff;
+}
+.email {
+  --brand: var(--color-accent);
+}
+
+.circle {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand);
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.icon {
+  width: 26px;
+  height: 26px;
+}
+
+.label {
+  transition: color 0.15s ease;
+}
+
+/* El hover solo existe con mouse (en el celular quedaría pegado tras un tap). */
+@media (hover: hover) {
+  .grid .tile:hover .circle {
+    border-color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 24%, transparent);
+    transform: translateY(-2px);
+  }
+
+  .grid .tile:hover .label {
+    color: var(--color-text);
+  }
+}
+
+.tile:focus-visible {
+  outline: 1px solid var(--color-border-active);
+  outline-offset: 4px;
+}
+
+/* ---------- Menú de compartir del teléfono ---------- */
+.native {
+  display: grid;
+  gap: 8px;
+}
+
+.nativeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.nativeButton:focus-visible {
+  border-color: var(--color-border-active);
+}
+
+@media (hover: hover) {
+  .nativeButton:hover {
+    border-color: var(--color-border-active);
+  }
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: 0.8125em;
+  text-align: center;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

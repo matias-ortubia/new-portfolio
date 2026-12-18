@@ -131,5 +131,17 @@
     "email": "Copy email",
     "help": "Show this help",
     "emailCopied": "email copied ✓"
+  },
+  "share": {
+    "title": "Share portfolio",
+    "button": "share",
+    "close": "Close",
+    "closeHint": "esc to close",
+    "text": "Check out Matías Ortubia's portfolio, Full Stack Developer",
+    "copyLink": "Copy link",
+    "copied": "link copied ✓",
+    "more": "More options…",
+    "moreHint": "Instagram, Messenger and more from your phone's share menu",
+    "email": "Email"
   }
 }

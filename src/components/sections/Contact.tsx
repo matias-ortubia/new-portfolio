@@ -3,6 +3,7 @@ import Panel from "@/components/panel/Panel";
 import Reveal from "@/components/motion/Reveal";
 import { site } from "@/data/site";
 import CopyEmail from "./copyEmail/CopyEmail";
+import ShareButton from "../controls/shareButton/ShareButton";
 import styles from "./sections.module.css";
 
 export default async function Contact() {
@@ -15,13 +16,6 @@ export default async function Contact() {
           <p>{t("body")}</p>
         </div>
         <ul className={styles.contactList}>
-          <li>
-            <a href={site.links.email}>Mail ↗</a>{" "}
-            <CopyEmail
-              address={site.links.email.replace("mailto:", "")}
-              labels={{ copy: t("copy"), copied: t("copied") }}
-            />
-          </li>
           <li>
             <a
               href={site.links.linkedin}
@@ -39,6 +33,16 @@ export default async function Contact() {
             >
               GitHub ↗
             </a>
+          </li>
+          <li>
+            <a href={site.links.email}>Mail ↗</a>{" "}
+            <CopyEmail
+              address={site.links.email.replace("mailto:", "")}
+              labels={{ copy: t("copy"), copied: t("copied") }}
+            />
+          </li>
+          <li>
+            <ShareButton variant="link" />
           </li>
         </ul>
       </Reveal>
