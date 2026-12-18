@@ -222,11 +222,20 @@
 }
 
 /* ---------- Contacto ---------- */
+.contactBox {
+  container-type: inline-size;
+}
+
 .contactList {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 8px 1.5em;
   margin-top: 16px;
+  font-size: clamp(0.7em, calc(100cqw / 27), 1em);
+}
+
+.shareRow {
+  flex-basis: 100%;
 }
 
 .contactList a {

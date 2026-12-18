@@ -9,8 +9,10 @@
   transition: color 0.15s ease;
 }
 
-.trigger:hover {
-  color: var(--color-text);
+@media (hover: hover) {
+  .trigger:hover {
+    color: var(--color-text);
+  }
 }
 
 .value {
@@ -23,7 +25,6 @@
   vertical-align: -0.125em;
 }
 
-/* En Contacto: igual que los demás links de la lista. */
 .triggerLink {
   padding: 0;
   border: 0;
@@ -33,8 +34,10 @@
   cursor: pointer;
 }
 
-.triggerLink:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .triggerLink:hover {
+    text-decoration: underline;
+  }
 }
 
 /* ---------- Ventana ---------- */
@@ -93,7 +96,6 @@
   color: var(--color-text-muted);
 }
 
-/* Sin teclado físico no tiene sentido "esc para cerrar". */
 @media (hover: none) {
   .hint {
     display: none;
@@ -109,13 +111,21 @@
   cursor: pointer;
 }
 
-.close:hover,
 .close:focus-visible {
   color: var(--color-accent);
 }
 
+@media (hover: hover) {
+  .close:hover {
+    color: var(--color-accent);
+  }
+}
+
 .body {
   display: grid;
+  /* minmax(0, 1fr): sin esto la columna crece hasta el ancho del texto más
+     largo (la URL) y el contenido se sale de la ventana por la derecha. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   padding: 20px;
   overflow-y: auto;
@@ -156,14 +166,21 @@
     color 0.15s ease;
 }
 
-.copy:hover,
 .copy:focus-visible {
   background: var(--color-accent);
   color: var(--color-bg);
 }
 
+@media (hover: hover) {
+  .copy:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+}
+
 .copied,
-.copied:hover {
+.copied:hover,
+.copied:focus-visible {
   border-color: var(--color-info);
   background: none;
   color: var(--color-info);
@@ -181,6 +198,8 @@
   gap: 16px 8px;
 }
 
+/* ".grid .tile" (y no solo ".tile"): dentro de Contacto, ".contactList a" pinta
+   los links de violeta y subraya al pasar el mouse, y acá no corresponde. */
 .grid .tile {
   display: grid;
   justify-items: center;
@@ -236,7 +255,6 @@
   transition: color 0.15s ease;
 }
 
-/* El hover solo existe con mouse (en el celular quedaría pegado tras un tap). */
 @media (hover: hover) {
   .grid .tile:hover .circle {
     border-color: var(--brand);
