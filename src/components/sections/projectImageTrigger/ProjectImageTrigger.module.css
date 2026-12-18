@@ -9,7 +9,9 @@
   transition: border-color 0.15s ease;
 }
 
-.trigger:hover {
-  border-style: solid;
-  border-color: var(--color-border-active);
+@media (hover: hover) {
+  .trigger:hover {
+    border-style: solid;
+    border-color: var(--color-border-active);
+  }
 }

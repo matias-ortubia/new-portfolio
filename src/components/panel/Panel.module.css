@@ -7,10 +7,21 @@
   transition: border-color 0.2s ease;
 }
 
-.panel[data-active="true"],
-.panel[data-interactive="true"]:hover,
-.panel[data-interactive="true"]:focus-within {
+/* El hover solo existe con mouse: en el celular, tras un tap el :hover queda
+   "pegado" y se sumaría al resaltado del scroll (dos bordes a la vez).
+   Para el teclado se usa :focus-visible, que no se activa con un tap. */
+.panel[data-active="true"] {
   border-color: var(--color-border-active);
+}
+
+.panel[data-interactive="true"]:has(:focus-visible) {
+  border-color: var(--color-border-active);
+}
+
+@media (hover: hover) {
+  .panel[data-interactive="true"]:hover {
+    border-color: var(--color-border-active);
+  }
 }
 
 .title {
@@ -19,9 +30,7 @@
   transform: translateY(-50%);
   background: var(--color-bg);
   padding: 0 8px;
-  left: 12px;
   font-size: 0.875em;
-  font-weight: 400;
   line-height: 1.4;
   color: var(--color-text-muted);
   /* background-color acompaña al del body: si no, al cambiar de tema el
@@ -31,12 +40,24 @@
     background-color 0.2s ease;
 }
 
+.title {
+  left: 12px;
+  font-weight: 400;
+}
+
 .panel[data-active="true"] > .title,
-.panel[data-interactive="true"]:hover > .title,
-.panel[data-interactive="true"]:focus-within > .title {
+.panel[data-interactive="true"]:has(:focus-visible) > .title {
   color: var(--color-accent);
 }
 
+@media (hover: hover) {
+  .panel[data-interactive="true"]:hover > .title {
+    color: var(--color-accent);
+  }
+}
+
+/* Sin hover (celulares): CardScrollSpy marca con data-in-view la tarjeta que
+   está en la zona central de la pantalla. */
 @media (hover: none) {
   .panel[data-interactive="true"][data-in-view="true"] {
     border-color: var(--color-border-active);

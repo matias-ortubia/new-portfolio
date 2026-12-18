@@ -203,8 +203,10 @@
   font-size: clamp(0.75em, calc((100cqw - 1.6em) / 16.4), 1em);
 }
 
-.cardLinks a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .cardLinks a:hover {
+    text-decoration: underline;
+  }
 }
 
 @container (min-width: 560px) {
