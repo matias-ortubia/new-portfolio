@@ -2,22 +2,32 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { sectionIds } from "@/data/site";
-import { useActiveSection } from "./ActiveSectionProvider";
+import { useActiveSection } from "../ActiveSectionProvider";
 import styles from "./SectionLinks.module.css";
 
 // "list": lista vertical con ">" (sidebar). "tabs": pestañas con scroll
 // horizontal (barra inferior en mobile).
-export default function SectionLinks({ variant }: { variant: "list" | "tabs" }) {
+export default function SectionLinks({
+  variant,
+}: {
+  variant: "list" | "tabs";
+}) {
   const t = useTranslations("nav");
   const active = useActiveSection();
+  // Fuera de la home (p. ej. la 404) los links apuntan a la home con el hash.
+  const onHome = usePathname() === "/";
+  const Anchor = onHome ? "a" : Link;
   const containerRef = useRef<HTMLUListElement>(null);
 
   // En la barra mobile, mantener visible la pestaña activa.
   useEffect(() => {
     if (variant !== "tabs") return;
     const container = containerRef.current;
-    const item = container?.querySelector<HTMLElement>('[aria-current="location"]');
+    const item = container?.querySelector<HTMLElement>(
+      '[aria-current="location"]',
+    );
     if (!container || !item) return;
     container.scrollTo({
       left: item.offsetLeft - container.clientWidth / 2 + item.clientWidth / 2,
@@ -29,13 +39,13 @@ export default function SectionLinks({ variant }: { variant: "list" | "tabs" }) 
     <ul ref={containerRef} className={styles[variant]}>
       {sectionIds.map((id) => (
         <li key={id}>
-          <a
-            href={`#${id}`}
+          <Anchor
+            href={onHome ? `#${id}` : `/#${id}`}
             className={styles.link}
-            aria-current={active === id ? "location" : undefined}
+            aria-current={onHome && active === id ? "location" : undefined}
           >
             {t(id)}
-          </a>
+          </Anchor>
         </li>
       ))}
     </ul>

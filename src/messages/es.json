@@ -121,6 +121,13 @@
     "copy": "copiar",
     "copied": "copiado ✓"
   },
+  "notFound": {
+    "metaTitle": "404 · Página no encontrada",
+    "error": "cd: no existe el archivo o directorio: {path}",
+    "title": "Página no encontrada",
+    "text": "La dirección no existe o fue movida. Volvé al inicio o elegí una sección.",
+    "home": "← Volver al inicio"
+  },
   "shortcuts": {
     "title": "Atajos de teclado",
     "hint": "atajos",

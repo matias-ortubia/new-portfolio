@@ -82,7 +82,9 @@ export default function KeyboardShortcuts() {
           `nav a[href="#${id}"]`,
         );
         if (link) link.click();
-        else document.getElementById(id)?.scrollIntoView();
+        else if (document.getElementById(id)) {
+          document.getElementById(id)?.scrollIntoView();
+        } else router.push(`/#${id}`);
         return;
       }
 

@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { site } from "@/data/site";
-import SectionLinks from "@/components/nav/SectionLinks";
+import { Link } from "@/i18n/navigation";
+import SectionLinks from "@/components/nav/sectionLinks/SectionLinks";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import ThemeToggle from "@/components/controls/ThemeToggle";
 import styles from "./Shell.module.css";
@@ -8,9 +9,9 @@ import styles from "./Shell.module.css";
 export function MobileTopBar() {
   return (
     <header className={styles.topBar}>
-      <a href="#home" className={styles.brand}>
+      <Link href="/#home" className={styles.brand}>
         {site.brand}
-      </a>
+      </Link>
       <div className={styles.topBarControls}>
         <LocaleSwitcher />
         <ThemeToggle />

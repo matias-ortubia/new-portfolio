@@ -121,6 +121,13 @@
     "copy": "copy",
     "copied": "copied ✓"
   },
+  "notFound": {
+    "metaTitle": "404 · Page not found",
+    "error": "cd: no such file or directory: {path}",
+    "title": "Page not found",
+    "text": "This address doesn't exist or has been moved. Go back home or pick a section.",
+    "home": "← Back to home"
+  },
   "shortcuts": {
     "title": "Keyboard shortcuts",
     "hint": "shortcuts",

@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Panel from "@/components/panel/Panel";
-import SectionLinks from "@/components/nav/SectionLinks";
-import SocialLinks from "@/components/nav/SocialLinks";
+import SectionLinks from "@/components/nav/sectionLinks/SectionLinks";
+import SocialLinks from "@/components/nav/socialLinks/SocialLinks";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import ThemeToggle from "@/components/controls/ThemeToggle";
 import ShortcutsHint from "@/components/controls/ShortcutsHint";
