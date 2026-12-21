@@ -58,3 +58,54 @@ test.describe("secciones", () => {
     }
   });
 });
+
+test.describe("desde la 404", () => {
+  test("al ir a una sección el borde del panel sigue al scroll", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "el sidebar es de desktop");
+    await page.goto("/es/no-existe");
+    await page
+      .locator("aside nav")
+      .getByRole("link", { name: "Sobre mí" })
+      .click();
+    await expect(page).toHaveURL(/#about$/);
+    await expect(page.locator("#about")).toHaveAttribute("data-active", "true");
+
+    // Al scrollear por su cuenta, el marcado tiene que moverse.
+    await expect(page.locator("#about")).toBeInViewport();
+    await page.waitForTimeout(1000); // termina el scroll suave del clic
+    await page.mouse.move(700, 400);
+    await page.mouse.wheel(0, 3000);
+    await expect(page.locator("#about")).toHaveAttribute(
+      "data-active",
+      "false",
+    );
+    await expect(
+      page.locator('[data-panel="section"][data-active="true"]'),
+    ).toHaveCount(1);
+  });
+
+  test("tras la 404 otra sección también sigue al scroll", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "el sidebar es de desktop");
+    await page.goto("/es/nope");
+    await page
+      .locator("aside nav")
+      .getByRole("link", { name: "Skills" })
+      .click();
+    await page.waitForTimeout(1000);
+    await page.mouse.move(700, 400);
+    await page.mouse.wheel(0, 3000);
+    await expect(
+      page.locator('[data-panel="section"][data-active="true"]'),
+    ).toHaveCount(1);
+    await expect(page.locator("#skills")).toHaveAttribute(
+      "data-active",
+      "false",
+    );
+  });
+});

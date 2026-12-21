@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "@/i18n/navigation";
 import { sectionIds, type SectionId } from "@/data/site";
 
 const ActiveSectionContext = createContext<SectionId>("home");
@@ -23,6 +24,9 @@ export default function ActiveSectionProvider({
   children: ReactNode;
 }) {
   const [active, setActive] = useState<SectionId>("home");
+  // El provider vive en el layout y no se remonta al navegar. Hay que volver a
+  // buscar las secciones cuando cambia la ruta (p. ej. de la 404 a la home).
+  const pathname = usePathname();
 
   useEffect(() => {
     const elements = sectionIds
@@ -90,7 +94,7 @@ export default function ActiveSectionProvider({
       document.removeEventListener("click", onClick);
       userInputs.forEach((type) => window.removeEventListener(type, release));
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     document
@@ -98,7 +102,7 @@ export default function ActiveSectionProvider({
       .forEach((el) => {
         el.dataset.active = String(el.id === active);
       });
-  }, [active]);
+  }, [active, pathname]);
 
   return (
     <ActiveSectionContext.Provider value={active}>
