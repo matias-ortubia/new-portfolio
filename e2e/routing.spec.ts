@@ -91,6 +91,14 @@ test.describe("página 404", () => {
     });
   });
 
+  // Estas rutas no pasan por el middleware (tienen punto). Antes daban 500.
+  for (const path of ["/llms.txt", "/wp-login.php", "/foo.txt", "/es/x.php"]) {
+    test(`${path} responde 404 y no 500`, async ({ request }) => {
+      const response = await request.get(path);
+      expect(response.status()).toBe(404);
+    });
+  }
+
   test("el botón vuelve a la home", async ({ page }) => {
     await page.goto("/en/nope");
     await page.getByRole("link", { name: /back to home/i }).click();

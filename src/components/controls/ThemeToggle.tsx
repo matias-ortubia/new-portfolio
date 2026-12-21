@@ -29,7 +29,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       className={styles.button}
-      aria-label={t("switchTheme")}
+      aria-label={`${t("theme")}: ${t(theme)}. ${t("switchTheme")}`}
     >
       {t("theme")}: <span className={styles.value}>{t(theme)}</span>
     </button>
