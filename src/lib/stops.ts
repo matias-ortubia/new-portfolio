@@ -1,11 +1,3 @@
-// Navegación "siguiente / anterior" con el teclado (j / k).
-//
-// Las paradas son, en orden de la página: cada sección y, dentro de Experiencia
-// y Proyectos, cada ítem. Así se recorren los ítems uno por uno y recién al
-// terminar se pasa a la sección siguiente.
-
-// Ítems de las secciones que se recorren de a uno. El primero ya está a la vista
-// al llegar a la sección, así que no cuenta como parada aparte.
 const ITEM_SELECTORS: Record<string, string> = {
   experience: "article",
   projects: '[data-interactive="true"]',

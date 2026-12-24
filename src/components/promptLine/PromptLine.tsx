@@ -1,11 +1,6 @@
 import { useTranslations } from "next-intl";
 import styles from "./PromptLine.module.css";
 
-/**
- * Última línea de la página: un prompt de terminal que, al tocarlo, abre la
- * línea de comandos. Es un easter egg: en el celular es la única forma de
- * abrirla (en desktop también están `:` y Ctrl+K).
- */
 export default function PromptLine() {
   const t = useTranslations("commands");
 

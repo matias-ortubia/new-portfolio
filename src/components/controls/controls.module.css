@@ -26,7 +26,6 @@
   color: var(--color-info);
 }
 
-/* Esquema solo oscuro: el botón de tema no tiene nada que alternar. */
 .button:disabled {
   cursor: not-allowed;
   color: var(--color-text-muted);

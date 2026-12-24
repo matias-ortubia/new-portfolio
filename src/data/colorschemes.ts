@@ -1,6 +1,3 @@
-// Esquemas de color disponibles. Los colores viven en app/colorschemes.css (y
-// el de Catppuccin, el esquema por defecto, en app/globals.css); acá solo está
-// lo que el código necesita saber: el nombre y qué modos existen.
 export type Mode = "dark" | "light";
 
 export type Colorscheme = {

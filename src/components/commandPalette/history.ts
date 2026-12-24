@@ -1,6 +1,3 @@
-// Historial de comandos de la paleta (como el de una terminal): se recorre con
-// la flecha ↑ en el campo vacío.
-
 const KEY = "palette-history";
 export const MAX_HISTORY = 20;
 

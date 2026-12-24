@@ -315,10 +315,6 @@ export function filterEntries(entries: Entry[], rawQuery: string): Entry[] {
     .map((item) => item.entry);
 }
 
-// Texto gris que se acepta con Tab: considera TODAS las opciones (también las
-// que no se listan, como cada esquema de color). Primero lo que ya se
-// escribió antes (historial); si no, lo que tienen en común las opciones que
-// empiezan igual, o la primera si no hay nada en común.
 export function suggestCompletion(
   entries: Entry[],
   history: readonly string[],
