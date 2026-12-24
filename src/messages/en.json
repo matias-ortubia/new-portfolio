@@ -21,8 +21,7 @@
     "dark": "dark",
     "light": "light",
     "switchTheme": "Switch color theme",
-    "switchLanguage": "Switch language",
-    "darkOnly": "{name} only has a dark mode"
+    "switchLanguage": "Switch language"
   },
   "hero": {
     "greeting": "Hello! I'm...",
@@ -172,7 +171,6 @@
     "themeToggle": "switch between dark and light",
     "scheme": "{name} color scheme",
     "schemeMode": "{name}, {mode} mode",
-    "noLight": "{name} has no light mode",
     "cv": "download the CV",
     "email": "copy the email",
     "emailCopied": "email copied ✓",

@@ -21,8 +21,7 @@
     "dark": "ダーク",
     "light": "ライト",
     "switchTheme": "テーマカラーを切り替える",
-    "switchLanguage": "言語を切り替える",
-    "darkOnly": "{name} にはダークモードしかありません"
+    "switchLanguage": "言語を切り替える"
   },
   "hero": {
     "greeting": "はじめまして！私は…",
@@ -172,7 +171,6 @@
     "themeToggle": "ダークとライトを切り替え",
     "scheme": "カラースキーム {name}",
     "schemeMode": "{name}、{mode}モード",
-    "noLight": "{name} にはライトモードがありません",
     "cv": "CV をダウンロード",
     "email": "メールアドレスをコピー",
     "emailCopied": "コピーしました ✓",

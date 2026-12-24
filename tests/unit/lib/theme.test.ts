@@ -33,6 +33,7 @@ describe("theme", () => {
 import {
   applyStored,
   getScheme,
+  getStoredScheme,
   setScheme,
   setTheme,
   themeInitScript,
@@ -58,26 +59,43 @@ describe("esquemas de color", () => {
     expect(document.documentElement.dataset.scheme).toBeUndefined();
   });
 
-  it("rechaza esquemas desconocidos y modos que no existen", () => {
+  it("rechaza esquemas desconocidos", () => {
     expect(setScheme("no-existe")).toBe(false);
-    expect(setScheme("monokai", "light")).toBe(false);
     expect(window.localStorage.getItem("scheme")).toBeNull();
   });
 
-  it("en un esquema solo oscuro se ve oscuro aunque se haya elegido claro", () => {
-    setScheme("gruvbox", "light");
-    setScheme("monokai");
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(window.localStorage.getItem("theme")).toBe("light"); // se recuerda
-    expect(setTheme("light")).toBe(false);
+  it("un esquema solo oscuro en modo claro usa el claro del esquema por defecto", () => {
+    setScheme("monokai", "dark");
+    expect(document.documentElement.dataset.scheme).toBe("monokai");
+
+    setTheme("light");
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(document.documentElement.dataset.scheme).toBeUndefined(); // Catppuccin Latte
+    // Lo elegido sigue siendo Monokai.
+    expect(window.localStorage.getItem("scheme")).toBe("monokai");
+    expect(getStoredScheme()).toBe("monokai");
+
+    // Al volver al oscuro se recupera Monokai.
     expect(toggleTheme()).toBe("dark");
-    expect(window.localStorage.getItem("theme")).toBe("light");
+    expect(document.documentElement.dataset.scheme).toBe("monokai");
   });
 
-  it("al volver a un esquema con modo claro se recupera el claro", () => {
+  it("elegir un esquema solo oscuro estando en claro pasa a oscuro", () => {
     setScheme("gruvbox", "light");
-    setScheme("monokai");
+    expect(setScheme("monokai")).toBe(true);
+    expect(document.documentElement.dataset.scheme).toBe("monokai");
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(window.localStorage.getItem("theme")).toBe("dark");
+
+    // Y no vuelve solo al claro al elegir otro esquema.
     setScheme("github");
+    expect(document.documentElement.dataset.theme).toBe("dark");
+  });
+
+  it("elegir un esquema con claro propio estando en claro lo mantiene", () => {
+    setScheme("gruvbox", "light");
+    setScheme("github");
+    expect(document.documentElement.dataset.scheme).toBe("github");
     expect(document.documentElement.dataset.theme).toBe("light");
   });
 

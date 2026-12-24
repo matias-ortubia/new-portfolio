@@ -12,8 +12,10 @@ export type Theme = Mode;
 // - localStorage guarda lo que la persona ELIGIÓ: "scheme" (esquema) y "theme"
 //   (oscuro o claro).
 // - <html data-scheme data-theme> guarda lo que se VE. Puede diferir: si el
-//   esquema elegido es solo oscuro (Monokai), se ve oscuro aunque la persona
-//   haya elegido claro. Al volver a un esquema con modo claro, se recupera.
+//   esquema elegido es solo oscuro (Monokai) y después se pasa a modo claro, se
+//   ve el claro del esquema por defecto (Catppuccin Latte). Al volver al
+//   oscuro se recupera lo elegido. (Elegir un esquema solo oscuro estando en
+//   claro, en cambio, pasa a oscuro: ver modeFor.)
 // Un <script> inline lo aplica antes del primer pintado (sin parpadeo).
 
 // Respaldo en memoria para cuando el storage está bloqueado (modo privado): el
@@ -55,13 +57,19 @@ export function getStoredTheme(): Theme {
   return read("theme") === "light" ? "light" : "dark";
 }
 
+// Esquema que realmente se pinta: uno solo oscuro, en modo claro, cae al claro
+// del esquema por defecto.
+export function effectiveScheme(scheme: string, theme: Theme): string {
+  return theme === "light" && !hasLightMode(scheme) ? defaultScheme : scheme;
+}
+
 // Pone los atributos de <html> sin guardar nada (sirve para previsualizar).
 export function showTheme(scheme: string, theme: Theme) {
   const root = document.documentElement;
-  const effective: Theme = hasLightMode(scheme) ? theme : "dark";
-  if (scheme === defaultScheme) delete root.dataset.scheme;
-  else root.dataset.scheme = scheme;
-  root.dataset.theme = effective;
+  const effective = effectiveScheme(scheme, theme);
+  if (effective === defaultScheme) delete root.dataset.scheme;
+  else root.dataset.scheme = effective;
+  root.dataset.theme = theme;
 }
 
 // Aplica lo guardado. También se usa para deshacer una previsualización.
@@ -69,27 +77,29 @@ export function applyStored() {
   showTheme(getStoredScheme(), getStoredTheme());
 }
 
+// Modo que corresponde al elegir un esquema: uno solo oscuro (Monokai) no tiene
+// claro, así que elegirlo estando en claro pasa a oscuro.
+export function modeFor(scheme: string, theme: Theme): Theme {
+  return theme === "light" && !hasLightMode(scheme) ? "dark" : theme;
+}
+
 // Cambia el esquema (y opcionalmente el modo) y lo guarda.
 export function setScheme(scheme: string, theme?: Theme): boolean {
   if (!findScheme(scheme)) return false;
-  if (theme === "light" && !hasLightMode(scheme)) return false;
+  const stored = getStoredTheme();
+  const mode = modeFor(scheme, theme ?? stored);
   write("scheme", scheme);
-  if (theme) write("theme", theme);
+  if (theme || mode !== stored) write("theme", mode);
   applyStored();
   return true;
 }
 
-// Devuelve false si el esquema actual no tiene ese modo.
-export function setTheme(theme: Theme): boolean {
-  if (theme === "light" && !hasLightMode(getScheme())) return false;
+export function setTheme(theme: Theme) {
   write("theme", theme);
   applyStored();
-  return true;
 }
 
 export function toggleTheme(): Theme {
-  // Esquema solo oscuro: no hay nada que alternar.
-  if (!hasLightMode(getScheme())) return "dark";
   const next: Theme = getTheme() === "dark" ? "light" : "dark";
   setTheme(next);
   return next;
@@ -98,8 +108,8 @@ export function toggleTheme(): Theme {
 // Mismo trabajo que applyStored(), pero como texto para un <script> que corre
 // antes de que React cargue. tests/unit/theme.test.ts comprueba que ambos den
 // el mismo resultado.
-export const themeInitScript = `try{var d=document.documentElement,s=localStorage.getItem("scheme"),t=localStorage.getItem("theme"),m=${JSON.stringify(
+export const themeInitScript = `try{var d=document.documentElement,s=localStorage.getItem("scheme"),t=localStorage.getItem("theme")==="light"?"light":"dark",m=${JSON.stringify(
   Object.fromEntries(
     colorschemes.map((c) => [c.id, c.modes.includes("light")]),
   ),
-)};if(!(s in m))s="${defaultScheme}";if(s!=="${defaultScheme}")d.dataset.scheme=s;else delete d.dataset.scheme;d.dataset.theme=t==="light"&&m[s]?"light":"dark"}catch(e){}`;
+)};if(!(s in m))s="${defaultScheme}";if(t==="light"&&!m[s])s="${defaultScheme}";if(s!=="${defaultScheme}")d.dataset.scheme=s;else delete d.dataset.scheme;d.dataset.theme=t}catch(e){}`;

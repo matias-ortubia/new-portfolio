@@ -4,7 +4,7 @@ export type Colorscheme = {
   id: string;
   // Nombre que se muestra.
   name: string;
-  // Un esquema solo oscuro (por ejemplo Monokai) desactiva el botón de tema.
+  // Modos con paleta propia; un esquema solo oscuro usa el claro por defecto
   modes: readonly Mode[];
   // Otros nombres con los que se lo puede escribir en la paleta.
   aliases?: readonly string[];

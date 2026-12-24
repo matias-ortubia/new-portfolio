@@ -148,43 +148,44 @@ test.describe("línea de comandos", () => {
     expect((await attrs(page)).scheme).toBeNull();
   });
 
-  test("un esquema solo oscuro desactiva el botón de tema", async ({
+  test("un esquema solo oscuro, en modo claro, usa el claro por defecto", async ({
     page,
   }) => {
     const toggle = page.getByRole("button", { name: /^tema: /i }).first();
+    await run(page, "colorscheme monokai");
+    expect(await attrs(page)).toEqual({ scheme: "monokai", theme: "dark" });
     await expect(toggle).toBeEnabled();
 
-    await run(page, "colorscheme monokai");
-    await expect(toggle).toBeDisabled();
-    await expect(toggle).toHaveAttribute("title", /solo tiene modo oscuro/i);
+    // El botón (y el atajo "t") pasan al claro normal de la página.
+    await toggle.click();
+    expect(await attrs(page)).toEqual({ scheme: null, theme: "light" });
 
-    // El atajo "t" tampoco hace nada.
+    // Y al volver al oscuro se recupera Monokai.
     await page.keyboard.press("t");
-    expect((await attrs(page)).theme).toBe("dark");
+    expect(await attrs(page)).toEqual({ scheme: "monokai", theme: "dark" });
 
-    // Y "theme light" figura como no disponible.
-    await openCommands(page);
-    await page.keyboard.type("theme light");
-    await page.keyboard.press("Enter");
-    await expect(commands(page)).toBeVisible(); // no se cierra
-    await expect(commands(page).getByRole("status")).toContainText(
-      /no tiene modo claro/i,
-    );
-    expect((await attrs(page)).theme).toBe("dark");
+    await run(page, "theme light");
+    expect(await attrs(page)).toEqual({ scheme: null, theme: "light" });
+    // Sobrevive a recargar.
+    await page.reload();
+    expect(await attrs(page)).toEqual({ scheme: null, theme: "light" });
   });
 
-  test("al volver a un esquema con modo claro se recupera el claro elegido", async ({
+  test("elegir un esquema solo oscuro estando en claro pasa a oscuro", async ({
     page,
   }) => {
     await run(page, "colorscheme github light");
+    expect(await attrs(page)).toEqual({ scheme: "github", theme: "light" });
+
     await run(page, "colorscheme monokai");
     expect(await attrs(page)).toEqual({ scheme: "monokai", theme: "dark" });
-
-    await run(page, "colorscheme github");
-    expect(await attrs(page)).toEqual({ scheme: "github", theme: "light" });
     await expect(
       page.getByRole("button", { name: /^tema: /i }).first(),
-    ).toBeEnabled();
+    ).toContainText("oscuro");
+
+    // Otro esquema con claro propio ya no vuelve solo al claro.
+    await run(page, "colorscheme github");
+    expect(await attrs(page)).toEqual({ scheme: "github", theme: "dark" });
   });
 
   test("el tema y el idioma también se cambian desde la paleta", async ({
