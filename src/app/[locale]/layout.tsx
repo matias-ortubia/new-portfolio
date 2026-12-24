@@ -9,12 +9,14 @@ import "@fontsource/m-plus-1-code/500.css";
 import { routing } from "@/i18n/routing";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/siteUrl";
+import { themeInitScript } from "@/lib/theme";
 import KeyboardShortcuts from "@/components/controls/keyboardShortcuts/KeyboardShortcuts";
 import ThemeScript from "@/components/controls/ThemeScript";
 import ActiveSectionProvider from "@/components/nav/ActiveSectionProvider";
 import Shell from "@/components/shell/Shell";
 import Sidebar from "@/components/shell/Sidebar";
 import { MobileBottomBar, MobileTopBar } from "@/components/shell/MobileBars";
+import CommandPalette from "@/components/commandPalette/CommandPalette";
 import "../globals.css";
 
 type Props = {
@@ -79,9 +81,6 @@ export async function generateMetadata({
   };
 }
 
-// Aplica el tema guardado antes del primer pintado, para evitar el parpadeo.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
-
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -93,7 +92,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     // El modo oscuro es el valor por defecto del CSS (:root).
     <html lang={locale} suppressHydrationWarning>
       <body>
-        <ThemeScript code={themeScript} />
+        <ThemeScript code={themeInitScript} />
         <NextIntlClientProvider>
           <ActiveSectionProvider>
             <Shell
@@ -105,6 +104,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             </Shell>
           </ActiveSectionProvider>
           <KeyboardShortcuts />
+          <CommandPalette />
         </NextIntlClientProvider>
         <Analytics />
       </body>

@@ -1,7 +1,5 @@
-/* ------------------------------------------------------------------
-   Tokens de color con roles. Cada uno es una variable: para probar otra
-   paleta (Gruvbox, Kanagawa...) alcanza con cambiar estos valores.
-   ------------------------------------------------------------------ */
+@import "./colorschemes.css";
+
 :root,
 [data-theme="dark"] {
   --color-bg: #11111b;

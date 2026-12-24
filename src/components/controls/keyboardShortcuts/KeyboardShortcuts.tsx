@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { sectionIds, site } from "@/data/site";
 import { copyText } from "@/lib/copyText";
 import { toggleTheme } from "@/lib/theme";
+import { clearStopFocus, stepThroughPage } from "@/lib/stops";
 import styles from "./KeyboardShortcuts.module.css";
 
 // Evento para abrir/cerrar la ayuda desde otro componente (el botón del panel lateral).
@@ -76,6 +77,7 @@ export default function KeyboardShortcuts() {
         const id = sectionIds[sectionIndex - 1];
         if (!id) return;
         event.preventDefault();
+        clearStopFocus();
         // Se usa el mismo link del nav, así el scroll y la sección marcada
         // se comportan igual que con un clic.
         const link = document.querySelector<HTMLAnchorElement>(
@@ -109,6 +111,11 @@ export default function KeyboardShortcuts() {
             if (ok) showToast(t("emailCopied"));
           });
           break;
+        case "j":
+        case "k":
+          if (stepThroughPage(key === "j" ? 1 : -1, sectionIds))
+            event.preventDefault();
+          break;
       }
     };
 
@@ -126,10 +133,13 @@ export default function KeyboardShortcuts() {
   const close = () => dialogRef.current?.close();
 
   const otherRows: [string, string][] = [
+    [":", t("commands")],
     ["t", t("theme")],
     ["l", t("language")],
     ["c", t("email")],
     ["?", t("help")],
+    ["j", t("next")],
+    ["k", t("previous")],
   ];
 
   return (
