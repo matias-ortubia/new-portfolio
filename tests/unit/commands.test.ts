@@ -18,7 +18,6 @@ const base = {
   schemes: colorschemes,
   currentScheme: "catppuccin",
   currentTheme: "dark" as const,
-  hasLight: true,
   links: {
     github: "https://github.com/x",
     linkedin: "https://linkedin.com/in/x",
@@ -56,15 +55,10 @@ describe("buildEntries", () => {
     ]);
   });
 
-  it("en un esquema solo oscuro, el modo claro queda deshabilitado", () => {
-    const list = entries({ currentScheme: "monokai", hasLight: false });
-    const get = (text: string) => list.find((e) => e.text === text)!;
-    expect(get("theme light").disabled).toMatchObject({
-      key: "noLight",
-      name: "Monokai",
-    });
-    expect(get("theme toggle").disabled).toBeDefined();
-    expect(get("theme dark").disabled).toBeUndefined();
+  it("en un esquema solo oscuro, el modo claro sigue disponible", () => {
+    const list = entries({ currentScheme: "monokai" });
+    for (const text of ["theme light", "theme dark", "theme toggle"])
+      expect(list.find((e) => e.text === text)!.disabled).toBeUndefined();
   });
 });
 

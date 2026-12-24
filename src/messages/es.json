@@ -21,8 +21,7 @@
     "dark": "oscuro",
     "light": "claro",
     "switchTheme": "Cambiar tema de color",
-    "switchLanguage": "Cambiar idioma",
-    "darkOnly": "{name} solo tiene modo oscuro"
+    "switchLanguage": "Cambiar idioma"
   },
   "hero": {
     "greeting": "¡Hola! Soy...",
@@ -172,7 +171,6 @@
     "themeToggle": "alternar entre oscuro y claro",
     "scheme": "esquema de colores {name}",
     "schemeMode": "{name}, modo {mode}",
-    "noLight": "{name} no tiene modo claro",
     "cv": "descargar el CV",
     "email": "copiar el mail",
     "emailCopied": "mail copiado ✓",

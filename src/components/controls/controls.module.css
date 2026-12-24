@@ -25,12 +25,3 @@
 .value {
   color: var(--color-info);
 }
-
-.button:disabled {
-  cursor: not-allowed;
-  color: var(--color-text-muted);
-}
-
-.button:disabled .value {
-  opacity: 0.7;
-}

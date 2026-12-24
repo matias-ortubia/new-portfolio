@@ -13,12 +13,12 @@ import { routing } from "@/i18n/routing";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { sectionIds, site } from "@/data/site";
 import { projects } from "@/data/projects";
-import { colorschemes, hasLightMode, type Mode } from "@/data/colorschemes";
+import { colorschemes, type Mode } from "@/data/colorschemes";
 import { copyText } from "@/lib/copyText";
 import {
   applyStored,
-  getScheme,
   getStoredScheme,
+  modeFor,
   getStoredTheme,
   getTheme,
   setScheme,
@@ -111,7 +111,6 @@ export default function CommandPalette() {
         schemes: colorschemes,
         currentScheme: base.scheme,
         currentTheme: base.theme,
-        hasLight: hasLightMode(base.scheme),
         links: { github: site.links.github, linkedin: site.links.linkedin },
       }),
     [base],
@@ -147,7 +146,11 @@ export default function CommandPalette() {
       .filter((p) => document.getElementById(`details-${p.slug}`))
       .map(({ slug, name }) => ({ slug, name }));
     returnFocus.current = document.activeElement as HTMLElement | null;
-    setBase({ scheme: getScheme(), theme: getTheme(), projects: openable });
+    setBase({
+      scheme: getStoredScheme(),
+      theme: getTheme(),
+      projects: openable,
+    });
     history.current = loadHistory();
     setPast(history.current);
     historyIndex.current = -1;
@@ -257,7 +260,7 @@ export default function CommandPalette() {
     if (!open) return;
     const action = selected?.action;
     if (action?.type === "scheme") {
-      showTheme(action.id, action.mode ?? getStoredTheme());
+      showTheme(action.id, modeFor(action.id, action.mode ?? getStoredTheme()));
     } else if (
       action?.type === "theme" &&
       action.mode !== "toggle" &&

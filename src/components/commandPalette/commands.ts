@@ -56,7 +56,6 @@ type BuildInput = {
   schemes: readonly Colorscheme[];
   currentScheme: string;
   currentTheme: Mode; // lo que se ve
-  hasLight: boolean; // el esquema actual tiene modo claro
   links: { github: string; linkedin: string };
 };
 
@@ -130,10 +129,6 @@ export function buildEntries(input: BuildInput): Entry[] {
     );
   }
 
-  const noLight: Description = {
-    key: "noLight",
-    name: schemes.find((s) => s.id === currentScheme)?.name ?? currentScheme,
-  };
   entries.push(group("theme", "mode", "groupTheme"));
   for (const mode of ["dark", "light"] as const) {
     entries.push(
@@ -143,7 +138,6 @@ export function buildEntries(input: BuildInput): Entry[] {
         description: { key: "theme", mode },
         action: { type: "theme", mode },
         current: currentTheme === mode,
-        disabled: mode === "light" && !input.hasLight ? noLight : undefined,
       }),
     );
   }
@@ -153,7 +147,6 @@ export function buildEntries(input: BuildInput): Entry[] {
       alts: [],
       description: { key: "themeToggle" },
       action: { type: "theme", mode: "toggle" },
-      disabled: input.hasLight ? undefined : noLight,
     }),
   );
 
