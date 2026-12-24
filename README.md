@@ -48,8 +48,8 @@ There is a hidden vim-style command line (`help` lists the commands).
 Requirements: Node.js 20+ and npm.
 
 ```bash
-git clone https://github.com/<your-user>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/matias-ortubia/new-portfolio
+cd new-portfolio
 npm install
 npm run dev
 ```
@@ -134,4 +134,4 @@ The site is deployed on [Vercel](https://vercel.com). Connect the repository, se
 
 ## License
 
-All rights reserved for the content (texts, images, CV). Add a license for the code here if you want others to reuse it.
+All rights reserved for the content (texts, images, CV).
