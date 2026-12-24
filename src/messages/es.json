@@ -197,6 +197,8 @@
     "keyEsc": "cerrar la lista o la línea",
     "schemesTitle": "Esquemas de colores (clic o colorscheme <name> para usarlos)",
     "accept": "Completar",
-    "toggleList": "Mostrar u ocultar las sugerencias"
+    "toggleList": "Mostrar u ocultar las sugerencias",
+    "hintOutput": "↑↓ recorrer · esc ocultar",
+    "hintList": "↑↓ elegir · enter ejecutar · esc cerrar la lista"
   }
 }

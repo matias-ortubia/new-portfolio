@@ -77,6 +77,7 @@ export default function CommandPalette() {
   const ghostRef = useRef<HTMLSpanElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
   const statusTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const [open, setOpen] = useState(false);
@@ -228,16 +229,6 @@ export default function CommandPalette() {
     return () => document.removeEventListener("click", onClick);
     // show solo usa refs y setters estables
   }, []);
-
-  // Mientras está abierta, el resto de la interfaz fija (la barra de pestañas
-  // del celular) se oculta con este atributo, para no ver cosas apiladas.
-  useEffect(() => {
-    if (!open) return;
-    document.documentElement.dataset.commandsOpen = "";
-    return () => {
-      delete document.documentElement.dataset.commandsOpen;
-    };
-  }, [open]);
 
   // El texto gris acompaña al campo cuando lo escrito es más ancho que la
   // línea y el campo se desplaza (si no, las dos capas se pisan).
@@ -435,6 +426,22 @@ export default function CommandPalette() {
   const onInputKeyDown = (event: React.KeyboardEvent) => {
     if (event.nativeEvent.isComposing) return;
     const count = results.length;
+    // Con la ayuda (o la lista de esquemas) a la vista, las flechas y
+    // RePág/AvPág la recorren en vez de abrir las sugerencias o el historial.
+    if (output && !listOpen && outputRef.current) {
+      const panel = outputRef.current;
+      const step: Record<string, number> = {
+        ArrowDown: 48,
+        ArrowUp: -48,
+        PageDown: panel.clientHeight * 0.9,
+        PageUp: -panel.clientHeight * 0.9,
+      };
+      if (event.key in step) {
+        event.preventDefault();
+        panel.scrollBy({ top: step[event.key] });
+        return;
+      }
+    }
     switch (event.key) {
       case "ArrowDown":
         event.preventDefault();
@@ -470,8 +477,9 @@ export default function CommandPalette() {
         break;
       case "Enter": {
         event.preventDefault();
-        if (!query.trim()) break;
-        // Con la lista abierta se ejecuta la fila elegida; si no, la mejor coincidencia.
+        // Con la lista abierta se ejecuta la fila elegida (aunque no se haya
+        // escrito nada); si no, la mejor coincidencia.
+        if (!query.trim() && !(listOpen && selected)) break;
         const target = listOpen ? selected : results[0];
         if (target) run(target);
         else flash(t("empty"));
@@ -503,7 +511,7 @@ export default function CommandPalette() {
   return (
     <section ref={barRef} className={styles.bar} aria-label={t("title")}>
       {output ? (
-        <div className={styles.output} aria-live="polite">
+        <div ref={outputRef} className={styles.output} aria-live="polite">
           {output.groups.map((group) => (
             <div key={group.title} className={styles.group}>
               <p className={styles.groupTitle}>{group.title}</p>
@@ -591,7 +599,9 @@ export default function CommandPalette() {
             aria-controls={listOpen ? `${uid}-list` : undefined}
             aria-activedescendant={activeId}
             aria-autocomplete="both"
-            placeholder={t("placeholder")}
+            // El placeholder se oculta si hay texto gris (la fila elegida de la lista)
+            // o si se está mostrando la ayuda.
+            placeholder={ghost || output ? "" : t("placeholder")}
             value={query}
             autoComplete="off"
             autoCapitalize="none"
@@ -606,7 +616,7 @@ export default function CommandPalette() {
           />
         </div>
         <span className={styles.hint} aria-hidden="true">
-          {t("hint")}
+          {listOpen ? t("hintList") : output ? t("hintOutput") : t("hint")}
         </span>
         <span role="status" className={styles.status}>
           {status}

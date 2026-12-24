@@ -101,6 +101,28 @@ test.describe("línea de comandos", () => {
     expect(await attrs(page)).toEqual({ scheme: "gruvbox", theme: "light" });
   });
 
+  test("Enter elige la fila resaltada de la lista aunque no se haya escrito nada", async ({
+    page,
+  }) => {
+    await ready(page);
+    await openCommands(page);
+    const input = commands(page).getByRole("combobox");
+    await page.keyboard.press("ArrowDown"); // abre la lista: "help" resaltado
+    // El texto gris de la fila elegida no se pisa con el placeholder.
+    await expect(input).toHaveAttribute("placeholder", "");
+    await page.keyboard.press("ArrowDown"); // goto <section>
+    await page.keyboard.press("ArrowDown"); // project <name>
+    await page.keyboard.press("ArrowDown"); // lang <code>
+    await page.keyboard.press("Enter");
+    // Una fila que pide argumento se completa en el campo para seguir escribiendo.
+    await expect(input).toHaveValue(/^lang /);
+
+    await page.keyboard.press("Control+a");
+    await page.keyboard.press("Backspace");
+    await page.keyboard.press("Enter"); // la lista sigue abierta: "help" se ejecuta
+    await expect(commands(page)).toContainText("Teclas");
+  });
+
   test("acepta el alias groovebox", async ({ page }) => {
     await run(page, "colorscheme groovebox");
     expect((await attrs(page)).scheme).toBe("gruvbox");
@@ -355,6 +377,33 @@ test.describe("línea de comandos", () => {
     await expect(commands(page)).not.toContainText("Teclas");
   });
 
+  test("con la ayuda a la vista, las flechas la recorren (no abren las sugerencias)", async ({
+    page,
+  }) => {
+    await run(page, "help");
+    const panel = commands(page).locator("div[class*=output]").first();
+    await expect(panel).toBeVisible();
+    // Con la ayuda a la vista el campo no muestra el placeholder.
+    await expect(commands(page).getByRole("combobox")).toHaveAttribute(
+      "placeholder",
+      "",
+    );
+    const scrollable = await panel.evaluate(
+      (el) => el.scrollHeight > el.clientHeight,
+    );
+    test.skip(!scrollable, "la ayuda entra entera en esta pantalla");
+
+    await page.keyboard.press("ArrowDown");
+    await expect
+      .poll(() => panel.evaluate((el) => el.scrollTop))
+      .toBeGreaterThan(0);
+    await expect(commands(page).getByRole("listbox")).toHaveCount(0);
+    await expect(commands(page)).toContainText("Teclas"); // la ayuda sigue ahí
+
+    await page.keyboard.press("ArrowUp");
+    await expect.poll(() => panel.evaluate((el) => el.scrollTop)).toBe(0);
+  });
+
   test("colorscheme list y colorschemes listan los esquemas; un clic aplica uno", async ({
     page,
   }) => {
@@ -401,10 +450,20 @@ test.describe("botón de la línea de comandos", () => {
       name: /abrir la línea de comandos|open the command line/i,
     });
 
-  test("abre la línea tocando el prompt del final de la página", async ({ page }) => {
+  test('abre la línea (en desktop con ":", en el celular tocando el prompt)', async ({
+    page,
+    isMobile,
+  }) => {
     await ready(page);
-    await cursor(page).click(); // `cursor` es el locator del botón "abrir la línea de comandos"
-    await expect(commands(page)).toBeVisible();
+    if (isMobile) {
+      await cursor(page).click();
+      await expect(commands(page)).toBeVisible();
+    } else {
+      await openCommands(page);
+      // En desktop el prompt del final no se muestra.
+      await expect(cursor(page)).toBeHidden();
+    }
+
     await page.keyboard.type("colorscheme dra");
     await page.keyboard.press("ArrowDown");
     await commands(page)
@@ -428,14 +487,14 @@ test.describe("botón de la línea de comandos", () => {
     ).toHaveCount(0);
   });
 
-  test("entra en la pantalla del celular sin desbordar y oculta las pestañas", async ({
+  test("en el celular la línea tapa por completo la barra de pestañas", async ({
     page,
     isMobile,
   }) => {
     test.skip(!isMobile, "solo celular");
     await ready(page);
-    const tabs = page.getByRole("navigation", { name: /secciones|sections/i });
-    await expect(tabs.first()).toBeVisible();
+    const tabs = page.locator("nav[class*=bottomBar]");
+    await expect(tabs).toBeVisible();
 
     await cursor(page).click();
     const viewport = page.viewportSize()!;
@@ -450,13 +509,19 @@ test.describe("botón de la línea de comandos", () => {
         );
       })
       .toBe(true);
-    // Las pestañas de abajo no se ven mientras la línea está abierta.
-    await expect(tabs.first()).toBeHidden();
+    // La barra de pestañas no asoma por arriba de la línea de comandos.
+    await expect
+      .poll(async () => {
+        const bar = (await commands(page).boundingBox())!;
+        const nav = (await tabs.boundingBox())!;
+        return bar.y <= nav.y;
+      })
+      .toBe(true);
 
     await commands(page)
       .getByRole("button", { name: /cerrar|close/i })
       .click();
-    await expect(tabs.first()).toBeVisible();
+    await expect(commands(page)).toBeHidden();
   });
 
   test("en el celular hay botones para completar y ver las sugerencias", async ({

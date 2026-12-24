@@ -197,6 +197,8 @@
     "keyEsc": "リストまたはラインを閉じる",
     "schemesTitle": "カラースキーム（クリックか colorscheme <name> で適用）",
     "accept": "補完",
-    "toggleList": "候補の表示/非表示"
+    "toggleList": "候補の表示/非表示",
+    "hintOutput": "↑↓ スクロール · esc 閉じる",
+    "hintList": "↑↓ 選択 · enter 実行 · esc リストを閉じる"
   }
 }

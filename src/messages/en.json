@@ -197,6 +197,8 @@
     "keyEsc": "close the list or the line",
     "schemesTitle": "Color schemes (click or colorscheme <name> to use one)",
     "accept": "Complete",
-    "toggleList": "Show or hide the suggestions"
+    "toggleList": "Show or hide the suggestions",
+    "hintOutput": "↑↓ scroll · esc hide",
+    "hintList": "↑↓ choose · enter run · esc close the list"
   }
 }

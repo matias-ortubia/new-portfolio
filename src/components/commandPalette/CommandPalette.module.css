@@ -1,3 +1,6 @@
+/* Línea de comandos fija abajo, como la de Vim. No tapa la página ni la
+   oscurece: solo ocupa una fila, y la lista o el resultado de "help" crecen
+   hacia arriba cuando se piden. */
 .bar {
   position: fixed;
   inset: auto 0 0;
@@ -129,6 +132,14 @@
 
 .button[aria-pressed="true"] {
   color: var(--color-accent);
+}
+
+/* Donde hay barra de pestañas abajo (< 1024px), la línea de comandos la tapa
+   por completo: es al menos igual de alta (49px la barra de pestañas). */
+@media (max-width: 1023px) {
+  .row {
+    min-height: 50px;
+  }
 }
 
 @media (hover: none) {
