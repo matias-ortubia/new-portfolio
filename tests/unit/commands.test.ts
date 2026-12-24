@@ -4,6 +4,7 @@ import {
   buildEntries,
   filterEntries,
   normalizeQuery,
+  suggestCompletion,
 } from "@/components/commandPalette/commands";
 
 const base = {
@@ -70,9 +71,77 @@ describe("buildEntries", () => {
 describe("filterEntries", () => {
   const list = entries();
 
-  it("sin texto devuelve todo", () => {
-    expect(filterEntries(list, "")).toHaveLength(list.length);
-    expect(filterEntries(list, " : ")).toHaveLength(list.length);
+  it("sin texto resume cada grupo en una sola fila, sin listar los esquemas", () => {
+    const shown = filterEntries(list, "");
+    expect(texts(shown)).toEqual([
+      "help",
+      "goto ",
+      "project ",
+      "lang ",
+      "theme ",
+      "colorscheme ",
+      "colorscheme list",
+      "cv",
+      "email",
+      "github",
+      "linkedin",
+      "top",
+      "quit",
+    ]);
+    expect(shown.find((e) => e.text === "goto ")?.label).toBe("goto <section>");
+    expect(filterEntries(list, " : ")).toHaveLength(shown.length);
+  });
+
+  it("con 'colorscheme ' solo ofrece el grupo y 'list', no los esquemas", () => {
+    expect(texts(filterEntries(list, "colorscheme "))).toEqual([
+      "colorscheme ",
+      "colorscheme list",
+    ]);
+  });
+
+  it("al escribir el nombre aparecen los esquemas que coinciden", () => {
+    expect(texts(filterEntries(list, "colorscheme mon"))).toEqual([
+      "colorscheme monokai",
+    ]);
+  });
+
+  it("goto y lang listan sus opciones apenas se pasa al argumento", () => {
+    expect(texts(filterEntries(list, "goto "))).toEqual([
+      "goto home",
+      "goto about",
+      "goto projects",
+    ]);
+    expect(texts(filterEntries(list, "lang "))).toEqual([
+      "lang es",
+      "lang en",
+      "lang ja",
+    ]);
+  });
+
+  it("escribir solo el argumento también encuentra la opción", () => {
+    expect(texts(filterEntries(list, "about"))).toEqual(["goto about"]);
+    expect(texts(filterEntries(list, "monokai"))).toEqual([
+      "colorscheme monokai",
+    ]);
+  });
+
+  it("'pro' ofrece el grupo project y la sección projects", () => {
+    expect(texts(filterEntries(list, "pro"))).toEqual([
+      "project ",
+      "goto projects",
+    ]);
+  });
+
+  it("'colorscheme list' y 'colorschemes' listan los esquemas", () => {
+    for (const typed of ["colorscheme list", "colorschemes"]) {
+      expect(filterEntries(list, typed)[0].action).toEqual({ type: "schemes" });
+    }
+  });
+
+  it("'help' (o 'h' y '?') muestra la ayuda", () => {
+    for (const typed of ["help", "h", "?"]) {
+      expect(filterEntries(list, typed)[0].action).toEqual({ type: "help" });
+    }
   });
 
   it("ignora los dos puntos iniciales y las mayúsculas", () => {
@@ -90,11 +159,8 @@ describe("filterEntries", () => {
 
   it('"colo" suelto sigue completando "colorscheme"', () => {
     expect(normalizeQuery("colo")).toBe("colo");
-    expect(
-      filterEntries(list, "colo").every((e) =>
-        e.text.startsWith("colorscheme"),
-      ),
-    ).toBe(true);
+    const shown = filterEntries(list, "colo");
+    expect(texts(shown)).toEqual(["colorscheme ", "colorscheme list"]);
   });
 
   it("encuentra por alias (groovebox → gruvbox)", () => {
@@ -151,5 +217,51 @@ describe("filterEntries", () => {
   it("sin coincidencias devuelve una lista vacía", () => {
     expect(filterEntries(list, "xyz123")).toEqual([]);
     expect(filterEntries(list, "colorscheme monokai light")).toEqual([]);
+  });
+});
+
+describe("suggestCompletion (texto gris)", () => {
+  const list = entries();
+  const suggest = (typed: string, history: string[] = []) =>
+    suggestCompletion(list, history, typed);
+
+  it("completa con lo que tienen en común las opciones", () => {
+    expect(suggest("colo")).toBe("colorscheme");
+    expect(suggest("go")).toBe("goto ");
+  });
+
+  it("considera TODAS las opciones, también los esquemas que no se listan", () => {
+    expect(suggest("colorscheme mo")).toBe("colorscheme monokai");
+    expect(suggest("colorscheme noo")).toBe("");
+    expect(suggest("colorscheme ever")).toBe("colorscheme everforest");
+  });
+
+  it("si hay varias sin nada en común, propone la primera", () => {
+    expect(suggest("colorscheme g")).toBe("colorscheme gruvbox");
+  });
+
+  it("completa alias", () => {
+    expect(suggest("colorscheme groo")).toBe("colorscheme groovebox");
+  });
+
+  it("prefiere lo que se ejecutó antes", () => {
+    expect(suggest("colorscheme g", ["colorscheme github"])).toBe(
+      "colorscheme github",
+    );
+  });
+
+  it("ignora comandos del historial que ya no existen", () => {
+    expect(suggest("project w", ["project viejo"])).toBe("project wordle");
+  });
+
+  it("no sugiere nada sin texto, con espacios al principio o si ya está completo", () => {
+    expect(suggest("")).toBe("");
+    expect(suggest(" goto")).toBe("");
+    expect(suggest("cv")).toBe("");
+    expect(suggest("colorscheme gruvbox")).toBe("colorscheme gruvbox dark");
+  });
+
+  it("con una abreviatura no inventa nada (Tab la resuelve con la lista)", () => {
+    expect(suggest("colo gr")).toBe("");
   });
 });

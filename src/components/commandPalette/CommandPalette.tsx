@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -22,6 +29,7 @@ import {
 import {
   buildEntries,
   filterEntries,
+  suggestCompletion,
   type Action,
   type Description,
   type Entry,
@@ -29,7 +37,7 @@ import {
 import { loadHistory, pushHistory, saveHistory } from "./history";
 import styles from "./CommandPalette.module.css";
 
-// Evento para abrir la paleta desde un botón (en el celular no hay teclado).
+// Evento para abrir la línea de comandos desde un botón (en el celular no hay teclado).
 export const PALETTE_OPEN_EVENT = "palette:open";
 
 const LOCALE_NAMES: Record<string, string> = {
@@ -37,6 +45,15 @@ const LOCALE_NAMES: Record<string, string> = {
   en: "English",
   ja: "日本語",
 };
+
+type OutputRow = {
+  left: string;
+  right: string;
+  current?: boolean;
+  // Escribir y ejecutar este comando al hacer clic en la fila.
+  command?: string;
+};
+type Output = { groups: { title: string; rows: OutputRow[] }[] };
 
 function isTyping(target: EventTarget | null) {
   const el = target as HTMLElement | null;
@@ -55,8 +72,10 @@ export default function CommandPalette() {
   const pathname = usePathname();
   const router = useRouter();
   const uid = useId();
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const barRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const statusTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -64,6 +83,10 @@ export default function CommandPalette() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [status, setStatus] = useState("");
+  // La lista de sugerencias solo se abre con ↓ (o con el botón en el celular).
+  const [listOpen, setListOpen] = useState(false);
+  // Resultado de "help" y "colorscheme list": se muestra sobre la línea.
+  const [output, setOutput] = useState<Output | null>(null);
   // Esquema y modo que había al abrir (la paleta puede previsualizar otros).
   const [base, setBase] = useState<{
     scheme: string;
@@ -74,6 +97,8 @@ export default function CommandPalette() {
   const history = useRef<string[]>([]);
   const historyIndex = useRef(-1);
   const draft = useRef("");
+  // Copia del historial para dibujar el texto gris (las refs no se leen al renderizar).
+  const [past, setPast] = useState<string[]>([]);
 
   const entries = useMemo(
     () =>
@@ -97,6 +122,17 @@ export default function CommandPalette() {
   const selected: Entry | undefined =
     results[Math.min(active, results.length - 1)];
 
+  // Texto gris que se acepta con Tab. Con la lista abierta es la fila elegida.
+  const completion = useMemo(() => {
+    if (listOpen) {
+      return selected && selected.text.startsWith(query.toLowerCase())
+        ? selected.text
+        : "";
+    }
+    return suggestCompletion(entries, past, query);
+  }, [entries, listOpen, past, query, selected]);
+  const ghost = completion.slice(query.length);
+
   const text = (d: Description) =>
     t(d.key, {
       name: d.name ?? (d.section ? tNav(d.section) : ""),
@@ -104,28 +140,39 @@ export default function CommandPalette() {
     });
 
   const show = () => {
-    const dialog = dialogRef.current;
-    if (!dialog || dialog.open) return;
+    if (barRef.current) return;
     // Solo los proyectos cuya ventana de detalle existe en esta página.
     const openable = projects
       .filter((p) => document.getElementById(`details-${p.slug}`))
       .map(({ slug, name }) => ({ slug, name }));
+    returnFocus.current = document.activeElement as HTMLElement | null;
     setBase({ scheme: getScheme(), theme: getTheme(), projects: openable });
     history.current = loadHistory();
+    setPast(history.current);
     historyIndex.current = -1;
     setQuery("");
     setActive(0);
     setStatus("");
-    dialog.showModal();
+    setListOpen(false);
+    setOutput(null);
     setOpen(true);
   };
-  const close = () => dialogRef.current?.close();
+  const close = () => {
+    setOpen(false);
+    applyStored();
+    clearTimeout(statusTimer.current);
+    // El foco vuelve a donde estaba (si sigue en la página).
+    const target = returnFocus.current;
+    returnFocus.current = null;
+    if (target && document.contains(target)) target.focus();
+  };
 
   // Abrir: ":" (como Vim) o Ctrl/Cmd + K, y el evento de los botones.
+  // Cerrar: Esc, también con el foco fuera del campo.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing) return;
-      const dialog = dialogRef.current;
+      const isOpen = !!barRef.current;
 
       if (
         (event.ctrlKey || event.metaKey) &&
@@ -133,10 +180,16 @@ export default function CommandPalette() {
         event.key.toLowerCase() === "k"
       ) {
         // Con otra ventana abierta (compartir, detalle de proyecto) no se pisa.
-        if (document.querySelector("dialog[open]") && !dialog?.open) return;
+        if (document.querySelector("dialog[open]")) return;
         event.preventDefault();
-        if (dialog?.open) close();
+        if (isOpen) close();
         else show();
+        return;
+      }
+
+      if (event.key === "Escape" && isOpen) {
+        event.preventDefault();
+        close();
         return;
       }
 
@@ -163,7 +216,47 @@ export default function CommandPalette() {
     // show/close solo usan refs y setters estables
   }, []);
 
-  // El campo se dibuja después de showModal(), así que se enfoca acá.
+  // Cualquier elemento con data-commands-trigger abre la línea (en el celular
+  // se abre tocando el cursor parpadeante de la portada, sin botón visible).
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("[data-commands-trigger]")) show();
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+    // show solo usa refs y setters estables
+  }, []);
+
+  // Mientras está abierta, el resto de la interfaz fija (la barra de pestañas
+  // del celular) se oculta con este atributo, para no ver cosas apiladas.
+  useEffect(() => {
+    if (!open) return;
+    document.documentElement.dataset.commandsOpen = "";
+    return () => {
+      delete document.documentElement.dataset.commandsOpen;
+    };
+  }, [open]);
+
+  // El texto gris acompaña al campo cuando lo escrito es más ancho que la
+  // línea y el campo se desplaza (si no, las dos capas se pisan).
+  const syncGhost = () => {
+    const input = inputRef.current;
+    if (!input) return;
+    if (ghostRef.current)
+      ghostRef.current.style.transform = `translateX(${-input.scrollLeft}px)`;
+    // Con el texto desplazado, el borde izquierdo se difumina para no dejar
+    // a la vista media letra cortada.
+    const field = input.parentElement;
+    if (field) {
+      if (input.scrollLeft > 0) field.dataset.scrolled = "";
+      else delete field.dataset.scrolled;
+    }
+  };
+  useLayoutEffect(syncGhost, [open, query, ghost]);
+
+  // El campo se dibuja después de abrir, así que se enfoca acá.
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
@@ -187,11 +280,11 @@ export default function CommandPalette() {
 
   // Mantiene visible la fila resaltada.
   useEffect(() => {
-    if (!open) return;
+    if (!open || !listOpen) return;
     listRef.current
       ?.querySelector('[aria-selected="true"]')
       ?.scrollIntoView({ block: "nearest" });
-  }, [open, active, results]);
+  }, [open, listOpen, active, results]);
 
   const flash = (message: string, closeAfter?: number) => {
     setStatus(message);
@@ -209,6 +302,51 @@ export default function CommandPalette() {
     else router.push(`/#${id}`);
   };
 
+  const setText = (value: string) => {
+    historyIndex.current = -1;
+    setQuery(value);
+    setActive(0);
+    setStatus("");
+    setOutput(null);
+  };
+
+  const buildHelp = (): Output => ({
+    groups: [
+      {
+        title: t("helpKeys"),
+        rows: [
+          { left: "tab", right: t("keyTab") },
+          { left: "↓", right: t("keyDown") },
+          { left: "↑", right: t("keyUp") },
+          { left: "↵", right: t("keyEnter") },
+          { left: "esc", right: t("keyEsc") },
+        ],
+      },
+      {
+        title: t("helpCommands"),
+        // Las mismas filas que resume la lista cuando no hay nada escrito.
+        rows: filterEntries(entries, "").map((entry) => ({
+          left: entry.label ?? entry.text,
+          right: text(entry.description),
+        })),
+      },
+    ],
+  });
+
+  const buildSchemes = (): Output => ({
+    groups: [
+      {
+        title: t("schemesTitle"),
+        rows: colorschemes.map((scheme) => ({
+          left: scheme.id,
+          right: scheme.modes.map((mode) => tControls(mode)).join(" · "),
+          current: scheme.id === base.scheme,
+          command: `colorscheme ${scheme.id}`,
+        })),
+      },
+    ],
+  });
+
   const run = (entry: Entry | undefined) => {
     if (!entry) return;
     if (entry.disabled) {
@@ -216,11 +354,26 @@ export default function CommandPalette() {
       return;
     }
     const action: Action = entry.action;
+    if (action.type === "complete") {
+      setText(entry.text);
+      return;
+    }
     if (action.type !== "quit") {
       history.current = pushHistory(history.current, entry.text);
       saveHistory(history.current);
+      setPast(history.current);
     }
     switch (action.type) {
+      case "help":
+        setText("");
+        setListOpen(false);
+        setOutput(buildHelp());
+        return;
+      case "schemes":
+        setText("");
+        setListOpen(false);
+        setOutput(buildSchemes());
+        return;
       case "project":
         close();
         (
@@ -270,6 +423,15 @@ export default function CommandPalette() {
     close();
   };
 
+  // Tab (o el botón en el celular): acepta el texto gris; si no hay, completa
+  // con la primera coincidencia (sirve para abreviaturas como "colo gr").
+  const accept = () => {
+    if (listOpen && selected) setText(selected.text);
+    else if (completion) setText(query + ghost);
+    else if (results[0] && query.trim()) setText(results[0].text);
+    inputRef.current?.focus();
+  };
+
   const onInputKeyDown = (event: React.KeyboardEvent) => {
     if (event.nativeEvent.isComposing) return;
     const count = results.length;
@@ -285,13 +447,16 @@ export default function CommandPalette() {
               : draft.current,
           );
           setActive(0);
+        } else if (!listOpen) {
+          setOutput(null);
+          setListOpen(true);
         } else if (count) setActive((i) => (i + 1) % count);
         break;
       case "ArrowUp":
         event.preventDefault();
         if (
           historyIndex.current >= 0 ||
-          (query === "" && active === 0 && history.current.length > 0)
+          (query === "" && !listOpen && history.current.length > 0)
         ) {
           // Como en una terminal: ↑ con el campo vacío recupera el último comando.
           if (historyIndex.current < 0) draft.current = query;
@@ -301,126 +466,200 @@ export default function CommandPalette() {
           );
           setQuery(history.current[historyIndex.current]);
           setActive(0);
-        } else if (count) setActive((i) => (i - 1 + count) % count);
+        } else if (listOpen && count) setActive((i) => (i - 1 + count) % count);
         break;
-      case "Enter":
+      case "Enter": {
         event.preventDefault();
-        run(selected);
+        if (!query.trim()) break;
+        // Con la lista abierta se ejecuta la fila elegida; si no, la mejor coincidencia.
+        const target = listOpen ? selected : results[0];
+        if (target) run(target);
+        else flash(t("empty"));
         break;
+      }
       case "Tab":
         event.preventDefault();
-        if (selected) {
-          setQuery(selected.text);
-          setActive(0);
+        accept();
+        break;
+      case "Escape":
+        // Primero se repliega lo que se abrió con ↓ o con "help"; después la línea.
+        if (listOpen || output) {
+          event.preventDefault();
+          event.stopPropagation();
+          setListOpen(false);
+          setOutput(null);
         }
         break;
     }
   };
 
-  const activeId = selected
-    ? `${uid}-opt-${results.indexOf(selected)}`
-    : undefined;
+  const activeId =
+    listOpen && selected
+      ? `${uid}-opt-${results.indexOf(selected)}`
+      : undefined;
+
+  if (!open) return null;
 
   return (
-    <dialog
-      ref={dialogRef}
-      className={styles.window}
-      aria-label={t("title")}
-      onClose={() => {
-        // El evento "close" llega de forma asíncrona: si la paleta ya se volvió
-        // a abrir, ese cierre viejo no tiene que pisar la sesión nueva.
-        if (dialogRef.current?.open) return;
-        setOpen(false);
-        applyStored();
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) close();
-      }}
-    >
-      {open ? (
-        <>
-          <div className={styles.promptRow}>
-            <span className={styles.prompt} aria-hidden="true">
-              :
-            </span>
-            <input
-              ref={inputRef}
-              className={styles.input}
-              type="text"
-              role="combobox"
-              aria-label={t("title")}
-              aria-expanded="true"
-              aria-controls={`${uid}-list`}
-              aria-activedescendant={activeId}
-              aria-autocomplete="list"
-              placeholder={t("placeholder")}
-              value={query}
-              autoComplete="off"
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              enterKeyHint="go"
-              onChange={(event) => {
-                historyIndex.current = -1;
-                setQuery(event.target.value);
-                setActive(0);
-                setStatus("");
-              }}
-              onKeyDown={onInputKeyDown}
-            />
-            <button
-              type="button"
-              className={styles.close}
-              onClick={close}
-              aria-label={t("close")}
-            >
-              [x]
-            </button>
-          </div>
-
-          <ul
-            ref={listRef}
-            id={`${uid}-list`}
-            role="listbox"
-            aria-label={t("listLabel")}
-            className={styles.list}
-          >
-            {results.length === 0 ? (
-              <li className={styles.empty}>{t("empty")}</li>
-            ) : (
-              results.map((entry, index) => (
-                <li
-                  key={entry.text}
-                  id={`${uid}-opt-${index}`}
-                  role="option"
-                  aria-selected={entry === selected}
-                  aria-disabled={entry.disabled ? true : undefined}
-                  className={styles.option}
-                  onMouseMove={() => active !== index && setActive(index)}
-                  onClick={() => run(entry)}
-                >
-                  <span className={styles.command}>{entry.text}</span>
-                  <span className={styles.description}>
-                    {text(entry.disabled ?? entry.description)}
-                  </span>
-                  {entry.current ? (
-                    <span className={styles.badge}>● {t("current")}</span>
-                  ) : null}
-                </li>
-              ))
-            )}
-          </ul>
-
-          <p className={styles.footer}>
-            <span className={styles.hint} aria-hidden="true">
-              {t("hint")}
-            </span>
-            <span role="status" className={styles.status}>
-              {status}
-            </span>
-          </p>
-        </>
+    <section ref={barRef} className={styles.bar} aria-label={t("title")}>
+      {output ? (
+        <div className={styles.output} aria-live="polite">
+          {output.groups.map((group) => (
+            <div key={group.title} className={styles.group}>
+              <p className={styles.groupTitle}>{group.title}</p>
+              <ul>
+                {group.rows.map((row) => (
+                  <li key={row.left}>
+                    {row.command ? (
+                      <button
+                        type="button"
+                        className={`${styles.outputRow} ${styles.clickable}`}
+                        onClick={() =>
+                          run(entries.find((e) => e.text === row.command))
+                        }
+                      >
+                        <OutputRowContent row={row} current={t("current")} />
+                      </button>
+                    ) : (
+                      <div className={styles.outputRow}>
+                        <OutputRowContent row={row} current={t("current")} />
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       ) : null}
-    </dialog>
+
+      {listOpen ? (
+        <ul
+          ref={listRef}
+          id={`${uid}-list`}
+          role="listbox"
+          aria-label={t("listLabel")}
+          className={styles.list}
+        >
+          {results.length === 0 ? (
+            <li className={styles.empty}>{t("empty")}</li>
+          ) : (
+            results.map((entry, index) => (
+              <li
+                key={entry.text}
+                id={`${uid}-opt-${index}`}
+                role="option"
+                aria-selected={entry === selected}
+                aria-disabled={entry.disabled ? true : undefined}
+                className={styles.option}
+                onMouseMove={() => active !== index && setActive(index)}
+                onClick={() => run(entry)}
+              >
+                <span className={styles.command}>
+                  {entry.label ?? entry.text}
+                </span>
+                <span className={styles.description}>
+                  {text(entry.disabled ?? entry.description)}
+                </span>
+                {entry.current ? (
+                  <span className={styles.badge}>● {t("current")}</span>
+                ) : null}
+              </li>
+            ))
+          )}
+        </ul>
+      ) : null}
+
+      <div className={styles.row}>
+        <span className={styles.prompt} aria-hidden="true">
+          :
+        </span>
+        <div className={styles.field}>
+          <span className={styles.ghost} aria-hidden="true">
+            <span ref={ghostRef} className={styles.ghostText}>
+              <span className={styles.typed}>{query}</span>
+              {ghost}
+            </span>
+          </span>
+          <input
+            ref={inputRef}
+            className={styles.input}
+            type="text"
+            role="combobox"
+            aria-label={t("title")}
+            aria-expanded={listOpen}
+            aria-controls={listOpen ? `${uid}-list` : undefined}
+            aria-activedescendant={activeId}
+            aria-autocomplete="both"
+            placeholder={t("placeholder")}
+            value={query}
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="go"
+            onChange={(event) => setText(event.target.value)}
+            onKeyDown={onInputKeyDown}
+            onScroll={syncGhost}
+            onKeyUp={syncGhost}
+            onSelect={syncGhost}
+          />
+        </div>
+        <span className={styles.hint} aria-hidden="true">
+          {t("hint")}
+        </span>
+        <span role="status" className={styles.status}>
+          {status}
+        </span>
+        {/* En el celular no hay Tab ni flechas: botones equivalentes. */}
+        <span className={styles.touch}>
+          <button
+            type="button"
+            className={styles.button}
+            onClick={accept}
+            aria-label={t("accept")}
+          >
+            [tab]
+          </button>
+          <button
+            type="button"
+            className={styles.button}
+            onClick={() => {
+              setOutput(null);
+              setListOpen((value) => !value);
+              inputRef.current?.focus();
+            }}
+            aria-label={t("toggleList")}
+            aria-pressed={listOpen}
+          >
+            [↓]
+          </button>
+          <button
+            type="button"
+            className={styles.button}
+            onClick={close}
+            aria-label={t("close")}
+          >
+            [x]
+          </button>
+        </span>
+      </div>
+    </section>
+  );
+}
+
+function OutputRowContent({
+  row,
+  current,
+}: {
+  row: OutputRow;
+  current: string;
+}) {
+  return (
+    <>
+      <span className={styles.command}>{row.left}</span>
+      <span className={styles.description}>{row.right}</span>
+      {row.current ? <span className={styles.badge}>● {current}</span> : null}
+    </>
   );
 }

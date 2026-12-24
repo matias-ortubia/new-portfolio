@@ -12,9 +12,13 @@ export type Action =
   | { type: "email" }
   | { type: "link"; url: string }
   | { type: "top" }
+  | { type: "help" }
+  | { type: "schemes" }
+  // Completa el texto (para las filas que resumen un grupo: "goto <section>").
+  | { type: "complete" }
   | { type: "quit" };
 
-// Descripción traducible: la clave de messages.palette y sus datos.
+// Descripción traducible: la clave de messages.commands y sus datos.
 export type Description = {
   key: string;
   name?: string; // texto literal (nombre de un esquema o de un idioma)
@@ -25,6 +29,15 @@ export type Description = {
 export type Entry = {
   // Lo que se escribe (y lo que se completa con Tab).
   text: string;
+  // Cómo se muestra, si no es el texto tal cual ("goto <section>").
+  label?: string;
+  // "group": fila que resume un conjunto ("colorscheme <name>").
+  // "detail": cada opción del conjunto; solo aparecen cuando ya se escribió
+  // el comando y se está eligiendo el argumento (ver visibleIn).
+  kind?: "group" | "detail";
+  // Cuántos caracteres del argumento hacen falta para listar las opciones
+  // (con los esquemas de color no se listan todos hasta escribir algo).
+  minArg?: number;
   // Otras formas de escribirlo (por ejemplo "groovebox" por "gruvbox").
   alts: string[];
   description: Description;
@@ -51,77 +64,139 @@ export function buildEntries(input: BuildInput): Entry[] {
   const { schemes, currentScheme, currentTheme } = input;
   const entries: Entry[] = [];
 
+  entries.push({
+    text: "help",
+    alts: ["h", "?"],
+    description: { key: "help" },
+    action: { type: "help" },
+  });
+
+  const group = (
+    word: string,
+    arg: string,
+    key: string,
+    minArg = 0,
+  ): Entry => ({
+    text: `${word} `,
+    label: `${word} <${arg}>`,
+    alts: [],
+    kind: "group",
+    minArg,
+    description: { key },
+    action: { type: "complete" },
+  });
+  const detail = (entry: Entry, minArg = 0): Entry => ({
+    ...entry,
+    kind: "detail",
+    minArg,
+  });
+
+  entries.push(group("goto", "section", "groupGoto"));
   for (const id of input.sections) {
-    entries.push({
-      text: `goto ${id}`,
-      alts: [],
-      description: { key: "goto", section: id },
-      action: { type: "goto", id },
-    });
+    entries.push(
+      detail({
+        text: `goto ${id}`,
+        alts: [],
+        description: { key: "goto", section: id },
+        action: { type: "goto", id },
+      }),
+    );
   }
 
+  if (input.projects.length > 0) {
+    entries.push(group("project", "name", "groupProject"));
+  }
   for (const { slug, name } of input.projects) {
     const byName = `project ${name.toLowerCase()}`;
-    entries.push({
-      text: `project ${slug}`,
-      alts: byName === `project ${slug}` ? [] : [byName],
-      description: { key: "project", name },
-      action: { type: "project", slug },
-    });
+    entries.push(
+      detail({
+        text: `project ${slug}`,
+        alts: byName === `project ${slug}` ? [] : [byName],
+        description: { key: "project", name },
+        action: { type: "project", slug },
+      }),
+    );
   }
 
+  entries.push(group("lang", "code", "groupLang"));
   for (const locale of input.locales) {
-    entries.push({
-      text: `lang ${locale}`,
-      alts: [`language ${locale}`],
-      description: { key: "lang", name: input.localeNames[locale] ?? locale },
-      action: { type: "lang", locale },
-    });
+    entries.push(
+      detail({
+        text: `lang ${locale}`,
+        alts: [`language ${locale}`],
+        description: { key: "lang", name: input.localeNames[locale] ?? locale },
+        action: { type: "lang", locale },
+      }),
+    );
   }
 
   const noLight: Description = {
     key: "noLight",
     name: schemes.find((s) => s.id === currentScheme)?.name ?? currentScheme,
   };
+  entries.push(group("theme", "mode", "groupTheme"));
   for (const mode of ["dark", "light"] as const) {
-    entries.push({
-      text: `theme ${mode}`,
-      alts: [],
-      description: { key: "theme", mode },
-      action: { type: "theme", mode },
-      current: currentTheme === mode,
-      disabled: mode === "light" && !input.hasLight ? noLight : undefined,
-    });
+    entries.push(
+      detail({
+        text: `theme ${mode}`,
+        alts: [],
+        description: { key: "theme", mode },
+        action: { type: "theme", mode },
+        current: currentTheme === mode,
+        disabled: mode === "light" && !input.hasLight ? noLight : undefined,
+      }),
+    );
   }
-  entries.push({
-    text: "theme toggle",
-    alts: [],
-    description: { key: "themeToggle" },
-    action: { type: "theme", mode: "toggle" },
-    disabled: input.hasLight ? undefined : noLight,
-  });
+  entries.push(
+    detail({
+      text: "theme toggle",
+      alts: [],
+      description: { key: "themeToggle" },
+      action: { type: "theme", mode: "toggle" },
+      disabled: input.hasLight ? undefined : noLight,
+    }),
+  );
 
+  // Los esquemas no se listan todos: "colorscheme list" los muestra y cada uno
+  // aparece cuando se empieza a escribir su nombre.
+  entries.push(group("colorscheme", "name", "groupScheme", 1));
+  entries.push({
+    text: "colorscheme list",
+    alts: ["colorschemes"],
+    description: { key: "schemesList" },
+    action: { type: "schemes" },
+  });
   for (const scheme of schemes) {
     const alts = (scheme.aliases ?? []).map((alias) => `colorscheme ${alias}`);
-    entries.push({
-      text: `colorscheme ${scheme.id}`,
-      alts,
-      description: { key: "scheme", name: scheme.name },
-      action: { type: "scheme", id: scheme.id },
-      current: scheme.id === currentScheme,
-    });
+    entries.push(
+      detail(
+        {
+          text: `colorscheme ${scheme.id}`,
+          alts,
+          description: { key: "scheme", name: scheme.name },
+          action: { type: "scheme", id: scheme.id },
+          current: scheme.id === currentScheme,
+        },
+        1,
+      ),
+    );
     // Los esquemas con dos modos también se pueden pedir con el modo.
     if (scheme.modes.length > 1) {
       for (const mode of scheme.modes) {
-        entries.push({
-          text: `colorscheme ${scheme.id} ${mode}`,
-          alts: (scheme.aliases ?? []).map(
-            (alias) => `colorscheme ${alias} ${mode}`,
+        entries.push(
+          detail(
+            {
+              text: `colorscheme ${scheme.id} ${mode}`,
+              alts: (scheme.aliases ?? []).map(
+                (alias) => `colorscheme ${alias} ${mode}`,
+              ),
+              description: { key: "schemeMode", name: scheme.name, mode },
+              action: { type: "scheme", id: scheme.id, mode },
+              current: scheme.id === currentScheme && mode === currentTheme,
+            },
+            1,
           ),
-          description: { key: "schemeMode", name: scheme.name, mode },
-          action: { type: "scheme", id: scheme.id, mode },
-          current: scheme.id === currentScheme && mode === currentTheme,
-        });
+        );
       }
     }
   }
@@ -201,20 +276,68 @@ function rank(text: string, query: string): number {
   return text.includes(query) ? 2 : -1;
 }
 
+// Qué filas se listan: las que resumen un grupo ("goto <section>") mientras
+// se escribe el comando, y las opciones concretas cuando ya se pasó al
+// argumento. Si lo escrito no empieza como ningún comando ("about",
+// "monokai"), se buscan directamente entre las opciones.
+function visibleIn(entry: Entry, raw: string): boolean {
+  if (!entry.kind) return true;
+  const typed = raw.replace(/^[\s:]+/, "").toLowerCase();
+  const space = typed.search(/\s/);
+  const argLength = space < 0 ? 0 : typed.slice(space).trim().length;
+  const minArg = entry.minArg ?? 0;
+  if (entry.kind === "group") return space < 0 || argLength < minArg;
+  if (space >= 0) return argLength >= minArg;
+  // Sin espacio: la opción se oculta si lo escrito es el principio de su
+  // comando (la fila del grupo ya la representa).
+  const word = entry.text.split(" ")[0];
+  return !word.startsWith(typed);
+}
+
 export function filterEntries(entries: Entry[], rawQuery: string): Entry[] {
   const query = normalizeQuery(rawQuery);
-  if (!query) return entries;
-  return entries
+  const listed = entries.filter((entry) => visibleIn(entry, rawQuery));
+  if (!query) return listed;
+  return listed
     .map((entry, index) => {
-      const ranks = [entry.text, ...entry.alts]
+      const ranks = [entry.text.trimEnd(), ...entry.alts]
         .map((text) => rank(text, query))
         .filter((r) => r >= 0);
       const best = ranks.length ? Math.min(...ranks) : -1;
       // Lo escrito tal cual (por ejemplo, un comando recuperado del historial) va primero.
-      const exact = [entry.text, ...entry.alts].includes(query) ? 0 : 1;
+      const exact = [entry.text.trimEnd(), ...entry.alts].includes(query)
+        ? 0
+        : 1;
       return { entry, index, rank: best, exact };
     })
     .filter((item) => item.rank >= 0)
     .sort((a, b) => a.rank - b.rank || a.exact - b.exact || a.index - b.index)
     .map((item) => item.entry);
+}
+
+// Texto gris que se acepta con Tab: considera TODAS las opciones (también las
+// que no se listan, como cada esquema de color). Primero lo que ya se
+// escribió antes (historial); si no, lo que tienen en común las opciones que
+// empiezan igual, o la primera si no hay nada en común.
+export function suggestCompletion(
+  entries: Entry[],
+  history: readonly string[],
+  typed: string,
+): string {
+  const q = typed.toLowerCase();
+  if (!q || /^\s/.test(q)) return "";
+  const texts = [
+    ...entries.map((entry) => entry.text),
+    ...entries.flatMap((entry) => entry.alts),
+  ];
+  const past = history.find((h) => h.length > q.length && h.startsWith(q));
+  if (past && texts.includes(past)) return past;
+  const matches = texts.filter((text) => text.startsWith(q));
+  if (matches.length === 0) return "";
+  let common = matches[0];
+  for (const match of matches) {
+    while (!match.startsWith(common)) common = common.slice(0, -1);
+  }
+  if (common.length > q.length) return common;
+  return matches.find((match) => match.length > q.length) ?? "";
 }

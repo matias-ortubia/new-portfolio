@@ -140,8 +140,9 @@
     "email": "メールをコピー",
     "help": "このヘルプを表示",
     "emailCopied": "メールをコピーしました ✓",
-    "commands": "コマンドパレット",
-    "next": "次のセクション／項目", "previous": "前のセクション／項目"
+    "commands": "コマンドライン",
+    "next": "次のセクション／項目",
+    "previous": "前のセクション／項目"
   },
   "share": {
     "title": "ポートフォリオを共有",
@@ -157,13 +158,12 @@
     "email": "メール"
   },
   "commands": {
-    "title": "コマンドパレット",
-    "open": "コマンド",
-    "openLabel": "コマンドパレットを開く",
-    "placeholder": "コマンドを入力…",
+    "promptLabel": "コマンドラインを開く",
+    "title": "コマンドライン",
+    "placeholder": "help でコマンド一覧",
     "listLabel": "コマンド",
     "empty": "一致するコマンドがありません",
-    "hint": "↑↓ 選択 · tab 補完 · ↵ 実行 · esc 閉じる · ↑ 履歴",
+    "hint": "tab 補完 · ↓ 候補 · ↑ 履歴 · esc",
     "close": "閉じる",
     "current": "現在",
     "goto": "{name} へ移動",
@@ -179,7 +179,24 @@
     "github": "GitHub を開く",
     "linkedin": "LinkedIn を開く",
     "top": "先頭へ戻る",
-    "quit": "パレットを閉じる",
-    "project": "{name} の詳細を開く"
+    "quit": "コマンドラインを閉じる",
+    "project": "{name} の詳細を開く",
+    "help": "ヘルプとすべてのコマンドを表示",
+    "schemesList": "カラースキームを一覧表示",
+    "groupGoto": "セクションへ移動",
+    "groupProject": "プロジェクトの詳細を開く",
+    "groupLang": "言語を切り替え",
+    "groupTheme": "ダークとライトを切り替え",
+    "groupScheme": "カラースキームを変更（colorscheme list で一覧）",
+    "helpKeys": "キー",
+    "helpCommands": "コマンド",
+    "keyTab": "コマンドを補完（グレーの文字を採用）",
+    "keyDown": "候補を表示",
+    "keyUp": "以前のコマンドを再実行",
+    "keyEnter": "実行",
+    "keyEsc": "リストまたはラインを閉じる",
+    "schemesTitle": "カラースキーム（クリックか colorscheme <name> で適用）",
+    "accept": "補完",
+    "toggleList": "候補の表示/非表示"
   }
 }

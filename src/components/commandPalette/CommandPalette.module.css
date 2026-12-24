@@ -1,59 +1,87 @@
-/* Ventana de la paleta (mismo estilo que las otras ventanas del sitio). */
-.window {
-  width: min(560px, calc(100vw - 24px));
-  max-height: calc(100dvh - max(12px, 8dvh) - 12px);
-  /* El reset global de margin la dejaba pegada arriba a la izquierda: se
-     centra a lo ancho y se acerca al borde de arriba, como una paleta. */
-  margin: max(12px, 8dvh) auto auto;
-  padding: 0;
-  border: 1px solid var(--color-border-active);
-  background: var(--color-bg);
-  color: var(--color-text);
-  overflow: hidden;
-}
-
-.window[open] {
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 100;
   display: flex;
   flex-direction: column;
-  animation: windowIn 0.12s ease-out;
+  border-top: 1px solid var(--color-border-active);
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: barIn 0.1s ease-out;
 }
 
-.window::backdrop {
-  background: rgb(0 0 0 / 0.6);
-}
-
-@keyframes windowIn {
+@keyframes barIn {
   from {
+    transform: translateY(6px);
     opacity: 0;
-    transform: translateY(-6px);
   }
 }
 
-.promptRow {
+.row {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: none;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--color-border);
+  padding: 6px 12px;
+  min-height: 38px;
 }
 
 .prompt {
+  flex: none;
   color: var(--color-accent);
 }
 
-.input {
+/* El texto gris (autocompletado) se dibuja detrás del campo, con la misma
+   tipografía, y empieza justo donde termina lo escrito. */
+.field {
+  position: relative;
   flex: 1;
   min-width: 0;
+}
+
+.field[data-scrolled] {
+  mask-image: linear-gradient(to right, transparent, #000 1.2ch);
+}
+
+.ghost,
+.input {
+  font: inherit;
+  /* 16px mínimo: con menos, iOS hace zoom al enfocar el campo. */
+  font-size: max(16px, 1em);
+  line-height: 1.5;
+  letter-spacing: inherit;
+}
+
+.ghost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre;
+  color: var(--color-text-muted);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.ghostText {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform;
+}
+
+.typed {
+  visibility: hidden;
+}
+
+.input {
+  position: relative;
+  display: block;
+  width: 100%;
   padding: 0;
   border: 0;
   outline: 0;
   background: transparent;
   color: var(--color-text);
   caret-color: var(--color-accent);
-  font: inherit;
-  /* 16px mínimo: con menos, iOS hace zoom al enfocar el campo. */
-  font-size: max(16px, 1em);
 }
 
 .input:focus-visible {
@@ -62,49 +90,126 @@
 
 .input::placeholder {
   color: var(--color-text-muted);
+  opacity: 0.7;
 }
 
-.close {
-  padding: 0;
+.hint {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: 0.8125em;
+}
+
+.status {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-accent);
+  font-size: 0.8125em;
+}
+
+.status:empty {
+  display: none;
+}
+
+/* Botones para el celular; con mouse y teclado alcanza con el texto de ayuda. */
+.touch {
+  display: none;
+  flex: none;
+  gap: 4px;
+}
+
+.button {
+  padding: 6px 4px;
   border: 0;
   background: none;
   color: var(--color-text-muted);
   font: inherit;
+  font-size: 0.875em;
   cursor: pointer;
 }
 
+.button[aria-pressed="true"] {
+  color: var(--color-accent);
+}
+
+@media (hover: none) {
+  /* El campo mantiene 16px (con menos, iOS hace zoom); el resto es más chico
+     para que entre más texto junto a los botones. */
+  .bar {
+    font-size: 13px;
+  }
+
+  .row {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+
+  /* El tamaño del placeholder no cuenta para el zoom de iOS (cuenta el del
+     campo), así que puede ser más chico para que entre completo. */
+  .input::placeholder {
+    font-size: 12px;
+    text-overflow: ellipsis;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .touch {
+    display: flex;
+  }
+}
+
 @media (hover: hover) {
-  .close:hover {
+  .button:hover {
     color: var(--color-accent);
   }
 }
 
-.close:focus-visible {
+.button:focus-visible {
   color: var(--color-accent);
 }
 
-.list {
-  min-height: 0;
+/* Lista de sugerencias (↓) y resultados de "help" / "colorscheme list". */
+.list,
+.output {
+  max-height: min(42dvh, 22em);
   overflow-y: auto;
   padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.option,
+.outputRow {
+  display: grid;
+  /* Columna fija para el comando: las descripciones quedan alineadas. */
+  grid-template-columns: 30ch max-content minmax(0, 1fr);
+  align-items: baseline;
+  line-height: 1.3;
+  column-gap: 16px;
+  width: 100%;
+  padding: 3px 12px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
 }
 
 .option {
-  display: grid;
-  /* Columna fija para el comando: las descripciones quedan alineadas. */
-  grid-template-columns: 30ch minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 16px;
-  padding: 4px 16px;
-  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+.clickable {
   cursor: pointer;
 }
 
 /* En pantallas angostas la descripción baja a una segunda línea. */
 @media (max-width: 560px) {
-  .option {
+  .option,
+  .outputRow {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding-block: 6px;
+    padding-block: 4px;
   }
 
   .description {
@@ -115,6 +220,19 @@
 }
 
 .option[aria-selected="true"] {
+  border-left-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+@media (hover: hover) {
+  .clickable:hover {
+    border-left-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+}
+
+.clickable:focus-visible {
+  outline: 0;
   border-left-color: var(--color-accent);
   background: color-mix(in srgb, var(--color-accent) 12%, transparent);
 }
@@ -143,32 +261,16 @@
 }
 
 .empty {
-  padding: 8px 16px;
+  padding: 4px 12px;
   color: var(--color-text-muted);
 }
 
-.footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex: none;
-  padding: 8px 16px;
-  border-top: 1px solid var(--color-border);
-  font-size: 0.8125em;
-  line-height: 1.4;
+.group + .group {
+  margin-top: 10px;
 }
 
-.hint {
-  color: var(--color-text-muted);
-}
-
-@media (hover: none) {
-  .hint {
-    display: none;
-  }
-}
-
-.status {
-  margin-left: auto;
+.groupTitle {
+  padding: 0 12px 2px;
   color: var(--color-accent);
+  font-size: 0.8125em;
 }

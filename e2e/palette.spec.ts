@@ -12,23 +12,24 @@ async function ready(page: Page, path = "/es") {
   await page.waitForLoadState("networkidle");
 }
 
-const palette = (page: Page) =>
-  page.getByRole("dialog", { name: /paleta|palette/i });
+// La línea de comandos es una barra fija abajo (no un <dialog>).
+const commands = (page: Page) =>
+  page.getByRole("region", { name: /línea de comandos|command line/i });
 
-async function openPalette(page: Page) {
+async function openCommands(page: Page) {
   await page.keyboard.press(":");
-  await expect(palette(page)).toBeVisible();
-  await expect(palette(page).getByRole("combobox")).toBeFocused();
+  await expect(commands(page)).toBeVisible();
+  await expect(commands(page).getByRole("combobox")).toBeFocused();
 }
 
 async function run(page: Page, command: string) {
-  await openPalette(page);
+  await openCommands(page);
   await page.keyboard.type(command);
   await page.keyboard.press("Enter");
-  // Las órdenes que no cierran la paleta (por ejemplo "email") esperan aparte.
+  // Las órdenes que no cierran la línea (por ejemplo "email") esperan aparte.
 }
 
-test.describe("paleta de comandos", () => {
+test.describe("línea de comandos", () => {
   test.beforeEach(async ({ page, isMobile }) => {
     test.skip(isMobile, "se prueba con teclado: el botón se cubre abajo");
     await ready(page);
@@ -37,14 +38,14 @@ test.describe("paleta de comandos", () => {
   test('se abre con ":" y con Ctrl+K, y se cierra con Esc', async ({
     page,
   }) => {
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.press("Escape");
-    await expect(palette(page)).toBeHidden();
+    await expect(commands(page)).toBeHidden();
 
     await page.keyboard.press("Control+k");
-    await expect(palette(page)).toBeVisible();
+    await expect(commands(page)).toBeVisible();
     await page.keyboard.press("Control+k"); // alterna
-    await expect(palette(page)).toBeHidden();
+    await expect(commands(page)).toBeHidden();
   });
 
   test('no se abre con ":" mientras se escribe en un campo', async ({
@@ -57,28 +58,29 @@ test.describe("paleta de comandos", () => {
     });
     await page.locator("#probe").focus();
     await page.keyboard.type(":");
-    await expect(palette(page)).toBeHidden();
+    await expect(commands(page)).toBeHidden();
   });
 
   test("filtra mientras se escribe y avisa si nada coincide", async ({
     page,
   }) => {
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.type("colo gruv");
-    const options = palette(page).getByRole("option");
+    await page.keyboard.press("ArrowDown"); // las sugerencias se abren con ↓
+    const options = commands(page).getByRole("option");
     await expect(options).toHaveCount(3);
     await expect(options.first()).toContainText("colorscheme gruvbox");
 
     await page.keyboard.type("zzz");
     await expect(options).toHaveCount(0);
-    await expect(palette(page)).toContainText(/ningún comando/i);
+    await expect(commands(page)).toContainText(/ningún comando/i);
   });
 
   test("Tab completa el comando resaltado", async ({ page }) => {
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.type("colo nor");
     await page.keyboard.press("Tab");
-    await expect(palette(page).getByRole("combobox")).toHaveValue(
+    await expect(commands(page).getByRole("combobox")).toHaveValue(
       "colorscheme nord",
     );
   });
@@ -87,7 +89,7 @@ test.describe("paleta de comandos", () => {
     page,
   }) => {
     await run(page, "colorscheme gruvbox light");
-    await expect(palette(page)).toBeHidden();
+    await expect(commands(page)).toBeHidden();
     expect(await attrs(page)).toEqual({ scheme: "gruvbox", theme: "light" });
 
     await page.reload();
@@ -107,15 +109,12 @@ test.describe("paleta de comandos", () => {
   test("previsualiza al navegar y deshace al cerrar con Esc", async ({
     page,
   }) => {
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.type("colorscheme nord");
     await expect.poll(async () => (await attrs(page)).scheme).toBe("nord");
 
     await page.keyboard.press("Escape");
-    // Deshacer ocurre cuando el <dialog> avisa que se cerró (es asíncrono).
-    await expect
-      .poll(() => attrs(page))
-      .toEqual({ scheme: null, theme: "dark" });
+    expect(await attrs(page)).toEqual({ scheme: null, theme: "dark" });
     expect(
       await page.evaluate(() => localStorage.getItem("scheme")),
     ).toBeNull();
@@ -142,11 +141,11 @@ test.describe("paleta de comandos", () => {
     expect((await attrs(page)).theme).toBe("dark");
 
     // Y "theme light" figura como no disponible.
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.type("theme light");
     await page.keyboard.press("Enter");
-    await expect(palette(page)).toBeVisible(); // no se cierra
-    await expect(palette(page).getByRole("status")).toContainText(
+    await expect(commands(page)).toBeVisible(); // no se cierra
+    await expect(commands(page).getByRole("status")).toContainText(
       /no tiene modo claro/i,
     );
     expect((await attrs(page)).theme).toBe("dark");
@@ -186,14 +185,14 @@ test.describe("paleta de comandos", () => {
       .context()
       .grantPermissions(["clipboard-read", "clipboard-write"]);
     await run(page, "email");
-    await expect(palette(page).getByRole("status")).toContainText(/copiado/i);
-    await expect(palette(page)).toBeHidden(); // se cierra solo
+    await expect(commands(page).getByRole("status")).toContainText(/copiado/i);
+    await expect(commands(page)).toBeHidden(); // se cierra solo
     expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
       /@/,
     );
 
     await run(page, "quit");
-    await expect(palette(page)).toBeHidden();
+    await expect(commands(page)).toBeHidden();
   });
 
   test("project <nombre> abre el detalle del proyecto", async ({ page }) => {
@@ -206,7 +205,7 @@ test.describe("paleta de comandos", () => {
     test.skip(!slug, "ningún proyecto tiene detalle");
 
     await run(page, `project ${slug}`);
-    await expect(palette(page)).toBeHidden();
+    await expect(commands(page)).toBeHidden();
     const detail = page.locator(`#details-${slug}`);
     await expect(detail).toBeVisible();
 
@@ -222,10 +221,11 @@ test.describe("paleta de comandos", () => {
         d.id.replace("details-", ""),
       ),
     );
-    await openPalette(page);
-    await page.keyboard.type("project");
-    // ("goto projects" también contiene la palabra: se cuentan solo los "project x").
-    const options = palette(page)
+    await openCommands(page);
+    await page.keyboard.type("project ");
+    await page.keyboard.press("ArrowDown");
+    // ("goto projects" también coincide: se cuentan solo los "project x").
+    const options = commands(page)
       .getByRole("option")
       .filter({ hasText: /^project / });
     await expect(options).toHaveCount(slugs.length);
@@ -234,10 +234,10 @@ test.describe("paleta de comandos", () => {
   test("↑ recupera los comandos anteriores, como una terminal", async ({
     page,
   }) => {
-    const input = () => palette(page).getByRole("combobox");
+    const input = () => commands(page).getByRole("combobox");
 
     // Sin historial, ↑ no hace nada especial.
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.press("ArrowUp");
     await expect(input()).toHaveValue("");
     await page.keyboard.press("Escape");
@@ -245,7 +245,7 @@ test.describe("paleta de comandos", () => {
     await run(page, "theme light");
     await run(page, "colorscheme nord");
 
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.press("ArrowUp");
     await expect(input()).toHaveValue("colorscheme nord");
     await page.keyboard.press("ArrowUp");
@@ -268,7 +268,7 @@ test.describe("paleta de comandos", () => {
 
     await page.reload();
     await page.waitForLoadState("networkidle");
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("ArrowUp"); // el anterior: dracula
     await page.keyboard.press("Enter");
@@ -289,11 +289,96 @@ test.describe("paleta de comandos", () => {
   test("los atajos de la página no se disparan con la paleta abierta", async ({
     page,
   }) => {
-    await openPalette(page);
+    await openCommands(page);
     await page.keyboard.type("t"); // se escribe en el campo, no cambia el tema
-    await expect(palette(page).getByRole("combobox")).toHaveValue("t");
+    await expect(commands(page).getByRole("combobox")).toHaveValue("t");
     await page.keyboard.press("Escape");
     expect((await attrs(page)).theme).toBe("dark");
+  });
+
+  test("el texto gris sugiere el comando y Tab lo acepta (también los esquemas que no se listan)", async ({
+    page,
+  }) => {
+    await openCommands(page);
+    await page.keyboard.type("colorscheme mo");
+    // La sugerencia se dibuja detrás de lo escrito: "colorscheme mo" + "nokai".
+    await expect(commands(page)).toContainText("colorscheme monokai");
+    await expect(commands(page).getByRole("option")).toHaveCount(0);
+
+    await page.keyboard.press("Tab");
+    await expect(commands(page).getByRole("combobox")).toHaveValue(
+      "colorscheme monokai",
+    );
+  });
+
+  test("con solo ':' no hay lista; ↓ abre un resumen sin listar todos los esquemas", async ({
+    page,
+  }) => {
+    await openCommands(page);
+    await expect(commands(page).getByRole("option")).toHaveCount(0);
+
+    await page.keyboard.press("ArrowDown");
+    const options = commands(page).getByRole("option");
+    await expect(options.first()).toContainText("help");
+    await expect(options.filter({ hasText: "colorscheme <name>" })).toHaveCount(
+      1,
+    );
+    await expect(
+      options.filter({ hasText: "colorscheme monokai" }),
+    ).toHaveCount(0);
+    expect(await options.count()).toBeLessThan(16);
+  });
+
+  test("Esc primero cierra la lista y recién después la línea", async ({
+    page,
+  }) => {
+    await openCommands(page);
+    await page.keyboard.press("ArrowDown");
+    await expect(commands(page).getByRole("listbox")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(commands(page).getByRole("listbox")).toBeHidden();
+    await expect(commands(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(commands(page)).toBeHidden();
+  });
+
+  test("help explica el uso y muestra los comandos", async ({ page }) => {
+    await run(page, "help");
+    await expect(commands(page)).toBeVisible(); // no se cierra
+    await expect(commands(page)).toContainText("Teclas");
+    await expect(commands(page)).toContainText("goto <section>");
+    await expect(commands(page)).toContainText("colorscheme <name>");
+    await expect(commands(page)).toContainText("colorscheme list");
+
+    await page.keyboard.press("Escape"); // oculta la ayuda
+    await expect(commands(page)).toBeVisible();
+    await expect(commands(page)).not.toContainText("Teclas");
+  });
+
+  test("colorscheme list y colorschemes listan los esquemas; un clic aplica uno", async ({
+    page,
+  }) => {
+    await run(page, "colorscheme list");
+    await expect(commands(page)).toContainText("monokai");
+    await expect(commands(page)).toContainText("tokyonight");
+
+    await page.keyboard.type("colorschemes");
+    await page.keyboard.press("Enter");
+    await expect(commands(page)).toContainText("dracula");
+
+    await commands(page)
+      .getByRole("button", { name: /dracula/ })
+      .click();
+    await expect(commands(page)).toBeHidden();
+    expect((await attrs(page)).scheme).toBe("dracula");
+  });
+
+  test("Enter sobre un grupo lo completa en vez de ejecutarlo", async ({
+    page,
+  }) => {
+    await run(page, "goto");
+    await expect(commands(page)).toBeVisible();
+    await expect(commands(page).getByRole("combobox")).toHaveValue("goto ");
   });
 
   test("hay un esquema sin parpadeo: el script inline lo aplica antes de hidratar", async ({
@@ -309,21 +394,20 @@ test.describe("paleta de comandos", () => {
   });
 });
 
-test.describe("botón de la paleta", () => {
-  test("abre la paleta (también con pantalla táctil)", async ({
-    page,
-    isMobile,
-  }) => {
-    await ready(page);
-    const trigger = isMobile
-      ? page
-          .getByRole("banner")
-          .getByRole("button", { name: /paleta|palette/i })
-      : page.locator("aside").getByRole("button", { name: /comandos/i });
-    await trigger.click();
-    await expect(palette(page)).toBeVisible();
+test.describe("botón de la línea de comandos", () => {
+  // En el celular no hay botón: se abre tocando el prompt del final de la página.
+  const cursor = (page: Page) =>
+    page.getByRole("button", {
+      name: /abrir la línea de comandos|open the command line/i,
+    });
 
-    await palette(page)
+  test("abre la línea tocando el prompt del final de la página", async ({ page }) => {
+    await ready(page);
+    await cursor(page).click(); // `cursor` es el locator del botón "abrir la línea de comandos"
+    await expect(commands(page)).toBeVisible();
+    await page.keyboard.type("colorscheme dra");
+    await page.keyboard.press("ArrowDown");
+    await commands(page)
       .getByRole("option")
       .filter({ hasText: "colorscheme dracula" })
       .first()
@@ -331,20 +415,96 @@ test.describe("botón de la paleta", () => {
     expect((await attrs(page)).scheme).toBe("dracula");
   });
 
-  test("entra en la pantalla del celular sin desbordar", async ({
+  test("en el celular no hay botón visible en la barra de arriba", async ({
     page,
     isMobile,
   }) => {
     test.skip(!isMobile, "solo celular");
     await ready(page);
-    await page
-      .getByRole("banner")
-      .getByRole("button", { name: /paleta|palette/i })
-      .click();
-    const box = await palette(page).boundingBox();
+    await expect(
+      page
+        .getByRole("banner")
+        .getByRole("button", { name: /línea de comandos|command line/i }),
+    ).toHaveCount(0);
+  });
+
+  test("entra en la pantalla del celular sin desbordar y oculta las pestañas", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "solo celular");
+    await ready(page);
+    const tabs = page.getByRole("navigation", { name: /secciones|sections/i });
+    await expect(tabs.first()).toBeVisible();
+
+    await cursor(page).click();
     const viewport = page.viewportSize()!;
-    expect(box!.x).toBeGreaterThanOrEqual(0);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
-    expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
+    // (espera a que termine la animación de entrada)
+    await expect
+      .poll(async () => {
+        const box = (await commands(page).boundingBox())!;
+        return (
+          box.x >= 0 &&
+          box.x + box.width <= viewport.width &&
+          box.y + box.height <= viewport.height
+        );
+      })
+      .toBe(true);
+    // Las pestañas de abajo no se ven mientras la línea está abierta.
+    await expect(tabs.first()).toBeHidden();
+
+    await commands(page)
+      .getByRole("button", { name: /cerrar|close/i })
+      .click();
+    await expect(tabs.first()).toBeVisible();
+  });
+
+  test("en el celular hay botones para completar y ver las sugerencias", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "solo celular");
+    await ready(page);
+    await cursor(page).click();
+    await page.keyboard.type("colorscheme mo");
+
+    await commands(page)
+      .getByRole("button", { name: /completar|complete/i })
+      .click();
+    await expect(commands(page).getByRole("combobox")).toHaveValue(
+      "colorscheme monokai",
+    );
+
+    await commands(page)
+      .getByRole("button", { name: /sugerencias|suggestions/i })
+      .click();
+    await expect(commands(page).getByRole("listbox")).toBeVisible();
+  });
+
+  test("el texto gris acompaña al campo cuando lo escrito no entra", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "solo celular");
+    await ready(page);
+    await cursor(page).click();
+    await page.keyboard.type(
+      "colorscheme catppuccin light colorscheme catppuccin da",
+    );
+
+    const { scrollLeft, shift } = await page.evaluate(() => {
+      const input = document.querySelector<HTMLInputElement>(
+        'section input[role="combobox"]',
+      )!;
+      const ghost =
+        input.parentElement!.querySelector<HTMLElement>("span > span")!;
+      const match = /translateX\((-?[\d.]+)px\)/.exec(ghost.style.transform);
+      return {
+        scrollLeft: input.scrollLeft,
+        shift: match ? -Number(match[1]) : 0,
+      };
+    });
+    expect(scrollLeft).toBeGreaterThan(0); // el campo se desplazó
+    expect(shift).toBeCloseTo(scrollLeft, 0); // y el texto gris con él
   });
 });

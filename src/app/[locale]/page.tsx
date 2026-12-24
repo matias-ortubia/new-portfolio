@@ -5,6 +5,8 @@ import Skills from "@/components/sections/Skills";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
 import Contact from "@/components/sections/Contact";
+import JsonLd from "@/components/seo/JsonLd";
+import PromptLine from "@/components/promptLine/PromptLine";
 
 export default async function HomePage({
   params,
@@ -16,12 +18,14 @@ export default async function HomePage({
 
   return (
     <>
+      <JsonLd locale={locale} />
       <Hero />
       <About />
       <Skills />
       <Experience />
       <Projects />
       <Contact />
+      <PromptLine />
     </>
   );
 }

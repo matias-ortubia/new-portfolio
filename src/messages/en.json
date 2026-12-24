@@ -140,7 +140,7 @@
     "email": "Copy email",
     "help": "Show this help",
     "emailCopied": "email copied ✓",
-    "commands": "Command palette",
+    "commands": "Command line",
     "next": "Next section or item",
     "previous": "Previous section or item"
   },
@@ -158,13 +158,12 @@
     "email": "Email"
   },
   "commands": {
-    "title": "Command palette",
-    "open": "commands",
-    "openLabel": "Open the command palette",
-    "placeholder": "type a command…",
+    "promptLabel": "Open the command line",
+    "title": "Command line",
+    "placeholder": "type help to see the commands",
     "listLabel": "Commands",
     "empty": "No matching command",
-    "hint": "↑↓ choose · tab complete · ↵ run · esc close · ↑ history",
+    "hint": "tab complete · ↓ suggestions · ↑ history · esc",
     "close": "Close",
     "current": "current",
     "goto": "go to {name}",
@@ -180,7 +179,24 @@
     "github": "open GitHub",
     "linkedin": "open LinkedIn",
     "top": "back to top",
-    "quit": "close the palette",
-    "project": "open the details of {name}"
+    "quit": "close the command line",
+    "project": "open the details of {name}",
+    "help": "show the help and every command",
+    "schemesList": "list the color schemes",
+    "groupGoto": "go to a section",
+    "groupProject": "open the details of a project",
+    "groupLang": "switch the language",
+    "groupTheme": "switch between dark and light",
+    "groupScheme": "change the color scheme (colorscheme list shows them)",
+    "helpKeys": "Keys",
+    "helpCommands": "Commands",
+    "keyTab": "complete the command (accepts the gray text)",
+    "keyDown": "show the suggestions",
+    "keyUp": "repeat previous commands",
+    "keyEnter": "run",
+    "keyEsc": "close the list or the line",
+    "schemesTitle": "Color schemes (click or colorscheme <name> to use one)",
+    "accept": "Complete",
+    "toggleList": "Show or hide the suggestions"
   }
 }
