@@ -1,19 +1,9 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
+import { applyStored } from "@/lib/theme";
 
 const subscribe = () => () => {};
-
-function applyStoredTheme() {
-  try {
-    const stored = window.localStorage.getItem("theme");
-    if (stored === "light" || stored === "dark") {
-      document.documentElement.dataset.theme = stored;
-    }
-  } catch {
-    // storage bloqueado: queda el tema por defecto
-  }
-}
 
 // Mantiene el tema elegido en dos momentos distintos:
 //
@@ -34,7 +24,7 @@ export default function ThemeScript({ code }: { code: string }) {
   );
 
   useLayoutEffect(() => {
-    applyStoredTheme();
+    applyStored();
   }, []);
 
   if (!shouldRenderScript) return null;

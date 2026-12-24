@@ -21,7 +21,8 @@
     "dark": "dark",
     "light": "light",
     "switchTheme": "Switch color theme",
-    "switchLanguage": "Switch language"
+    "switchLanguage": "Switch language",
+    "darkOnly": "{name} only has a dark mode"
   },
   "hero": {
     "greeting": "Hello! I'm...",
@@ -60,7 +61,8 @@
         "role": "Full Stack Developer",
         "bullets": [
           "Developer on a project for <tech>ICBC</tech>",
-          "<tech>Migration</tech> of applications to new technologies"
+          "<tech>Migration</tech> of applications to new technologies",
+          "<tech>Secure Coding</tech> course offered by <tech>Ekoparty Hackademy</tech>"
         ]
       }
     }
@@ -137,7 +139,10 @@
     "language": "Switch language",
     "email": "Copy email",
     "help": "Show this help",
-    "emailCopied": "email copied ✓"
+    "emailCopied": "email copied ✓",
+    "commands": "Command line",
+    "next": "Next section or item",
+    "previous": "Previous section or item"
   },
   "share": {
     "title": "Share portfolio",
@@ -151,5 +156,49 @@
     "moreHint": "Instagram, Messenger and more from your phone's share menu",
     "moreHintDesktop": "Other apps on your device, from its share menu",
     "email": "Email"
+  },
+  "commands": {
+    "promptLabel": "Open the command line",
+    "title": "Command line",
+    "placeholder": "type help to see the commands",
+    "listLabel": "Commands",
+    "empty": "No matching command",
+    "hint": "tab complete · ↓ suggestions · ↑ history · esc",
+    "close": "Close",
+    "current": "current",
+    "goto": "go to {name}",
+    "lang": "switch the language to {name}",
+    "theme": "{mode} theme",
+    "themeToggle": "switch between dark and light",
+    "scheme": "{name} color scheme",
+    "schemeMode": "{name}, {mode} mode",
+    "noLight": "{name} has no light mode",
+    "cv": "download the CV",
+    "email": "copy the email",
+    "emailCopied": "email copied ✓",
+    "github": "open GitHub",
+    "linkedin": "open LinkedIn",
+    "top": "back to top",
+    "quit": "close the command line",
+    "project": "open the details of {name}",
+    "help": "show the help and every command",
+    "schemesList": "list the color schemes",
+    "groupGoto": "go to a section",
+    "groupProject": "open the details of a project",
+    "groupLang": "switch the language",
+    "groupTheme": "switch between dark and light",
+    "groupScheme": "change the color scheme (colorscheme list shows them)",
+    "helpKeys": "Keys",
+    "helpCommands": "Commands",
+    "keyTab": "complete the command (accepts the gray text)",
+    "keyDown": "show the suggestions",
+    "keyUp": "repeat previous commands",
+    "keyEnter": "run",
+    "keyEsc": "close the list or the line",
+    "schemesTitle": "Color schemes (click or colorscheme <name> to use one)",
+    "accept": "Complete",
+    "toggleList": "Show or hide the suggestions",
+    "hintOutput": "↑↓ scroll · esc hide",
+    "hintList": "↑↓ choose · enter run · esc close the list"
   }
 }

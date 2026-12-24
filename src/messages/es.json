@@ -21,7 +21,8 @@
     "dark": "oscuro",
     "light": "claro",
     "switchTheme": "Cambiar tema de color",
-    "switchLanguage": "Cambiar idioma"
+    "switchLanguage": "Cambiar idioma",
+    "darkOnly": "{name} solo tiene modo oscuro"
   },
   "hero": {
     "greeting": "¡Hola! Soy...",
@@ -60,7 +61,8 @@
         "role": "Full Stack Developer",
         "bullets": [
           "Desarrollador para proyecto con <tech>ICBC</tech>",
-          "<tech>Migración</tech> de aplicaciones a nuevas tecnologías"
+          "<tech>Migración</tech> de aplicaciones a nuevas tecnologías",
+          "Capacitación de <tech>Código Seguro</tech> brindado por <tech>Ekoparty Hackademy</tech>"
         ]
       }
     }
@@ -137,7 +139,10 @@
     "language": "Cambiar idioma",
     "email": "Copiar mail",
     "help": "Mostrar esta ayuda",
-    "emailCopied": "mail copiado ✓"
+    "emailCopied": "mail copiado ✓",
+    "commands": "Línea de comandos",
+    "next": "Siguiente sección o ítem",
+    "previous": "Anterior sección o ítem"
   },
   "share": {
     "title": "Compartir portfolio",
@@ -151,5 +156,49 @@
     "moreHint": "Instagram, Messenger y más desde el menú del teléfono",
     "moreHintDesktop": "Otras apps de tu dispositivo, desde su menú de compartir",
     "email": "Email"
+  },
+  "commands": {
+    "promptLabel": "Abrir la línea de comandos",
+    "title": "Línea de comandos",
+    "placeholder": "help para ver los comandos",
+    "listLabel": "Comandos",
+    "empty": "Ningún comando coincide",
+    "hint": "tab completar · ↓ sugerencias · ↑ historial · esc",
+    "close": "Cerrar",
+    "current": "actual",
+    "goto": "ir a {name}",
+    "lang": "cambiar el idioma a {name}",
+    "theme": "tema {mode}",
+    "themeToggle": "alternar entre oscuro y claro",
+    "scheme": "esquema de colores {name}",
+    "schemeMode": "{name}, modo {mode}",
+    "noLight": "{name} no tiene modo claro",
+    "cv": "descargar el CV",
+    "email": "copiar el mail",
+    "emailCopied": "mail copiado ✓",
+    "github": "abrir GitHub",
+    "linkedin": "abrir LinkedIn",
+    "top": "volver arriba",
+    "quit": "cerrar la línea de comandos",
+    "project": "abrir los detalles de {name}",
+    "help": "mostrar la ayuda y todos los comandos",
+    "schemesList": "listar los esquemas de colores",
+    "groupGoto": "ir a una sección",
+    "groupProject": "abrir los detalles de un proyecto",
+    "groupLang": "cambiar el idioma",
+    "groupTheme": "cambiar entre oscuro y claro",
+    "groupScheme": "cambiar el esquema de colores (colorscheme list los muestra)",
+    "helpKeys": "Teclas",
+    "helpCommands": "Comandos",
+    "keyTab": "completar el comando (acepta el texto gris)",
+    "keyDown": "ver las sugerencias",
+    "keyUp": "repetir comandos anteriores",
+    "keyEnter": "ejecutar",
+    "keyEsc": "cerrar la lista o la línea",
+    "schemesTitle": "Esquemas de colores (clic o colorscheme <name> para usarlos)",
+    "accept": "Completar",
+    "toggleList": "Mostrar u ocultar las sugerencias",
+    "hintOutput": "↑↓ recorrer · esc ocultar",
+    "hintList": "↑↓ elegir · enter ejecutar · esc cerrar la lista"
   }
 }

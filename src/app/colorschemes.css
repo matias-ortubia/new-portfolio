@@ -1,0 +1,185 @@
+/* ------------------------------------------------------------------
+   Esquemas de color extra (se eligen con `:colorscheme nombre` en la paleta
+   de comandos). Catppuccin es el esquema por defecto y vive en globals.css.
+
+   Cómo funciona: <html> tiene data-scheme (el esquema) y data-theme (oscuro o
+   claro). Cada bloque redefine los mismos tokens de globals.css. Un esquema sin
+   bloque "light" es solo oscuro: el botón de tema se desactiva.
+
+   Los textos (text, muted, accent, info, link) cumplen 4.5:1 sobre el fondo; los
+   valores originales de cada paleta que no llegaban se ajustaron un paso. Lo
+   verifica tests/unit/colorschemes.test.ts. Para sumar un esquema: agregarlo en
+   src/data/colorschemes.ts y escribir acá sus bloques.
+   ------------------------------------------------------------------ */
+
+/* Monokai (clásico) */
+[data-scheme="monokai"]:not([data-theme="light"]) {
+  --color-bg: #272822;
+  --color-border: #75715e;
+  --color-border-active: #a6e22e;
+  --color-text: #f8f8f2;
+  --color-text-muted: #cfcfc2;
+  --color-accent: #a6e22e;
+  --color-cursor: #a6e22e;
+  --color-info: #66d9ef;
+  --color-link: #fa4a89;
+  color-scheme: dark;
+}
+
+/* Gruvbox (medium) */
+[data-scheme="gruvbox"]:not([data-theme="light"]) {
+  --color-bg: #282828;
+  --color-border: #7c6f64;
+  --color-border-active: #fe8019;
+  --color-text: #ebdbb2;
+  --color-text-muted: #bdae93;
+  --color-accent: #fe8019;
+  --color-cursor: #fe8019;
+  --color-info: #8ec07c;
+  --color-link: #d3869b;
+  color-scheme: dark;
+}
+[data-scheme="gruvbox"][data-theme="light"] {
+  --color-bg: #fbf1c7;
+  --color-border: #a89984;
+  --color-border-active: #af3a03;
+  --color-text: #3c3836;
+  --color-text-muted: #504945;
+  --color-accent: #af3a03;
+  --color-cursor: #d65d0e;
+  --color-info: #417856;
+  --color-link: #8f3f71;
+  color-scheme: light;
+}
+
+/* GitHub */
+[data-scheme="github"]:not([data-theme="light"]) {
+  --color-bg: #0d1117;
+  --color-border: #404750;
+  --color-border-active: #58a6ff;
+  --color-text: #e6edf3;
+  --color-text-muted: #9198a1;
+  --color-accent: #58a6ff;
+  --color-cursor: #58a6ff;
+  --color-info: #3fb950;
+  --color-link: #bc8cff;
+  color-scheme: dark;
+}
+[data-scheme="github"][data-theme="light"] {
+  --color-bg: #ffffff;
+  --color-border: #9198a1;
+  --color-border-active: #0969da;
+  --color-text: #1f2328;
+  --color-text-muted: #59636e;
+  --color-accent: #0969da;
+  --color-cursor: #0969da;
+  --color-info: #1a7f37;
+  --color-link: #8250df;
+  color-scheme: light;
+}
+
+/* Everforest (medium) */
+[data-scheme="everforest"]:not([data-theme="light"]) {
+  --color-bg: #2d353b;
+  --color-border: #6b7b73;
+  --color-border-active: #a7c080;
+  --color-text: #d3c6aa;
+  --color-text-muted: #9da9a0;
+  --color-accent: #a7c080;
+  --color-cursor: #a7c080;
+  --color-info: #7fbbb3;
+  --color-link: #d699b6;
+  color-scheme: dark;
+}
+[data-scheme="everforest"][data-theme="light"] {
+  --color-bg: #fdf6e3;
+  --color-border: #a6b0a0;
+  --color-border-active: #697801;
+  --color-text: #5c6a72;
+  --color-text-muted: #67737a;
+  --color-accent: #697801;
+  --color-cursor: #849701;
+  --color-info: #2f789f;
+  --color-link: #c92b98;
+  color-scheme: light;
+}
+
+/* Solarized */
+[data-scheme="solarized"]:not([data-theme="light"]) {
+  --color-bg: #002b36;
+  --color-border: #586e75;
+  --color-border-active: #e96630;
+  --color-text: #93a1a1;
+  --color-text-muted: #839496;
+  --color-accent: #e96630;
+  --color-cursor: #cb4b16;
+  --color-info: #2aa198;
+  --color-link: #8387cd;
+  color-scheme: dark;
+}
+[data-scheme="solarized"][data-theme="light"] {
+  --color-bg: #fdf6e3;
+  --color-border: #93a1a1;
+  --color-border-active: #c44815;
+  --color-text: #586e75;
+  --color-text-muted: #5f737b;
+  --color-accent: #c44815;
+  --color-cursor: #cb4b16;
+  --color-info: #217d76;
+  --color-link: #2076b3;
+  color-scheme: light;
+}
+
+/* Nord */
+[data-scheme="nord"]:not([data-theme="light"]) {
+  --color-bg: #2e3440;
+  --color-border: #616e88;
+  --color-border-active: #88c0d0;
+  --color-text: #eceff4;
+  --color-text-muted: #d8dee9;
+  --color-accent: #88c0d0;
+  --color-cursor: #88c0d0;
+  --color-info: #a3be8c;
+  --color-link: #b690af;
+  color-scheme: dark;
+}
+
+/* Dracula */
+[data-scheme="dracula"]:not([data-theme="light"]) {
+  --color-bg: #282a36;
+  --color-border: #6272a4;
+  --color-border-active: #ff79c6;
+  --color-text: #f8f8f2;
+  --color-text-muted: #bfc2d8;
+  --color-accent: #ff79c6;
+  --color-cursor: #ff79c6;
+  --color-info: #8be9fd;
+  --color-link: #bd93f9;
+  color-scheme: dark;
+}
+
+/* Tokyo Night (night / day) */
+[data-scheme="tokyonight"]:not([data-theme="light"]) {
+  --color-bg: #1a1b26;
+  --color-border: #565f89;
+  --color-border-active: #7aa2f7;
+  --color-text: #c0caf5;
+  --color-text-muted: #a9b1d6;
+  --color-accent: #7aa2f7;
+  --color-cursor: #7aa2f7;
+  --color-info: #7dcfff;
+  --color-link: #bb9af7;
+  color-scheme: dark;
+}
+[data-scheme="tokyonight"][data-theme="light"] {
+  --color-bg: #e1e2e7;
+  --color-border: #9699a3;
+  --color-border-active: #1561c9;
+  --color-text: #3760bf;
+  --color-text-muted: #4c5a8f;
+  --color-accent: #1561c9;
+  --color-cursor: #2e7de9;
+  --color-info: #006c91;
+  --color-link: #8230ee;
+  color-scheme: light;
+}
