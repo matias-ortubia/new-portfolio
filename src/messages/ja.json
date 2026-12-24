@@ -21,7 +21,8 @@
     "dark": "ダーク",
     "light": "ライト",
     "switchTheme": "テーマカラーを切り替える",
-    "switchLanguage": "言語を切り替える"
+    "switchLanguage": "言語を切り替える",
+    "darkOnly": "{name} にはダークモードしかありません"
   },
   "hero": {
     "greeting": "はじめまして！私は…",
@@ -60,7 +61,8 @@
         "role": "フルスタックデベロッパー",
         "bullets": [
           "<tech>ICBC</tech> 向けプロジェクトの開発",
-          "アプリケーションの<tech>新しい技術への移行</tech>"
+          "アプリケーションの<tech>新しい技術への移行</tech>",
+          "<tech>Ekoparty Hackademy</tech>が提供する<tech>セキュアコーディング</tech>講座"
         ]
       }
     }
@@ -137,7 +139,9 @@
     "language": "言語を切り替え",
     "email": "メールをコピー",
     "help": "このヘルプを表示",
-    "emailCopied": "メールをコピーしました ✓"
+    "emailCopied": "メールをコピーしました ✓",
+    "commands": "コマンドパレット",
+    "next": "次のセクション／項目", "previous": "前のセクション／項目"
   },
   "share": {
     "title": "ポートフォリオを共有",
@@ -151,5 +155,31 @@
     "moreHint": "Instagram や Messenger などは端末の共有メニューから",
     "moreHintDesktop": "端末の共有メニューから、ほかのアプリへ共有できます",
     "email": "メール"
+  },
+  "commands": {
+    "title": "コマンドパレット",
+    "open": "コマンド",
+    "openLabel": "コマンドパレットを開く",
+    "placeholder": "コマンドを入力…",
+    "listLabel": "コマンド",
+    "empty": "一致するコマンドがありません",
+    "hint": "↑↓ 選択 · tab 補完 · ↵ 実行 · esc 閉じる · ↑ 履歴",
+    "close": "閉じる",
+    "current": "現在",
+    "goto": "{name} へ移動",
+    "lang": "言語を {name} に変更",
+    "theme": "{mode}テーマ",
+    "themeToggle": "ダークとライトを切り替え",
+    "scheme": "カラースキーム {name}",
+    "schemeMode": "{name}、{mode}モード",
+    "noLight": "{name} にはライトモードがありません",
+    "cv": "CV をダウンロード",
+    "email": "メールアドレスをコピー",
+    "emailCopied": "コピーしました ✓",
+    "github": "GitHub を開く",
+    "linkedin": "LinkedIn を開く",
+    "top": "先頭へ戻る",
+    "quit": "パレットを閉じる",
+    "project": "{name} の詳細を開く"
   }
 }

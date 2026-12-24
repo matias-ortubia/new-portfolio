@@ -5,6 +5,7 @@ import SocialLinks from "@/components/nav/socialLinks/SocialLinks";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import ThemeToggle from "@/components/controls/ThemeToggle";
 import ShortcutsHint from "@/components/controls/ShortcutsHint";
+import PaletteTrigger from "@/components/controls/PaletteTrigger";
 import ShareButton from "../controls/shareButton/ShareButton";
 import styles from "./Shell.module.css";
 
@@ -25,6 +26,7 @@ export default async function Sidebar() {
         <div className={styles.controlsStack}>
           <LocaleSwitcher />
           <ThemeToggle />
+          <PaletteTrigger />
           <ShortcutsHint />
           <ShareButton />
         </div>

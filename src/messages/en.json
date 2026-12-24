@@ -21,7 +21,8 @@
     "dark": "dark",
     "light": "light",
     "switchTheme": "Switch color theme",
-    "switchLanguage": "Switch language"
+    "switchLanguage": "Switch language",
+    "darkOnly": "{name} only has a dark mode"
   },
   "hero": {
     "greeting": "Hello! I'm...",
@@ -60,7 +61,8 @@
         "role": "Full Stack Developer",
         "bullets": [
           "Developer on a project for <tech>ICBC</tech>",
-          "<tech>Migration</tech> of applications to new technologies"
+          "<tech>Migration</tech> of applications to new technologies",
+          "<tech>Secure Coding</tech> course offered by <tech>Ekoparty Hackademy</tech>"
         ]
       }
     }
@@ -137,7 +139,10 @@
     "language": "Switch language",
     "email": "Copy email",
     "help": "Show this help",
-    "emailCopied": "email copied ✓"
+    "emailCopied": "email copied ✓",
+    "commands": "Command palette",
+    "next": "Next section or item",
+    "previous": "Previous section or item"
   },
   "share": {
     "title": "Share portfolio",
@@ -151,5 +156,31 @@
     "moreHint": "Instagram, Messenger and more from your phone's share menu",
     "moreHintDesktop": "Other apps on your device, from its share menu",
     "email": "Email"
+  },
+  "commands": {
+    "title": "Command palette",
+    "open": "commands",
+    "openLabel": "Open the command palette",
+    "placeholder": "type a command…",
+    "listLabel": "Commands",
+    "empty": "No matching command",
+    "hint": "↑↓ choose · tab complete · ↵ run · esc close · ↑ history",
+    "close": "Close",
+    "current": "current",
+    "goto": "go to {name}",
+    "lang": "switch the language to {name}",
+    "theme": "{mode} theme",
+    "themeToggle": "switch between dark and light",
+    "scheme": "{name} color scheme",
+    "schemeMode": "{name}, {mode} mode",
+    "noLight": "{name} has no light mode",
+    "cv": "download the CV",
+    "email": "copy the email",
+    "emailCopied": "email copied ✓",
+    "github": "open GitHub",
+    "linkedin": "open LinkedIn",
+    "top": "back to top",
+    "quit": "close the palette",
+    "project": "open the details of {name}"
   }
 }

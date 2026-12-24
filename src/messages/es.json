@@ -21,7 +21,8 @@
     "dark": "oscuro",
     "light": "claro",
     "switchTheme": "Cambiar tema de color",
-    "switchLanguage": "Cambiar idioma"
+    "switchLanguage": "Cambiar idioma",
+    "darkOnly": "{name} solo tiene modo oscuro"
   },
   "hero": {
     "greeting": "¡Hola! Soy...",
@@ -60,7 +61,8 @@
         "role": "Full Stack Developer",
         "bullets": [
           "Desarrollador para proyecto con <tech>ICBC</tech>",
-          "<tech>Migración</tech> de aplicaciones a nuevas tecnologías"
+          "<tech>Migración</tech> de aplicaciones a nuevas tecnologías",
+          "Capacitación de <tech>Código Seguro</tech> brindado por <tech>Ekoparty Hackademy</tech>"
         ]
       }
     }
@@ -137,7 +139,10 @@
     "language": "Cambiar idioma",
     "email": "Copiar mail",
     "help": "Mostrar esta ayuda",
-    "emailCopied": "mail copiado ✓"
+    "emailCopied": "mail copiado ✓",
+    "commands": "Línea de comandos",
+    "next": "Siguiente sección o ítem",
+    "previous": "Anterior sección o ítem"
   },
   "share": {
     "title": "Compartir portfolio",
@@ -151,5 +156,31 @@
     "moreHint": "Instagram, Messenger y más desde el menú del teléfono",
     "moreHintDesktop": "Otras apps de tu dispositivo, desde su menú de compartir",
     "email": "Email"
+  },
+  "commands": {
+    "title": "Paleta de comandos",
+    "open": "comandos",
+    "openLabel": "Abrir la paleta de comandos",
+    "placeholder": "escribí un comando…",
+    "listLabel": "Comandos",
+    "empty": "Ningún comando coincide",
+    "hint": "↑↓ elegir · tab completar · ↵ ejecutar · esc cerrar · ↑ historial",
+    "close": "Cerrar",
+    "current": "actual",
+    "goto": "ir a {name}",
+    "lang": "cambiar el idioma a {name}",
+    "theme": "tema {mode}",
+    "themeToggle": "alternar entre oscuro y claro",
+    "scheme": "esquema de colores {name}",
+    "schemeMode": "{name}, modo {mode}",
+    "noLight": "{name} no tiene modo claro",
+    "cv": "descargar el CV",
+    "email": "copiar el mail",
+    "emailCopied": "mail copiado ✓",
+    "github": "abrir GitHub",
+    "linkedin": "abrir LinkedIn",
+    "top": "volver arriba",
+    "quit": "cerrar la paleta",
+    "project": "abrir los detalles de {name}"
   }
 }

@@ -25,3 +25,22 @@
 .value {
   color: var(--color-info);
 }
+
+/* Esquema solo oscuro: el botón de tema no tiene nada que alternar. */
+.button:disabled {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+}
+
+.button:disabled .value {
+  opacity: 0.7;
+}
+
+/* Versión compacta del botón de la paleta (barra superior del celular). */
+.compact {
+  background: transparent;
+  border: none;
+  padding: 0 4px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}

@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import SectionLinks from "@/components/nav/sectionLinks/SectionLinks";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import ThemeToggle from "@/components/controls/ThemeToggle";
+import PaletteTrigger from "@/components/controls/PaletteTrigger";
 import styles from "./Shell.module.css";
 
 export function MobileTopBar() {
@@ -13,6 +14,7 @@ export function MobileTopBar() {
         {site.brand}
       </Link>
       <div className={styles.topBarControls}>
+        <PaletteTrigger variant="compact" />
         <LocaleSwitcher />
         <ThemeToggle />
       </div>
